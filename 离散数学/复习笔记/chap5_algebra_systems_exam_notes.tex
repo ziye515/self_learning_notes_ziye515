@@ -1,0 +1,1252 @@
+\documentclass[UTF8,zihao=-4]{ctexart}
+
+\usepackage[a4paper,margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue}
+\linespread{1.15}
+\setlist[enumerate]{itemsep=0.25em,topsep=0.35em}
+\setlist[itemize]{itemsep=0.2em,topsep=0.35em}
+\renewcommand{\arraystretch}{1.18}
+
+\newtcolorbox{examnote}{
+  enhanced,breakable,
+  colback=blue!3,colframe=MidnightBlue!65!black,
+  title=\textbf{考试规范},fonttitle=\bfseries
+}
+\newtcolorbox{warningbox}{
+  enhanced,breakable,
+  colback=red!3,colframe=red!70!black,
+  title=\textbf{易错提醒},fonttitle=\bfseries
+}
+\newtcolorbox{exercisebox}{
+  enhanced,breakable,
+  colback=green!3,colframe=ForestGreen!70!black,
+  title=\textbf{相关课后习题},fonttitle=\bfseries
+}
+\newtcolorbox{methodbox}{
+  enhanced,breakable,
+  colback=gray!4,colframe=gray!70!black,
+  title=\textbf{方法模板},fonttitle=\bfseries
+}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\GLB}{\operatorname{GLB}}
+\newcommand{\LUB}{\operatorname{LUB}}
+
+\title{\heiti 第五章 代数系统\\考试指导式整理}
+\author{离散数学复习笔记}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{本章答题总规范}
+\addcontentsline{toc}{section}{本章答题总规范}
+
+\begin{examnote}
+第五章考试最看重“定义是否完整、依据是否写清”。凡判断一个结构是否为群、子群、环、域、格或布尔代数，都不要只写结论，应按对应定义或判定定理逐项验证。
+\[
+\text{群：封闭性、结合律、幺元、逆元；}\qquad
+\text{子群：非空且 }ab^{-1}\in H.
+\]
+证明题中若使用了群的性质，要先说明原结构是群；若使用子群判定定理，要写明“由子群判定定理二”；若使用拉格朗日定理，要写清有限群、子群阶数以及整除关系。
+\end{examnote}
+
+\begin{warningbox}
+“运算存在”不等于“封闭”。运算作为集合 $A$ 上的二元运算，必须是映射 $A\times A\to A$，既要对每一对输入有结果，又要结果唯一且仍在 $A$ 中。子代数、子半群、子群等题目中，最常扣分的是只验证了形式，却没有说明结果仍在子集里。
+\end{warningbox}
+
+\section{5.1 代数系统概述}
+
+\subsection{代数运算的定义}
+
+\textbf{一元、二元、$n$ 元运算.} 设 $A$ 是非空集合。
+\[
+f:A\to A
+\]
+称为 $A$ 上的一元代数运算；
+\[
+f:A\times A\to A
+\]
+称为 $A$ 上的二元代数运算；一般地，
+\[
+f:A^n\to A
+\]
+称为 $A$ 上的 $n$ 元代数运算。
+
+若用符号 $*$ 表示二元运算，则
+\[
+a*b=f(a,b).
+\]
+这里 $(a,b)$ 是有序对，因此一般不能把第一运算对象和第二运算对象随意交换。
+
+\begin{examnote}
+判断“是不是 $A$ 上的运算”时，必须写出两点：
+\[
+\forall a,b\in A,\quad a*b \text{ 存在且唯一},\qquad a*b\in A.
+\]
+其中 $a*b\in A$ 就是封闭性。若有一个输入无结果、结果不唯一，或结果跑出 $A$，都不是 $A$ 上的运算。
+\end{examnote}
+
+\textbf{课件例题整理.}
+\begin{enumerate}
+  \item 在 $\N$ 上，加法和乘法是二元运算；减法和除法不是，因为结果可能不在 $\N$ 中。
+  \item 在 $\Z$ 上，加法、乘法、减法是二元运算；除法不是，因为 $0$ 不能作分母且结果可能不是整数。
+  \item 在 $\R^\ast=\R-\{0\}$ 上，除法是二元运算；在 $\R$ 上除法不是二元运算。
+  \item 在 $\R$ 上“求平方根”不是一元运算：负数无实平方根，正数有两个平方根；在正实数集上取正平方根可成为一元运算。
+  \item $M_n(\R)$ 上的矩阵乘法是二元运算。
+  \item 集合 $A$ 的幂集 $\Pow(A)$ 上，交、并、对称差均是二元运算。
+  \item 命题公式集合上，合取、析取、蕴含、等价、异或是二元运算，否定是一元运算。
+\end{enumerate}
+
+\textbf{模 $m$ 同余类上的运算.} 设
+\[
+Z_m=\{[0],[1],\ldots,[m-1]\}.
+\]
+定义
+\[
+[a]+_m[b]=[a+b],\qquad [a]\times_m[b]=[ab],
+\]
+则 $+_m,\times_m$ 是 $Z_m$ 上的二元运算。
+
+\begin{exercisebox}
+\textbf{题 1.} 若 $S=\{a,b\}$，求 $S$ 上可以定义多少个二元运算。\\
+标准思路：二元运算就是从 $S\times S$ 到 $S$ 的函数。因 $|S|=2, |S\times S|=4$，所以共有
+\[
+2^4=16
+\]
+个不同二元运算。写题时必须说明“不同二元运算数等于不同函数数”。
+
+\textbf{题 3.} 在 $S=\Q\times\Q$ 上定义
+\[
+\langle a,b\rangle * \langle x,y\rangle=\langle ax,ay+b\rangle.
+\]
+要求判断交换律、结合律、幂等律，并求幺元、零元、可逆元。该题放在“运算定义与特殊元素”之后最合适。
+\end{exercisebox}
+
+\subsection{运算表}
+
+有限集合上的二元运算常用运算表表示。考试中默认约定：
+\[
+\text{行表头是第一运算对象，列表头是第二运算对象。}
+\]
+例如 $Z_4=\{[0],[1],[2],[3]\}$ 上的 $+_4$ 运算表为
+\[
+\begin{array}{c|cccc}
++_4&[0]&[1]&[2]&[3]\\ \hline
+{[0]}&[0]&[1]&[2]&[3]\\
+{[1]}&[1]&[2]&[3]&[0]\\
+{[2]}&[2]&[3]&[0]&[1]\\
+{[3]}&[3]&[0]&[1]&[2]
+\end{array}
+\]
+
+\begin{examnote}
+由运算表判断性质时，写法要规范：
+\begin{itemize}
+  \item 封闭性：表内每个结果均属于集合；
+  \item 交换律：运算表关于主对角线对称；
+  \item 幂等律：主对角线上元素与行列表头对应元素相同；
+  \item 幺元：某一行和某一列均与表头完全一致；
+  \item 零元：某一行和某一列均恒为该元素。
+\end{itemize}
+\end{examnote}
+
+\subsection{运算的性质}
+
+设 $*$ 是 $A$ 上的二元运算。
+\begin{enumerate}
+  \item \textbf{封闭性：} 对任意 $a,b\in A$，有 $a*b\in A$。
+  \item \textbf{交换律：} 对任意 $a,b\in A$，有 $a*b=b*a$。
+  \item \textbf{结合律：} 对任意 $a,b,c\in A$，有 $(a*b)*c=a*(b*c)$。
+  \item \textbf{幂等律：} 对任意 $a\in A$，有 $a*a=a$。
+\end{enumerate}
+
+若 $*$ 和 $\circ$ 是 $A$ 上两个二元运算，则 $*$ 对 $\circ$ 满足分配律，是指同时满足左、右分配：
+\[
+a*(b\circ c)=(a*b)\circ(a*c),\qquad
+(b\circ c)*a=(b*a)\circ(c*a).
+\]
+吸收律通常写为
+\[
+a*(a\circ b)=a,\qquad a\circ(a*b)=a.
+\]
+
+\textbf{课件例题与证明.}
+\begin{enumerate}
+  \item 实数加法、乘法满足交换律和结合律；减法一般不满足。
+  \item 集合上的 $\cap,\cup,\oplus$ 均满足交换律、结合律；笛卡儿积不满足交换律，也不满足结合律。
+  \item 集合运算 $\cap,\cup$ 和逻辑运算 $\wedge,\vee$ 满足幂等律。
+  \item 乘法对加法满足分配律；加法对乘法不满足分配律。
+  \item 集合中的 $\cap,\cup$ 互相满足分配律；命题逻辑中的 $\wedge,\vee$ 互相满足分配律。
+\end{enumerate}
+
+\textbf{例 5.1.14.} 在 $\langle Z_m,+_m,\times_m\rangle$ 中，$\times_m$ 对 $+_m$ 满足分配律。
+\[
+([a]+_m[b])\times_m[c]=[a+b]\times_m[c]=[(a+b)c]
+\]
+\[
+=[ac+bc]=[ac]+_m[bc]=([a]\times_m[c])+_m([b]\times_m[c]).
+\]
+同理可证左分配式，所以 $\times_m$ 对 $+_m$ 满足分配律。
+
+\begin{exercisebox}
+\textbf{题 5.} 已知 $\langle A,*\rangle$ 中 $*$ 可结合，且对任意 $a,b\in A$，若 $a*b=b*a$ 则 $a=b$。证明 $*$ 满足幂等律。\\
+标准证明：任取 $a\in A$，令 $b=a*a$。由结合律
+\[
+(a*a)*a=a*(a*a),
+\]
+即 $b*a=a*b$。由题设得 $b=a$，故 $a*a=a$。由于 $a$ 任意，$*$ 满足幂等律。
+\end{exercisebox}
+
+\subsection{运算中的特殊元素}
+
+\textbf{单位元.} 若存在 $e\in A$，使对任意 $a\in A$ 有
+\[
+e*a=a,\qquad a*e=a,
+\]
+则称 $e$ 为 $*$ 的单位元或幺元。只满足左式称左单位元，只满足右式称右单位元。
+
+\textbf{定理 5.1.1.} 若 $e_l,e_r$ 分别是左单位元和右单位元，则 $e_l=e_r$，且单位元唯一。
+
+\textbf{证明.} 因 $e_l$ 是左单位元，$e_l*e_r=e_r$；因 $e_r$ 是右单位元，$e_l*e_r=e_l$。故 $e_l=e_r$。若 $e'$ 也是单位元，则
+\[
+e'=e'*e=e,
+\]
+所以单位元唯一。
+
+\textbf{零元.} 若存在 $\theta\in A$，使对任意 $a\in A$ 有
+\[
+\theta*a=\theta,\qquad a*\theta=\theta,
+\]
+则称 $\theta$ 为零元。只满足左式称左零元，只满足右式称右零元。
+
+\textbf{定理 5.1.2.} 若左零元和右零元同时存在，则二者相等，且零元唯一。
+
+\textbf{证明.} 设 $\theta_l$ 是左零元，$\theta_r$ 是右零元，则
+\[
+\theta_l*\theta_r=\theta_l,\qquad \theta_l*\theta_r=\theta_r,
+\]
+故 $\theta_l=\theta_r$。若 $\theta'$ 也是零元，则
+\[
+\theta'=\theta'*\theta=\theta,
+\]
+所以零元唯一。
+
+\textbf{定理 5.1.3.} 在 $\langle A,*\rangle$ 中，若 $e$ 是幺元，$\theta$ 是零元，且 $|A|>1$，则 $e\ne \theta$。
+
+\textbf{证明.} 反证。若 $e=\theta$，则任取 $x\in A$，
+\[
+x=x*e=x*\theta=\theta.
+\]
+于是 $A$ 中所有元素都等于 $\theta$，与 $|A|>1$ 矛盾。
+
+\textbf{逆元.} 若 $e$ 是幺元，且对 $a\in A$ 存在 $b\in A$ 使
+\[
+b*a=e,\qquad a*b=e,
+\]
+则称 $b$ 是 $a$ 的逆元，记为 $a^{-1}$。左逆元、右逆元是局部概念；单位元、零元是全局概念。
+
+\begin{warningbox}
+逆元必须相对于某个运算和某个幺元而言。写“$a$ 有逆元”前，应先说明该运算的幺元是什么。若运算可结合且逆元存在，则逆元唯一；但单侧逆元未必唯一。
+\end{warningbox}
+
+\textbf{课件例题整理.}
+\begin{enumerate}
+  \item $\langle \Z,+\rangle$ 中，$0$ 是幺元，$a$ 的逆元是 $-a$。
+  \item $\langle \R,\times\rangle$ 中，$1$ 是幺元，$0$ 是零元；非零实数 $a$ 的逆元是 $1/a$。
+  \item $\langle M_n(\R),+\rangle$ 的幺元是零矩阵；$\langle M_n(\R),\times\rangle$ 的幺元是单位矩阵，可逆元是非奇异矩阵。
+  \item $\langle Z_m,+_m,\times_m\rangle$ 中，$+_m$ 的幺元是 $[0]$；$\times_m$ 的幺元是 $[1]$，零元是 $[0]$。
+  \item 运算表题中，若某行和某列均与表头一致，可判定该表头元素为幺元；若某行和某列全为该元素，可判定为零元。
+\end{enumerate}
+
+\begin{exercisebox}
+\textbf{题 3 对应写法.} 对 $S=\Q\times\Q$ 与
+\[
+\langle a,b\rangle * \langle x,y\rangle=\langle ax,ay+b\rangle
+\]
+应写：
+\[
+\langle a,b\rangle * \langle x,y\rangle\ne \langle x,y\rangle * \langle a,b\rangle
+\]
+一般成立，所以不满足交换律；直接计算三元结合可得满足结合律；一般
+\[
+\langle a,b\rangle *\langle a,b\rangle=\langle a^2,ab+b\rangle\ne \langle a,b\rangle,
+\]
+所以不满足幂等律。幺元为 $\langle 1,0\rangle$。零元不存在，但有左零元 $\langle0,0\rangle$。当 $a\ne0$ 时，
+\[
+\langle a,b\rangle^{-1}=\left\langle \frac1a,-\frac ba\right\rangle;
+\]
+当 $a=0$ 时不可逆。
+\end{exercisebox}
+
+\subsection{代数系统、同类型与子代数}
+
+\textbf{代数系统.} 设 $S$ 是非空集合，$f_1,\ldots,f_n$ 是 $S$ 上的运算，则
+\[
+\langle S,f_1,\ldots,f_n\rangle
+\]
+称为代数系统或代数结构。若 $S$ 有限，称有限代数系统；否则称无限代数系统。
+
+一个代数系统必须满足：
+\begin{enumerate}
+  \item 有非空集合 $S$；
+  \item 有定义在 $S$ 上的运算；
+  \item 这些运算在 $S$ 上封闭。
+\end{enumerate}
+
+\textbf{同类型.} 两个代数系统若运算个数相同，且对应运算的元数相同，则称同类型。例如
+\[
+\langle \Pow(S),\oplus,\cap\rangle
+\quad\text{与}\quad
+\langle \R,+,\times\rangle
+\]
+同类型，都是一个集合带两个二元运算。
+
+\textbf{子代数.} 若 $T\subseteq S$，$T$ 非空，且 $T$ 对 $S$ 上的各运算都封闭，并含有与 $S$ 相同的代数常数（如幺元、零元），则
+\[
+\langle T,f_1,\ldots,f_n\rangle
+\]
+称为 $\langle S,f_1,\ldots,f_n\rangle$ 的子代数。
+
+\begin{warningbox}
+子代数不只是“子集封闭”。若原代数系统把幺元、零元等特殊元素作为结构的一部分，子代数还要继承这些特殊元素。例如偶数集对整数加法构成子代数，因为含有 $0$；奇数集对加法不是子代数，因为不含加法幺元 $0$。
+\end{warningbox}
+
+\section{5.2 常见的代数系统}
+
+\subsection{广群、半群与子半群}
+
+\textbf{广群.} 若 $\langle S,*\rangle$ 中 $*$ 在 $S$ 上封闭，则称为广群。
+
+\textbf{半群.} 若 $*$ 在 $S$ 上封闭且可结合，则称 $\langle S,*\rangle$ 为半群。
+\[
+\text{半群}=\text{封闭性}+\text{结合律}.
+\]
+
+\textbf{定理 5.2.1.} 有限半群必有幂等元，即若 $\langle S,*\rangle$ 是有限半群，则存在 $a\in S$ 使 $a*a=a$。
+
+\textbf{证明思路.} 任取 $b\in S$。由封闭性，
+\[
+b^2,b^3,\ldots,b^n,\ldots \in S.
+\]
+由于 $S$ 有限，必有 $b^i=b^j$，其中 $j>i$。令 $p=j-i$，则对足够大的 $q$ 有
+\[
+b^q=b^p*b^q.
+\]
+取 $q=kp$ 且 $kp\ge i$，则
+\[
+b^{kp}=b^p*b^{kp}=b^p*(b^p*b^{kp})=\cdots=b^{kp}*b^{kp}.
+\]
+令 $a=b^{kp}$，得 $a*a=a$。
+
+\textbf{子半群.} 若 $\langle S,*\rangle$ 是半群，$B\subseteq S$ 非空且 $*$ 在 $B$ 上封闭，则 $\langle B,*\rangle$ 是 $\langle S,*\rangle$ 的子半群。
+
+\begin{examnote}
+证明子半群只需写：$B$ 非空；任取 $x,y\in B$，有 $x*y\in B$。结合律可继承自原半群，不必重新证明。
+\end{examnote}
+
+\subsection{独异点与幂运算}
+
+\textbf{独异点.} 含有单位元的半群称为独异点，也叫含幺半群，记作
+\[
+\langle S,*,e\rangle.
+\]
+
+\textbf{子独异点.} 若 $B\subseteq S$ 非空，$*$ 在 $B$ 上封闭，且 $e\in B$，则
+\[
+\langle B,*,e\rangle
+\]
+是 $\langle S,*,e\rangle$ 的子独异点。
+
+在独异点中可定义
+\[
+x^0=e,\qquad x^n*x^m=x^{n+m},\qquad (x^n)^m=x^{nm}.
+\]
+
+\textbf{定理 5.2.2.} 独异点的运算表中，任何两行不完全相同，任何两列不完全相同。
+
+\textbf{证明.} 设单位元为 $e$。若 $a\ne b$，则
+\[
+a*e=a\ne b=b*e,
+\]
+所以 $a$ 行与 $b$ 行不同；又
+\[
+e*a=a\ne b=e*b,
+\]
+所以 $a$ 列与 $b$ 列不同。
+
+\subsection{可交换半群与循环半群}
+
+\textbf{可交换半群.} 若半群 $\langle S,*\rangle$ 中 $*$ 满足交换律，则称其为可交换半群。有限运算表中，表现为运算表关于主对角线对称。
+
+\textbf{循环半群.} 给定半群 $\langle S,*\rangle$ 和 $g\in S$，若对任意 $x\in S$，存在 $n\in\N$ 使
+\[
+x=g^n,
+\]
+则称 $\langle S,*\rangle$ 是循环半群，$g$ 是生成元。循环独异点中约定 $g^0=e$。
+
+\textbf{定理 5.2.3.} 循环半群都是可交换的。
+
+\textbf{证明.} 若 $g$ 是生成元，则任意 $a,b\in S$ 可写为
+\[
+a=g^m,\qquad b=g^n.
+\]
+于是
+\[
+a*b=g^m*g^n=g^{m+n}=g^{n+m}=g^n*g^m=b*a.
+\]
+
+\textbf{定理 5.2.4.} 若 $\langle S,*\rangle$ 是半群，$a\in S$，则
+\[
+\langle \{a,a^2,a^3,\ldots\},*\rangle
+\]
+是循环子半群。
+
+\subsection{群}
+
+\textbf{群的定义.} 设 $\langle S,*\rangle$ 是代数系统，若满足
+\begin{enumerate}
+  \item $*$ 在 $S$ 上封闭；
+  \item $*$ 满足结合律；
+  \item $S$ 中存在单位元 $e$；
+  \item 每个 $x\in S$ 都存在逆元 $x^{-1}$，
+\end{enumerate}
+则 $\langle S,*\rangle$ 是群。课件口诀是“封结幺逆”。
+
+\textbf{群的阶.} 集合 $G$ 的元素个数称为群 $G$ 的阶，记为 $|G|$。有限群的阶有限，无限群的阶无限。
+
+\textbf{常见例题.}
+\begin{enumerate}
+  \item $\langle \Z,+\rangle,\langle \Q,+\rangle,\langle \R,+\rangle$ 都是群。
+  \item $\langle \R^+,\times\rangle$ 是群，单位元为 $1$。
+  \item $\langle M_n(\R),+\rangle$ 是群；$\langle M_n(\R),\times\rangle$ 不是群，因为并非每个矩阵可逆；全体可逆矩阵对乘法构成群。
+  \item $\langle Z_6,+_6\rangle$ 是 $6$ 阶群，单位元为 $[0]$，$[1]$ 与 $[5]$ 互逆，$[2]$ 与 $[4]$ 互逆，$[3]$ 自逆。
+  \item $\langle \Pow(A),\oplus\rangle$ 是群，单位元为 $\varnothing$，每个元素的逆元是自身。
+  \item $\langle \N,+\rangle$ 只是含幺半群，不是群，因为除 $0$ 外没有加法逆元。
+\end{enumerate}
+
+\textbf{Klein 四元群.} 集合 $G=\{e,a,b,c\}$ 上的运算表
+\[
+\begin{array}{c|cccc}
+*&e&a&b&c\\ \hline
+e&e&a&b&c\\
+a&a&e&c&b\\
+b&b&c&e&a\\
+c&c&b&a&e
+\end{array}
+\]
+构成群，称为 Klein 四元群。它与 $\langle \Pow(\{a,b\}),\oplus\rangle$ 在结构上相同。
+
+在群中可定义负整数次幂：
+\[
+a^{-n}=(a^{-1})^n,\qquad a^n*a^m=a^{n+m},\qquad (a^n)^m=a^{nm},\quad m,n\in\Z.
+\]
+
+\begin{exercisebox}
+\textbf{题 8(1).} 常见考法：给出半群并附加“不相等元素运算不可交换”等条件，证明幂等性。标准思路与题 5 相同：令 $b=a*a$，若 $b\ne a$ 则由结合律推出 $a*b=b*a$，与条件矛盾。
+
+\textbf{题 9.} 在 $\R$ 上定义 $a*b=a+b+ab$，证明 $0$ 是幺元且 $\langle \R,*\rangle$ 是独异点。写法：先证封闭，再证结合律，再写
+\[
+0*a=a,\qquad a*0=a.
+\]
+
+\textbf{题 12.} 已知 $\langle A,*\rangle$ 是半群，$e$ 是左单位元，且每个 $x$ 有左逆元 $\hat{x}$ 使 $\hat{x}*x=e$。证明其为群。重点：先证左消去律，再证 $e$ 也是右单位元，最后证左逆元也是双侧逆元。
+
+\textbf{题 13.} 已知 $\langle G,*\rangle$ 是群，固定 $x\in G$，定义 $a\circ b=a*x*b$，证明 $\langle G,\circ\rangle$ 是群。标准结果：
+\[
+e_\circ=x^{-1},\qquad a^{-1}_{\circ}=x^{-1}*a^{-1}*x^{-1}.
+\]
+
+\textbf{题 18.} 若 $\langle G,*\rangle$ 是独异点，且每个 $x\in G$ 满足 $x*x=e$，则 $G$ 是 Abel 群。写法：先由 $x*x=e$ 得每个元素自逆，故是群；再由
+\[
+(a*b)^{-1}=b^{-1}*a^{-1}=b*a
+\]
+且 $a*b$ 自逆，得 $a*b=b*a$。
+\end{exercisebox}
+
+\section{5.3 群与子群}
+
+\subsection{群的基本性质}
+
+\textbf{定理 5.3.1 消去律.} 若 $\langle G,*\rangle$ 是群，则
+\[
+a*b=a*c\Rightarrow b=c,\qquad b*a=c*a\Rightarrow b=c.
+\]
+
+\textbf{证明.} 由 $a*b=a*c$，左乘 $a^{-1}$：
+\[
+a^{-1}*(a*b)=a^{-1}*(a*c).
+\]
+由结合律和逆元性质得
+\[
+(a^{-1}*a)*b=(a^{-1}*a)*c,\quad e*b=e*c,
+\]
+故 $b=c$。右消去同理。
+
+\textbf{定理 5.3.2.} 群中除单位元 $e$ 外无其它幂等元。
+
+\textbf{证明.} 若 $a*a=a$，则 $a*a=a*e$，由消去律得 $a=e$。
+
+\textbf{定理 5.3.3.} 阶数大于 $1$ 的群不可能有零元。
+
+\textbf{证明.} 若有零元 $\theta$，取 $x\ne\theta$。由零元定义，
+\[
+x*\theta=\theta,\qquad \theta*\theta=\theta.
+\]
+于是 $x*\theta=\theta*\theta$，由右消去律得 $x=\theta$，矛盾。
+
+\textbf{定理 5.3.4.} 群运算表中任意一行或一列都没有两个相同的元素。
+
+\textbf{证明.} 若某行有两个相同元素，则存在 $c_1\ne c_2$ 使
+\[
+b*c_1=b*c_2.
+\]
+由左消去律得 $c_1=c_2$，矛盾。列同理。
+
+\textbf{定理 5.3.6.} 群运算表中每一行、每一列都是 $G$ 的元素的一个置换。
+
+\textbf{证明要点.} 由定理 5.3.4 知一行中无重复；再对任意 $y\in G$，在 $a$ 行中取列元素 $a^{-1}*y$，则
+\[
+a*(a^{-1}*y)=y.
+\]
+所以每个元素都出现一次。
+
+\textbf{群方程.} 在群中
+\[
+a*x=b\quad\Rightarrow\quad x=a^{-1}*b,
+\]
+\[
+y*a=b\quad\Rightarrow\quad y=b*a^{-1}.
+\]
+课件例题中 $\langle \Pow(\{a,b\}),\oplus\rangle$ 的群方程正是用“每个元素自逆”求解。
+
+\begin{examnote}
+解群方程时要先写“因为在群中可消去，且每个元素存在逆元”。不要把普通代数系统中的方程直接按群方程处理。
+\end{examnote}
+
+\subsection{置换}
+
+设 $S=\{1,2,\ldots,n\}$，从 $S$ 到 $S$ 的双射称为 $S$ 上的 $n$ 元置换，常写成
+\[
+\sigma=\begin{pmatrix}
+1&2&\cdots&n\\
+\sigma(1)&\sigma(2)&\cdots&\sigma(n)
+\end{pmatrix}.
+\]
+置换为后面 $S_n$ 和置换群作准备。
+
+\subsection{子群的定义与例题}
+
+\textbf{子群.} 若 $\langle G,*\rangle$ 是群，$S\subseteq G$ 非空，且 $\langle S,*\rangle$ 也是群，则称其为 $\langle G,*\rangle$ 的子群。
+
+子群要求：
+\[
+S\ne\varnothing,\qquad a,b\in S\Rightarrow a*b\in S,\qquad a\in S\Rightarrow a^{-1}\in S.
+\]
+结合律继承自 $G$，单位元必须是 $G$ 的单位元。
+
+\textbf{平凡子群.} $\{e\}$ 和 $G$ 称为 $G$ 的平凡子群。
+
+\textbf{课件例题.}
+\begin{enumerate}
+  \item $\langle \Q,+\rangle$、$\langle \Z,+\rangle$ 是 $\langle \R,+\rangle$ 的子群；$\langle \N,+\rangle$ 不是，因为不封闭于加法逆元。
+  \item 在 $\langle Z_6,+_6\rangle$ 中，$\{[0],[2],[4]\}$ 和 $\{[0],[3]\}$ 都构成子群；$\{[0],[1],[5]\}$ 不是，因为 $[1]+_6[1]=[2]\notin S$。
+\end{enumerate}
+
+\subsection{子群判定}
+
+\textbf{定理 5.3.7 子群判定一.} 设 $\langle G,*\rangle$ 是群，$S$ 是 $G$ 的非空子集。则 $\langle S,*\rangle$ 是子群，当且仅当
+\[
+\forall a,b\in S,\quad a*b\in S,
+\]
+且
+\[
+\forall a\in S,\quad a^{-1}\in S.
+\]
+
+\textbf{证明充分性.} 任取 $a\in S$，由逆元封闭 $a^{-1}\in S$，再由运算封闭
+\[
+a*a^{-1}=e\in S.
+\]
+结合律继承自 $G$，所以 $\langle S,*\rangle$ 是群。
+
+\textbf{定理 5.3.8 子群判定二.} 设 $\langle G,*\rangle$ 是群，$S$ 是 $G$ 的非空子集。则 $\langle S,*\rangle$ 是子群，当且仅当
+\[
+\forall a,b\in S,\qquad a*b^{-1}\in S.
+\]
+
+\textbf{证明充分性.}
+\begin{enumerate}
+  \item 因 $S$ 非空，取 $a\in S$，由 $a*a^{-1}\in S$ 得 $e\in S$；
+  \item 任取 $a\in S$，由 $e,a\in S$ 得 $e*a^{-1}=a^{-1}\in S$；
+  \item 任取 $a,b\in S$，由上一步知 $b^{-1}\in S$，再用判定条件得
+  \[
+  a*(b^{-1})^{-1}=a*b\in S.
+  \]
+\end{enumerate}
+由判定一可知 $S$ 是子群。
+
+\textbf{定理 5.3.9 有限子群判定.} 若 $S$ 是群 $G$ 的有限非空子集，则 $S$ 是 $G$ 的子群，当且仅当 $S$ 对 $*$ 封闭。
+
+\textbf{证明思路.} 充分性只需由有限性推出幺元与逆元。任取 $a\in S$，由于 $S$ 有限且封闭，序列
+\[
+a,a^2,a^3,\ldots
+\]
+必重复，设 $a^i=a^j$，$i<j$，由消去律得 $a^{j-i}=e$，从而 $e\in S$，且 $a^{-1}=a^{j-i-1}\in S$。
+
+\textbf{典型例题.}
+\begin{enumerate}
+  \item 群的中心
+  \[
+  C=\{y\in G\mid y*a=a*y,\ \forall a\in G\}
+  \]
+  是子群。证明用判定二：取 $x,y\in C$，验证 $x*y^{-1}$ 仍与任意 $a$ 可交换。
+  \item 对任意 $a\in G$，
+  \[
+  \langle a\rangle=\{a^k\mid k\in\Z\}
+  \]
+  是 $G$ 的子群。证明：
+  \[
+  a^m*(a^\ell)^{-1}=a^m*a^{-\ell}=a^{m-\ell}\in\langle a\rangle.
+  \]
+  \item 若 $T,K$ 都是 $G$ 的子群，则 $T\cap K$ 也是 $G$ 的子群。证明用判定二即可。
+\end{enumerate}
+
+\begin{exercisebox}
+\textbf{题 14.} 已知 $\langle G,*\rangle$ 是群，对固定 $a\in G$，令
+\[
+H=\{y\in G\mid y*a=a*y\}.
+\]
+证明 $\langle H,*\rangle$ 是 $\langle G,*\rangle$ 的子群。\\
+标准写法：先写 $e*a=a*e$，故 $e\in H$，$H$ 非空。任取 $x,y\in H$，需证 $x*y^{-1}\in H$：
+\[
+(x*y^{-1})*a=x*(y^{-1}*a).
+\]
+由 $y*a=a*y$ 可推出 $y^{-1}*a=a*y^{-1}$，再用 $x*a=a*x$，得
+\[
+(x*y^{-1})*a=a*(x*y^{-1}).
+\]
+故 $x*y^{-1}\in H$。由子群判定二，$H$ 是子群。
+\end{exercisebox}
+
+\section{5.4 特殊的群}
+
+\subsection{交换群}
+
+若群 $\langle G,*\rangle$ 中 $*$ 满足交换律，则称 $G$ 为交换群或 Abel 群。
+
+\textbf{例题.}
+\begin{enumerate}
+  \item $\langle \Z,+\rangle$、$\langle \Q^+,\times\rangle$ 是交换群。
+  \item $\langle \Pow(A),\oplus\rangle$ 是交换群。
+  \item $n$ 阶可逆矩阵全体对矩阵乘法构成群，但通常不是交换群。
+\end{enumerate}
+
+\subsection{循环群与元素的阶}
+
+\textbf{循环群.} 若存在 $a\in G$，使
+\[
+G=\{a^n\mid n\in\Z\},
+\]
+则 $G$ 是循环群，$a$ 是生成元。
+
+若不存在正整数 $k$ 使 $a^k=e$，则由 $a$ 生成无限循环群；若存在最小正整数 $n$ 使
+\[
+a^n=e,
+\]
+则称 $n$ 为元素 $a$ 的阶，记为 $\ord(a)=n$。
+
+\begin{warningbox}
+群的阶 $|G|$ 是群中元素个数；元素的阶 $\ord(a)$ 是使 $a^n=e$ 的最小正整数。两者不是同一个概念。
+\end{warningbox}
+
+\textbf{定理 5.4.2.} 若 $\langle G,*\rangle$ 是由 $a$ 生成的有限循环群，且 $|G|=n$，则
+\[
+a^n=e,\qquad G=\{e,a,a^2,\ldots,a^{n-1}\},
+\]
+且 $n$ 是使 $a^n=e$ 的最小正整数。
+
+\textbf{证明思路.}
+\begin{enumerate}
+  \item 若存在 $m<n$ 使 $a^m=e$，则每个 $a^k$ 可写成 $a^r$，$0\le r<m$，从而 $G$ 至多有 $m$ 个元素，矛盾。
+  \item 若 $a^i=a^j$，$1\le i<j\le n$，则 $a^{j-i}=e$，与最小性矛盾。
+\end{enumerate}
+
+\textbf{定理 5.4.3.} 循环群必为交换群。
+
+\textbf{证明.} 任取 $x,y\in G$，可写为
+\[
+x=a^r,\qquad y=a^s.
+\]
+于是
+\[
+x*y=a^r*a^s=a^{r+s}=a^{s+r}=a^s*a^r=y*x.
+\]
+
+\textbf{课件例题.} 若
+\[
+G=\{e,a,a^2,\ldots,a^{11}\},\qquad a^{12}=e,
+\]
+则 $a$ 的阶为 $12$，
+\[
+a^{15}=a^3,\qquad a^{-8}=a^4.
+\]
+其典型子群包括
+\[
+\{e,a^2,a^4,a^6,a^8,a^{10}\},\quad
+\{e,a^3,a^6,a^9\},\quad
+\{e,a^4,a^8\},\quad
+\{e,a^6\},\quad \{e\},\quad G.
+\]
+
+\subsection{置换群}
+
+用 $S_n$ 表示 $S=\{1,2,\ldots,n\}$ 上所有置换的集合。$S_n$ 关于置换复合构成群，称为 $n$ 元对称群；$S_n$ 的任何子群称为 $n$ 元置换群。
+
+\textbf{定理 5.4.4.}
+\[
+|S_n|=n!.
+\]
+证明：$n$ 元置换就是 $n$ 个元素的全排列，共 $n!$ 种。
+
+若 $\sigma,\tau\in S_n$，其乘积是复合置换，课件例题提醒：本章置换乘法要注意复合顺序，题中若给了表或说明，按题目约定计算。
+
+\section{5.5 陪集和拉格朗日定理}
+
+\subsection{陪集}
+
+设 $\langle G,*\rangle$ 为群，$A,B$ 是 $G$ 的非空真子集，定义
+\[
+AB=\{a*b\mid a\in A,\ b\in B\}.
+\]
+一般不一定有 $|AB|=|A||B|$；若群交换，则 $AB=BA$。
+
+设 $H$ 是 $G$ 的子群，$a\in G$。定义
+\[
+aH=\{a*h\mid h\in H\}
+\]
+为 $H$ 在 $G$ 中由 $a$ 确定的左陪集，$a$ 为代表元；
+\[
+Ha=\{h*a\mid h\in H\}
+\]
+为右陪集。
+
+\textbf{陪集核心性质.}
+\begin{enumerate}
+  \item $aH=bH$ 当且仅当 $a^{-1}b\in H$。
+  \item 任意两个左陪集要么相等，要么不交。
+  \item 每个左陪集与 $H$ 等势，有限情形下 $|aH|=|H|$。
+  \item 全体左陪集构成 $G$ 的一个划分。
+\end{enumerate}
+
+\textbf{证明依据.} 定义关系
+\[
+aRb\Longleftrightarrow a^{-1}b\in H.
+\]
+可证 $R$ 是 $G$ 上的等价关系，且 $[a]_R=aH$。因此左陪集就是等价类，自动两两相等或不交，并划分 $G$。
+
+\textbf{课件例题.} 在 Klein 四元群 $K=\{e,a,b,c\}$ 中，取 $H=\{e,a\}$，则
+\[
+eH=aH=H,\qquad bH=cH=\{b,c\}.
+\]
+因此只有两个不同左陪集。
+
+\subsection{拉格朗日定理及推论}
+
+\textbf{拉格朗日定理.} 若 $G$ 是有限群，$H$ 是 $G$ 的子群，则
+\[
+|H|\mid |G|.
+\]
+
+\textbf{证明.} 由陪集等价类划分，设不同左陪集为
+\[
+a_1H,a_2H,\ldots,a_kH.
+\]
+每个陪集大小都等于 $|H|$，且它们两两不交并覆盖 $G$，所以
+\[
+|G|=k|H|.
+\]
+因此 $|H|$ 整除 $|G|$。
+
+\textbf{推论 5.5.1.} 质数阶群没有非平凡子群。
+
+\textbf{推论 5.5.2.} 若 $|G|=n$，则任意 $a\in G$ 的阶都是 $n$ 的因子，且
+\[
+a^n=e.
+\]
+若 $n$ 为质数，则 $G$ 必为循环群。
+
+\textbf{证明依据.} 由 $a$ 生成的循环子群 $\langle a\rangle$ 是 $G$ 的子群，故
+\[
+|\langle a\rangle|=\ord(a)\mid |G|.
+\]
+
+\textbf{课件例题.} 任何四阶群只可能是四阶循环群或 Klein 四元群。若有四阶元素，则为循环群；若没有四阶元素，则除 $e$ 外的元素阶均为 $2$，运算表被迫成为 Klein 四元群。
+
+\begin{exercisebox}
+\textbf{题 28.} 令
+\[
+G=\{1,2,3,4,5,6\},\qquad a\star b\equiv ab\pmod 7.
+\]
+这是模 $7$ 非零剩余类乘法群。运算表为
+\[
+\begin{array}{c|cccccc}
+\star&1&2&3&4&5&6\\ \hline
+1&1&2&3&4&5&6\\
+2&2&4&6&1&3&5\\
+3&3&6&2&5&1&4\\
+4&4&1&5&2&6&3\\
+5&5&3&1&6&4&2\\
+6&6&5&4&3&2&1
+\end{array}
+\]
+逆元：
+\[
+2^{-1}=4,\qquad 3^{-1}=5,\qquad 6^{-1}=6.
+\]
+元素 $2$ 的阶为 $3$，生成子群
+\[
+\langle2\rangle=\{1,2,4\}.
+\]
+二阶子群为 $\{1,6\}$，其左、右陪集都是
+\[
+\{1,6\},\quad \{2,5\},\quad \{3,4\}.
+\]
+生成元为 $3$ 和 $5$，因为
+\[
+3,2,6,4,5,1
+\]
+与
+\[
+5,4,6,2,3,1
+\]
+都依次遍历全体元素。
+
+\textbf{重点题：模 $6$ 加群.} 对 $\langle Z_6,+_6\rangle$，元素阶为
+\[
+[0]:1,\quad [1],[5]:6,\quad [2],[4]:3,\quad [3]:2.
+\]
+子群只有
+\[
+\{[0]\},\quad \{[0],[3]\},\quad \{[0],[2],[4]\},\quad Z_6.
+\]
+若 $H=\{[0],[2],[4]\}$，则左陪集为
+\[
+[0]H=[2]H=[4]H=H,\qquad
+[1]H=[3]H=[5]H=\{[1],[3],[5]\}.
+\]
+\end{exercisebox}
+
+\section{5.6 同态和同构}
+
+\subsection{同态}
+
+设 $\langle S,*\rangle$ 与 $\langle T,\circ\rangle$ 是两个代数系统。若存在函数 $f:S\to T$，使对任意 $a,b\in S$，
+\[
+f(a*b)=f(a)\circ f(b),
+\]
+则 $f$ 是从 $S$ 到 $T$ 的同态映射，称二者同态，$f(S)$ 称为同态像。
+
+\begin{examnote}
+证明同态只有一个核心等式：
+\[
+f(\text{先运算})=\text{先映射再运算}.
+\]
+若有两个二元运算，必须两个运算都验证。
+\end{examnote}
+
+\textbf{例 5.6.1.} 构造 $f(a)=g^a$，$g>0$，则
+\[
+f(a+b)=g^{a+b}=g^a g^b=f(a)f(b),
+\]
+所以 $\langle \R,+\rangle$ 与乘法结构同态。对数把乘法转为加法，是同态思想的典型来源。
+
+\textbf{例 5.6.2.} 映射
+\[
+f(i)=i\pmod m
+\]
+是从 $\langle \Z,+,\times\rangle$ 到 $\langle Z_m,+_m,\times_m\rangle$ 的同态，因为
+\[
+f(i+j)=f(i)+_m f(j),\qquad f(ij)=f(i)\times_m f(j).
+\]
+
+\textbf{单同态、满同态、自同态.} 若同态 $f$ 是单射，称单同态；若是满射，称满同态；若是从代数系统到自身的同态，称自同态。
+
+\textbf{定理 5.6.1.} 满同态保持许多代数性质：结合律、交换律、分配律、吸收律、幂等律、单位元、零元、逆元等。保持方向是从原结构到同态像。
+
+\begin{warningbox}
+同态保持性质通常是单向的。$A\sim B$ 且 $A$ 有某性质，可推出 $B$ 有该性质；反过来一般不能推出。若要双向保持，需要同构。
+\end{warningbox}
+
+\subsection{同构}
+
+\textbf{同构映射.} 若同态 $f:A\to B$ 是双射，则称 $f$ 是同构映射。
+
+若存在同构映射，则称两个代数系统同构，记为
+\[
+A\cong B.
+\]
+同构是双射同态，表示两个代数系统在运算结构上完全一样。
+
+\textbf{例 5.6.4.} 对 $\langle \Z,+\rangle$，$f(x)=kx$。当 $k\ne0$ 时是单自同态；只有 $k=1$ 或 $k=-1$ 时是自同构。
+
+\textbf{例 5.6.5.} 若 $F=\{f_0,f_1,f_2\}$ 的运算表与 $Z_3$ 的 $+_3$ 表一致，定义
+\[
+\varphi(f_i)=i\quad (i=0,1,2),
+\]
+且
+\[
+\varphi(f_i\circ f_j)=\varphi(f_i)+_3\varphi(f_j),
+\]
+则 $\varphi$ 是同构，$\langle F,\circ\rangle\cong\langle Z_3,+_3\rangle$。
+
+\textbf{定理 5.6.2.} 代数系统间的同构关系是等价关系。
+\begin{enumerate}
+  \item 自反性：恒等映射是同构；
+  \item 对称性：同构映射的逆映射仍是同构；
+  \item 传递性：两个同构映射复合仍是同构。
+\end{enumerate}
+
+\subsection{群的同态和同构}
+
+群同态定义与一般代数系统一致：若 $f:G\to H$ 满足
+\[
+f(a*b)=f(a)\circ f(b),
+\]
+则 $f$ 是群同态。若它是双射，则为群同构。
+
+\textbf{课件例题.}
+\begin{enumerate}
+  \item $f:\R^+\to\R,\ f(x)=\ln x$ 满足
+  \[
+  f(xy)=\ln(xy)=\ln x+\ln y=f(x)+f(y),
+  \]
+  故 $\langle \R^+,\times\rangle$ 与 $\langle \R,+\rangle$ 同态，且实际上同构。
+  \item $f:\Z\to Z_m,\ f(x)=x\pmod m$ 是从 $\langle \Z,+\rangle$ 到 $\langle Z_m,+_m\rangle$ 的满同态。
+\end{enumerate}
+
+\section{5.7 环和域}
+
+\subsection{环}
+
+\textbf{环的定义.} 给定代数系统 $\langle S,+,\times\rangle$，若
+\begin{enumerate}
+  \item $\langle S,+\rangle$ 是交换群；
+  \item $\langle S,\times\rangle$ 是半群；
+  \item $\times$ 对 $+$ 满足左、右分配律，
+\end{enumerate}
+则称 $\langle S,+,\times\rangle$ 为环。
+
+\textbf{环的例题.}
+\begin{enumerate}
+  \item $\langle \Z,+,\times\rangle$、$\langle \Q,+,\times\rangle$、$\langle \R,+,\times\rangle$、$\langle \C,+,\times\rangle$ 均为环。
+  \item $\langle Z_m,+_m,\times_m\rangle$ 为环。
+  \item $\langle M_n(\R),+,\times\rangle$ 为环。
+  \item $\langle \Pow(A),\oplus,\cap\rangle$ 为环。
+  \item $\langle\{0\},+,\times\rangle$ 称为零环。
+\end{enumerate}
+
+\textbf{定理 5.7.1.} 设 $\langle S,+,\times\rangle$ 为环，$0$ 为加法幺元，则对任意 $a,b,c\in S$：
+\[
+0a=a0=0,
+\]
+\[
+(-a)b=a(-b)=-(ab),
+\]
+\[
+(-a)(-b)=ab,
+\]
+\[
+a(b-c)=ab-ac,\qquad (a-b)c=ac-bc.
+\]
+
+\textbf{证明要点.}
+\[
+a0=a(0+0)=a0+a0.
+\]
+在加法群中消去 $a0$，得 $a0=0$；同理 $0a=0$。又
+\[
+ab+(-a)b=(a+(-a))b=0b=0,
+\]
+故 $(-a)b=-(ab)$。其余结论由分配律和加法逆元性质推出。
+
+\subsection{交换环、含幺环、整环}
+
+若环 $\langle S,+,\times\rangle$ 中乘法交换，则称交换环；若乘法有幺元，则称含幺环。
+
+\textbf{零因子.} 若 $a,b\ne0$ 且
+\[
+ab=0,
+\]
+则称 $a,b$ 为零因子。无零因子环是不存在这类非零元素的环。
+
+\textbf{整环.} 含幺、交换、无零因子的环称为整环。
+
+\textbf{定理 5.7.2.} 在整环中，无零因子等价于乘法满足消去律：
+\[
+c\ne0,\quad ca=cb\Rightarrow a=b.
+\]
+
+\textbf{证明.} 若无零因子且 $ca=cb$，则
+\[
+c(a-b)=0.
+\]
+因 $c\ne0$ 且无零因子，得 $a-b=0$，故 $a=b$。反过来，若消去律成立且 $a\ne0,ab=0$，则
+\[
+ab=a0,
+\]
+消去 $a$ 得 $b=0$，故无零因子。
+
+\subsection{子环、理想与域}
+
+\textbf{子环.} 若 $T\subseteq S$ 非空，$\langle T,+\rangle$ 是 $\langle S,+\rangle$ 的子群，且 $\langle T,\times\rangle$ 是 $\langle S,\times\rangle$ 的子半群，则 $\langle T,+,\times\rangle$ 是子环。
+
+\textbf{理想.} 若子环 $T$ 满足对任意 $t\in T,s\in S$，
+\[
+st\in T,\qquad ts\in T,
+\]
+则 $T$ 是 $S$ 的理想。偶数集 $Z_E$ 对整数环 $\langle\Z,+,\times\rangle$ 是理想。
+
+\textbf{域.} 若 $\langle S,+,\times\rangle$ 是交换环，且
+\[
+\langle S-\{0\},\times\rangle
+\]
+是交换群，则称 $S$ 为域。等价地，域是每个非零元素都有乘法逆元的整环。
+
+\textbf{例题.} $\Q,\R,\C$ 对通常加法、乘法均为域；$\Z$ 不是域，因为非零整数不一定有整数乘法逆元。
+
+\textbf{定理 5.7.8.} 有限整环都是域。
+
+\textbf{证明思路.} 设 $S$ 是有限整环。对任意 $a\ne0$，映射
+\[
+\varphi_a:S-\{0\}\to S-\{0\},\qquad \varphi_a(x)=ax
+\]
+由消去律知单射。有限集上的单射必为满射，故存在 $x$ 使 $ax=1$。所以每个非零元素都有乘法逆元，$S$ 是域。
+
+\section{5.8 格和布尔代数}
+
+\subsection{格的概念}
+
+\textbf{格.} 若偏序集 $\langle L,\le\rangle$ 中任意两个元素都有最大下界和最小上界，则称其为格。
+
+记
+\[
+a\vee b=\LUB\{a,b\},\qquad a\wedge b=\GLB\{a,b\}.
+\]
+这里的 $\vee,\wedge$ 是格上的并、交运算，不是命题逻辑中的析取、合取符号本身。
+
+\textbf{例题.}
+\begin{enumerate}
+  \item $\langle \Pow(S),\subseteq\rangle$ 是格，其中
+  \[
+  A\vee B=A\cup B,\qquad A\wedge B=A\cap B.
+  \]
+  \item $\langle \Z^+,\,|\rangle$ 是格，其中
+  \[
+  m\vee n=\lcm(m,n),\qquad m\wedge n=\gcd(m,n).
+  \]
+\end{enumerate}
+
+\textbf{对偶性质.} 若命题 $P$ 在任意格上成立，则把 $\vee,\wedge,\le$ 分别换成 $\wedge,\vee,\ge$ 后得到的对偶命题也成立。
+
+\textbf{定理 5.8.1 格的基本律.} 对任意 $a,b,c\in L$：
+\[
+a\vee a=a,\qquad a\wedge a=a\quad\text{(幂等律)}
+\]
+\[
+a\vee b=b\vee a,\qquad a\wedge b=b\wedge a\quad\text{(交换律)}
+\]
+\[
+a\vee(b\vee c)=(a\vee b)\vee c,\qquad
+a\wedge(b\wedge c)=(a\wedge b)\wedge c\quad\text{(结合律)}
+\]
+\[
+a\wedge(a\vee b)=a,\qquad a\vee(a\wedge b)=a\quad\text{(吸收律)}.
+\]
+
+\textbf{证明示例.} 对幂等律，由自反性 $a\le a$ 知 $a$ 是 $\{a,a\}$ 的上界。又 $a\vee a$ 是最小上界，所以 $a\vee a\le a$；另一方面 $a\le a\vee a$，由反对称性得 $a\vee a=a$。对偶得 $a\wedge a=a$。
+
+\textbf{代数刻画.} 若非空集合 $L$ 上有两个二元运算 $\wedge,\vee$，并满足交换律、结合律、吸收律，则可定义一种偏序使 $\langle L,\le\rangle$ 成为格。
+
+\subsection{特殊的格}
+
+\textbf{分配格.} 若
+\[
+a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c),
+\]
+\[
+a\vee(b\wedge c)=(a\vee b)\wedge(a\vee c),
+\]
+则称 $L$ 为分配格。课件指出：在格中，上述两个分配式只要一个成立，另一个也成立。
+
+\textbf{有界格.} 若存在全下界 $0$ 与全上界 $1$，则称为有界格。全下界和全上界如果存在，则唯一。
+
+\textbf{证明唯一性.} 若 $1,1'$ 都是全上界，则 $1'\le1$ 且 $1\le1'$，由反对称性得 $1=1'$；全下界同理。
+
+\textbf{补元.} 在有界格中，若
+\[
+a\vee b=1,\qquad a\wedge b=0,
+\]
+则 $b$ 是 $a$ 的补元。补元相互；有界格中元素不一定有补元，有补元也不一定唯一；$0$ 与 $1$ 互为唯一补元。
+
+\textbf{有补格.} 有界格中每个元素至少有一个补元，则称为有补格。
+
+\textbf{定理 5.8.8.} 有补分配格中每个元素的补元唯一。
+
+\textbf{证明思路.} 若 $b,c$ 都是 $a$ 的补元，则
+\[
+b=b\wedge1=b\wedge(a\vee c)=(b\wedge a)\vee(b\wedge c)=0\vee(b\wedge c)=b\wedge c.
+\]
+同理 $c=b\wedge c$，故 $b=c$。
+
+\textbf{定理 5.8.9.} 有补分配格中
+\[
+(a')'=a.
+\]
+因为 $a$ 与 $a''$ 都是 $a'$ 的补元，由补元唯一得 $a''=a$。
+
+\subsection{布尔代数}
+
+\textbf{定义一.} 至少含两个元素的有补分配格称为布尔代数。
+
+\textbf{定义二.} 代数系统 $\langle B,\wedge,\vee,{}'\rangle$ 中，$\wedge,\vee$ 是二元运算，${}'$ 是一元运算，若满足：
+\begin{enumerate}
+  \item 交换律；
+  \item 分配律；
+  \item 同一律：存在 $0,1\in B$，使 $a\wedge1=a,\ a\vee0=a$；
+  \item 补元律：每个 $a$ 都有 $a'$，使 $a\wedge a'=0,\ a\vee a'=1$，
+\end{enumerate}
+则称其为布尔代数。
+
+\textbf{例题.}
+\begin{enumerate}
+  \item $\{0,1\}$ 关于通常逻辑与、或、非构成布尔代数。
+  \item 若 $S\ne\varnothing$，则
+  \[
+  \langle \Pow(S),\cap,\cup,\sim,\varnothing,S\rangle
+  \]
+  是布尔代数。
+  \item 命题公式的真值运算系统 $\langle P,\wedge,\vee,\neg,0,1\rangle$ 是布尔代数。
+\end{enumerate}
+
+\textbf{原子.} 若 $a$ 覆盖 $0$，即 $0<a$ 且二者之间没有其它元素，则 $a$ 是布尔代数的一个原子。有限布尔代数中：
+\[
+\text{若有 }n\text{ 个原子，则有 }2^n\text{ 个元素}.
+\]
+并且任意两个具有 $2^n$ 个元素的布尔代数互相同构。该结论不适用于无限布尔代数。
+
+\begin{exercisebox}
+本节课后题未在本次作业重点列表中单独指定，但考试可能以概念判断出现。标准写法：判断格先找任意两元素的上确界、下确界；判断布尔代数先写“有界、分配、有补且至少两个元素”，或按代数定义检查交换律、分配律、同一律、补元律。
+\end{exercisebox}
+
+\section{第五章课后题按知识点索引}
+
+\begin{longtable}{p{0.23\textwidth}p{0.23\textwidth}p{0.43\textwidth}}
+\toprule
+知识点 & 课后题 & 写作重点\\
+\midrule
+二元运算定义与计数 & 1 & 说明二元运算是 $S\times S\to S$ 的函数，计算函数个数。\\
+运算性质、幺元、零元、逆元 & 3, 5 & 逐项验证交换律、结合律、幂等律；求特殊元素时写“设为未知元再解”。\\
+半群、独异点、群 & 8(1), 9, 12, 13, 18 & 证明群必须围绕“封结幺逆”；构造新运算时要重新求新幺元和新逆元。\\
+子群判定 & 14 & 明确使用子群判定定理二：非空且 $xy^{-1}\in H$。\\
+元素阶、生成元、子群 & 28 & 先写单位元，再按幂次求元素阶；生成元必须能遍历全群。\\
+陪集与拉格朗日 & 28，模 6 加群重点题 & 陪集是集合，不是元素；写清代表元、左陪集、右陪集以及不同陪集。\\
+环、域、格、布尔代数 & 课件概念题 & 按定义逐项判断，尤其注意“域要求非零元素对乘法成群”。\\
+\bottomrule
+\end{longtable}
+
+\section{第五章高频题标准答题模板}
+
+\subsection*{模板 1：判断是否为群}
+\begin{methodbox}
+设待判断结构为 $\langle G,*\rangle$。
+\begin{enumerate}
+  \item 封闭性：任取 $a,b\in G$，说明 $a*b\in G$；
+  \item 结合律：计算 $(a*b)*c$ 与 $a*(b*c)$；
+  \item 幺元：设幺元为 $e$，验证 $e*a=a*e=a$；
+  \item 逆元：对任意 $a\in G$，找 $a^{-1}$ 并验证 $a*a^{-1}=a^{-1}*a=e$。
+\end{enumerate}
+最后写：“由群的定义，$\langle G,*\rangle$ 是群。”
+\end{methodbox}
+
+\subsection*{模板 2：证明子群}
+\begin{methodbox}
+优先使用子群判定定理二。设 $H\subseteq G$。
+\[
+H\ne\varnothing,\qquad \forall x,y\in H,\ xy^{-1}\in H.
+\]
+于是由子群判定定理二，$\langle H,*\rangle$ 是 $\langle G,*\rangle$ 的子群。
+\end{methodbox}
+
+\subsection*{模板 3：求元素阶与生成子群}
+\begin{methodbox}
+先写单位元 $e$。依次计算
+\[
+a,a^2,a^3,\ldots
+\]
+直到第一次出现 $a^k=e$。则 $\ord(a)=k$，
+\[
+\langle a\rangle=\{e,a,a^2,\ldots,a^{k-1}\}.
+\]
+若 $\langle a\rangle=G$，则 $a$ 是生成元。
+\end{methodbox}
+
+\subsection*{模板 4：求陪集}
+\begin{methodbox}
+设 $H$ 是 $G$ 的子群。对每个代表元 $a$，计算
+\[
+aH=\{ah\mid h\in H\},\qquad Ha=\{ha\mid h\in H\}.
+\]
+若某个陪集已经出现，就合并；最后列出互不相同的陪集。写结论时说：“这些陪集两两相等或不交，且划分 $G$。”
+\end{methodbox}
+
+\subsection*{模板 5：证明同态或同构}
+\begin{methodbox}
+证明同态：构造 $f$，验证
+\[
+f(a*b)=f(a)\circ f(b).
+\]
+若有两个运算，两个等式都要写。证明同构还需补充：
+\[
+f\text{ 是单射且满射}.
+\]
+或直接给出反函数。
+\end{methodbox}
+
+\subsection*{模板 6：判断环、整环、域}
+\begin{methodbox}
+判断环：写 $\langle S,+\rangle$ 是交换群，$\langle S,\times\rangle$ 是半群，且乘法对加法分配。\\
+判断整环：在环基础上，写含幺、交换、无零因子。\\
+判断域：写 $S-\{0\}$ 对乘法构成交换群，或写每个非零元素都有乘法逆元。
+\end{methodbox}
+
+\subsection*{模板 7：判断格与布尔代数}
+\begin{methodbox}
+判断格：对任意 $a,b$，找 $a\vee b$ 和 $a\wedge b$。若某一对元素没有上确界或下确界，则不是格。\\
+判断布尔代数：先说明是有界分配格，再说明每个元素有补元且元素数至少为 $2$。
+\end{methodbox}
+
+\section{本章最后提醒}
+
+\begin{examnote}
+第五章核心是按定义写验证。证明群、子群、同态、环、格要写依据；求幺元、逆元、陪集、元素阶要展示过程。特别记住：子群写“非空”，陪集写集合括号，群题说明结合律可继承。
+\end{examnote}
+
+\end{document}

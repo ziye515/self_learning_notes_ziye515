@@ -1,0 +1,1566 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+
+\usepackage[margin=1.72cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[itemize]{leftmargin=2em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=1pt,topsep=2pt}
+\setlist[description]{leftmargin=2.5em,itemsep=1pt,topsep=2pt}
+\allowdisplaybreaks
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\newtheoremstyle{examstyle}
+  {4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{examstyle}
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}{命题}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{exercise}{课后题}[section]
+\newtheorem*{remark}{注意}
+\newtheorem*{method}{答题模板}
+
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\fld}{\operatorname{fld}}
+\newcommand{\id}{I}
+\newcommand{\compl}[1]{\overline{#1}}
+\newcommand{\boolle}{\le_{\mathrm B}}
+\newcommand{\cov}{\operatorname{COV}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE 第三章 集合与关系}\\[2mm]
+  {\large 考试指导式整理：概念、证明规范、例题与课后题}\\[1mm]
+  \small 目标：会用量词定义写集合证明，会用矩阵和图判断关系性质，会规范求闭包、等价类和偏序中的特殊元素。
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section*{本章总规范}
+\addcontentsline{toc}{section}{本章总规范}
+
+\begin{itemize}
+  \item 证明集合相等，通常写“任取 $x$”，再证
+  \[
+    x\in A \Longleftrightarrow x\in B.
+  \]
+  或者分别证明 $A\subseteq B$ 与 $B\subseteq A$。考试中不要只画文氏图。
+  \item 证明集合包含，写成
+  \[
+    x\in A \Longrightarrow x\in B.
+  \]
+  结尾要点明“故 $A\subseteq B$”。
+  \item 关系性质题必须先说明全集或底集 $A$，因为自反、反自反、反对称、传递都依赖 $A$。
+  \item 矩阵法判断关系性质时，用的是布尔矩阵运算：乘法中的加法换成“或”，乘法换成“与”。
+  \item 等价关系证明一定写全三条：自反、对称、传递。偏序关系证明一定写全三条：自反、反对称、传递。
+  \item 求极小、极大、最小、最大时先确认讨论的是偏序集的哪个子集 $B$；上下界可以不属于 $B$，但必须属于底集 $A$。
+\end{itemize}
+
+\newpage
+
+\section{集合的基本概念}
+
+\subsection{集合、元素与表示法}
+
+\begin{definition}[集合与元素]
+集合是若干对象组成的整体，对象称为集合的元素。若 $a$ 是 $A$ 的元素，记为 $a\in A$；否则记为 $a\notin A$。
+\end{definition}
+
+常用表示法：
+\begin{itemize}
+  \item 列举法：$A=\{1,2,3\}$。
+  \item 谓词描述法：$A=\{x\mid P(x)\}$，即所有满足性质 $P(x)$ 的 $x$。
+\end{itemize}
+
+元素的四个基本特点：
+\begin{enumerate}
+  \item 任意性：元素可以是数、字母、集合、序偶等对象。
+  \item 互异性：集合中相同元素只写一次，如 $\{1,1,2\}=\{1,2\}$。
+  \item 无序性：$\{1,2,3\}=\{3,2,1\}$。
+  \item 确定性：对任意对象 $x$，命题 $x\in A$ 必须有确定真假。
+\end{enumerate}
+
+\begin{remark}
+集合可以作为另一个集合的元素。例如 $A=\{a,b,\{c\}\}$ 时，$c\notin A$，但 $\{c\}\in A$。为避免罗素悖论，课程中采用通常的朴素约定：集合不把自身作为自身的元素，即 $A\notin A$。
+\end{remark}
+
+\begin{definition}[特殊集合]
+不含任何元素的集合称为空集，记为 $\varnothing$。相对某个讨论范围固定的全集记为 $E$。
+\end{definition}
+
+\subsection{包含、相等与真包含}
+
+\begin{definition}[子集]
+\[
+  A\subseteq B \Longleftrightarrow \forall x\,(x\in A\rightarrow x\in B).
+\]
+若 $A\subseteq B$，称 $A$ 是 $B$ 的子集。
+\end{definition}
+
+\begin{definition}[集合相等]
+\[
+  A=B \Longleftrightarrow A\subseteq B\ \text{且}\ B\subseteq A.
+\]
+等价地，
+\[
+  A=B \Longleftrightarrow \forall x\,(x\in A\leftrightarrow x\in B).
+\]
+\end{definition}
+
+\begin{definition}[真子集]
+\[
+  A\subsetneq B \Longleftrightarrow A\subseteq B\ \text{且}\ A\neq B.
+\]
+也可写成
+\[
+  A\subsetneq B \Longleftrightarrow
+  \forall x(x\in A\rightarrow x\in B)\ \text{且}\ \exists x(x\in B\land x\notin A).
+\]
+\end{definition}
+
+\begin{remark}[常见否定]
+\[
+  A\nsubseteq B \Longleftrightarrow \exists x(x\in A\land x\notin B).
+\]
+这是由
+\[
+  \neg\forall x(x\in A\rightarrow x\in B)
+  \Longleftrightarrow
+  \exists x(x\in A\land x\notin B)
+\]
+得到的。考试中写“找反例元素”时，本质依据就是这个量词否定。
+\end{remark}
+
+\begin{theorem}[包含关系的基本性质]
+对任意集合 $A,B,C$：
+\begin{enumerate}
+  \item $A\subseteq A$；
+  \item 若 $A\subseteq B$ 且 $B\subseteq A$，则 $A=B$；
+  \item 若 $A\subseteq B$ 且 $B\subseteq C$，则 $A\subseteq C$。
+\end{enumerate}
+因此 $\subseteq$ 具有自反性、反对称性和传递性。
+\end{theorem}
+
+\begin{proof}
+以传递性为例。任取 $x$，若 $x\in A$，由 $A\subseteq B$ 得 $x\in B$；再由 $B\subseteq C$ 得 $x\in C$。故 $x\in A\rightarrow x\in C$，所以 $A\subseteq C$。
+\end{proof}
+
+\begin{theorem}[空集与全集]
+对任意集合 $A$，有
+\[
+  \varnothing\subseteq A\subseteq E.
+\]
+特别地，空集唯一。
+\end{theorem}
+
+\begin{proof}
+证明 $\varnothing\subseteq A$：任取 $x$，命题 $x\in\varnothing$ 恒为假，所以蕴含式 $x\in\varnothing\rightarrow x\in A$ 恒为真，故 $\varnothing\subseteq A$。若 $\varnothing_1,\varnothing_2$ 都是空集，则 $\varnothing_1\subseteq\varnothing_2$ 且 $\varnothing_2\subseteq\varnothing_1$，故二者相等。
+\end{proof}
+
+\subsection{幂集}
+
+\begin{definition}[幂集]
+集合 $A$ 的所有子集组成的集合称为 $A$ 的幂集：
+\[
+  \Pow(A)=\{B\mid B\subseteq A\}.
+\]
+也常记为 $2^A$。
+\end{definition}
+
+若 $|A|=n$，则 $A$ 的子集总数为 $2^n$，其中 $m$ 元子集个数为 $\binom{n}{m}$。
+
+\begin{example}[空集与幂集]
+\[
+  \Pow(\varnothing)=\{\varnothing\}.
+\]
+若 $A=\{\varnothing\}$，则
+\[
+  \Pow(A)=\{\varnothing,\{\varnothing\}\}.
+\]
+若 $B=\Pow(A)$，则
+\[
+  \Pow(B)=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}.
+\]
+\end{example}
+
+\begin{exercise}[元素与子集判断]
+设 $A=\{a,\{a\}\}$，判断下列命题：
+\[
+\begin{array}{c|c}
+\text{命题} & \text{真假及依据}\\
+\hline
+a\in A\land a\subseteq A & \text{假。}a\in A\text{ 真，但 }a\subseteq A\text{ 不成立}\\
+\{a\}\in A\land \{a\}\subseteq A & \text{真。}\{a\}\in A\text{ 且 }a\in A\\
+\{\{a\}\}\in A\land \{\{a\}\}\subseteq A & \text{假。前半句不成立}\\
+\varnothing\in A\land \varnothing\subseteq A & \text{假。}\varnothing\in A\text{ 不成立，}\varnothing\subseteq A\text{ 成立}
+\end{array}
+\]
+\end{exercise}
+
+\begin{exercise}[幂集计算]
+若 $C=\{\varnothing,\{\varnothing\}\}$，则
+\[
+  \Pow(C)=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},C\}.
+\]
+注意 $\varnothing$、$\{\varnothing\}$、$\{\{\varnothing\}\}$ 是三个不同对象。
+\end{exercise}
+
+\section{集合的运算}
+
+\subsection{基本运算}
+
+设 $A,B\subseteq E$。
+\[
+\begin{aligned}
+A\cap B&=\{x\mid x\in A\land x\in B\},\\
+A\cup B&=\{x\mid x\in A\lor x\in B\},\\
+A-B&=\{x\mid x\in A\land x\notin B\},\\
+\compl{A}&=\{x\mid x\in E\land x\notin A\},\\
+A\oplus B&=\{x\mid (x\in A\land x\notin B)\lor(x\notin A\land x\in B)\}.
+\end{aligned}
+\]
+
+其中 $A\oplus B$ 称为对称差，满足
+\[
+  A\oplus B=(A-B)\cup(B-A)=(A\cup B)-(A\cap B).
+\]
+
+\subsection{集合恒等式}
+
+常用恒等式如下，证明时可用逻辑等值演算，也可用已知集合代数律。
+
+\begin{longtable}{>{\bfseries}p{3.1cm}p{11.5cm}}
+\toprule
+名称 & 公式\\
+\midrule
+\endhead
+幂等律 & $A\cup A=A,\quad A\cap A=A$\\
+交换律 & $A\cup B=B\cup A,\quad A\cap B=B\cap A$\\
+结合律 & $(A\cup B)\cup C=A\cup(B\cup C),\quad (A\cap B)\cap C=A\cap(B\cap C)$\\
+分配律 & $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$；
+$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$\\
+同一律 & $A\cup\varnothing=A,\quad A\cap E=A$\\
+零律 & $A\cup E=E,\quad A\cap\varnothing=\varnothing$\\
+补元律 & $A\cup\compl A=E,\quad A\cap\compl A=\varnothing$\\
+双重补元律 & $\compl{\compl A}=A$\\
+吸收律 & $A\cup(A\cap B)=A,\quad A\cap(A\cup B)=A$\\
+差集化交补 & $A-B=A\cap\compl B$\\
+De Morgan律 & $\compl{B\cup C}=\compl B\cap\compl C,\quad
+\compl{B\cap C}=\compl B\cup\compl C$\\
+\bottomrule
+\end{longtable}
+
+对称差还满足
+\[
+  A\oplus A=\varnothing,\quad A\oplus\varnothing=A,\quad
+  A\oplus B=B\oplus A,\quad
+  (A\oplus B)\oplus C=A\oplus(B\oplus C).
+\]
+并且有消去律：
+\[
+  A\oplus B=A\oplus C\Longrightarrow B=C.
+\]
+
+\begin{method}[集合证明的标准写法]
+证明 $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$：
+\[
+\begin{aligned}
+x\in A\cup(B\cap C)
+&\Longleftrightarrow x\in A\lor(x\in B\land x\in C)\\
+&\Longleftrightarrow (x\in A\lor x\in B)\land(x\in A\lor x\in C)\\
+&\Longleftrightarrow x\in A\cup B\ \land\ x\in A\cup C\\
+&\Longleftrightarrow x\in (A\cup B)\cap(A\cup C).
+\end{aligned}
+\]
+故两集合相等。每一步都对应逻辑等值式，考试中这种写法最稳。
+\end{method}
+
+\begin{example}[差集公式]
+证明 $A-B=A\cap\compl B$。
+\[
+\begin{aligned}
+x\in A-B
+&\Longleftrightarrow x\in A\land x\notin B\\
+&\Longleftrightarrow x\in A\land x\in \compl B\\
+&\Longleftrightarrow x\in A\cap\compl B.
+\end{aligned}
+\]
+\end{example}
+
+\begin{example}[幂集与包含]
+证明 $\Pow(A)\cup\Pow(B)\subseteq\Pow(A\cup B)$。
+
+任取 $X\in\Pow(A)\cup\Pow(B)$，则 $X\in\Pow(A)$ 或 $X\in\Pow(B)$。若 $X\subseteq A$，由 $A\subseteq A\cup B$ 得 $X\subseteq A\cup B$；若 $X\subseteq B$，同理 $X\subseteq A\cup B$。故 $X\in\Pow(A\cup B)$，所以
+\[
+  \Pow(A)\cup\Pow(B)\subseteq\Pow(A\cup B).
+\]
+注意一般不能写等号。例如 $A=\{1\},B=\{2\}$ 时，$\{1,2\}\in\Pow(A\cup B)$，但不在 $\Pow(A)\cup\Pow(B)$ 中。
+\end{example}
+
+\subsection{幂集与集合运算的关系}
+
+\[
+\begin{aligned}
+A\subseteq B &\Longleftrightarrow \Pow(A)\subseteq\Pow(B),\\
+A=B &\Longleftrightarrow \Pow(A)=\Pow(B),\\
+\Pow(A)\cap\Pow(B)&=\Pow(A\cap B),\\
+\Pow(A)\cup\Pow(B)&\subseteq\Pow(A\cup B).
+\end{aligned}
+\]
+
+\begin{proof}[证明 $\Pow(A)\cap\Pow(B)=\Pow(A\cap B)$]
+任取 $X$，
+\[
+\begin{aligned}
+X\in\Pow(A)\cap\Pow(B)
+&\Longleftrightarrow X\subseteq A\land X\subseteq B\\
+&\Longleftrightarrow X\subseteq A\cap B\\
+&\Longleftrightarrow X\in\Pow(A\cap B).
+\end{aligned}
+\]
+\end{proof}
+
+\subsection{容斥原理}
+
+两个集合：
+\[
+  |A\cup B|=|A|+|B|-|A\cap B|.
+\]
+三个集合：
+\[
+  |A\cup B\cup C|
+  =|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.
+\]
+一般地，
+\[
+\left|\bigcup_{i=1}^n A_i\right|
+=\sum_i |A_i|-\sum_{i<j}|A_i\cap A_j|
++\sum_{i<j<k}|A_i\cap A_j\cap A_k|-\cdots+(-1)^{n-1}|A_1\cap\cdots\cap A_n|.
+\]
+
+\begin{exercise}[集合运算计算]
+设 $E=\mathbb Z^+$，
+\[
+A=\{x\mid x^2<50\}=\{1,2,3,4,5,6,7\},
+\]
+\[
+B=\{x\mid x\text{ 是 }30\text{ 的正因数}\}=\{1,2,3,5,6,10,15,30\},
+\quad C=\{1,3,5,7\}.
+\]
+则
+\[
+\begin{aligned}
+A\oplus B&=(A-B)\cup(B-A)=\{4,7,10,15,30\},\\
+C-(A\cap B)&=C-\{1,2,3,5,6\}=\{7\},\\
+(B-C)\cup(B\oplus C)&=\{2,6,7,10,15,30\}.
+\end{aligned}
+\]
+写计算题时先列出中间集合，能减少漏元素。
+\end{exercise}
+
+\begin{exercise}[恒等式证明]
+证明
+\[
+  (A\cup B)-(A\cap B)=(A-B)\cup(B-A).
+\]
+由差集公式：
+\[
+\begin{aligned}
+(A\cup B)-(A\cap B)
+&=(A\cup B)\cap\compl{(A\cap B)}\\
+&=(A\cup B)\cap(\compl A\cup\compl B)\\
+&=[A\cap(\compl A\cup\compl B)]\cup[B\cap(\compl A\cup\compl B)]\\
+&=(A\cap\compl B)\cup(B\cap\compl A)\\
+&=(A-B)\cup(B-A).
+\end{aligned}
+\]
+\end{exercise}
+
+\begin{exercise}[吸收型恒等式]
+证明
+\[
+  A\cap(B\cup\compl A)=A\cap B.
+\]
+\[
+  A\cap(B\cup\compl A)
+  =(A\cap B)\cup(A\cap\compl A)
+  =(A\cap B)\cup\varnothing
+  =A\cap B.
+\]
+\end{exercise}
+
+\begin{exercise}[容斥应用]
+全班 $25$ 人，打篮球 $13$ 人，打排球 $12$ 人，打网球 $6$ 人，既打篮球又打排球 $6$ 人，既打篮球又打网球 $5$ 人，三种球都打 $2$ 人；且打网球者都打篮球或排球。求三种球都不打的人数。
+
+设三类学生集合为 $A,B,C$。由
+\[
+  C=(A\cap C)\cup(B\cap C)
+\]
+得
+\[
+  6=5+|B\cap C|-2,\quad |B\cap C|=3.
+\]
+于是
+\[
+  |A\cup B\cup C|
+  =13+12+6-6-5-3+2=19.
+\]
+所以三种球都不打的人数为
+\[
+  25-19=6.
+\]
+也可注意到 $C\subseteq A\cup B$，故 $|A\cup B\cup C|=|A\cup B|=13+12-6=19$。
+\end{exercise}
+
+\section{序偶与笛卡儿积}
+
+\subsection{序偶和 n 元组}
+
+\begin{definition}[序偶]
+由两个对象 $x,y$ 按顺序组成的对象称为序偶，记为 $\langle x,y\rangle$。两个序偶相等当且仅当对应分量相等：
+\[
+  \langle x,y\rangle=\langle u,v\rangle
+  \Longleftrightarrow x=u\ \text{且}\ y=v.
+\]
+\end{definition}
+
+若 $x\neq y$，一般 $\langle x,y\rangle\neq\langle y,x\rangle$。这正是序偶与集合 $\{x,y\}$ 的区别。
+
+\begin{example}
+若
+\[
+  \langle x+4,5\rangle=\langle 3,2x+y\rangle,
+\]
+则由序偶相等的定义得
+\[
+  x+4=3,\quad 5=2x+y,
+\]
+所以 $x=-1,y=7$。
+\end{example}
+
+\subsection{笛卡儿积}
+
+\begin{definition}[笛卡儿积]
+集合 $A,B$ 的笛卡儿积为
+\[
+  A\times B=\{\langle x,y\rangle\mid x\in A\land y\in B\}.
+\]
+若 $|A|=m,|B|=n$，则 $|A\times B|=mn$。
+\end{definition}
+
+\begin{example}
+若 $A=\{1,2\}$，则
+\[
+\Pow(A)=\{\varnothing,\{1\},\{2\},A\}.
+\]
+于是 $\Pow(A)\times A$ 中有 $8$ 个序偶：
+\[
+\begin{aligned}
+&\langle\varnothing,1\rangle,\langle\varnothing,2\rangle,
+\langle\{1\},1\rangle,\langle\{1\},2\rangle,\\
+&\langle\{2\},1\rangle,\langle\{2\},2\rangle,
+\langle A,1\rangle,\langle A,2\rangle.
+\end{aligned}
+\]
+\end{example}
+
+笛卡儿积的常用性质：
+\begin{enumerate}
+  \item $A\times\varnothing=\varnothing$，$\varnothing\times A=\varnothing$。
+  \item 一般 $A\times B\neq B\times A$。
+  \item 一般 $(A\times B)\times C\neq A\times(B\times C)$。
+  \item $A\times(B\cup C)=(A\times B)\cup(A\times C)$。
+  \item $A\times(B\cap C)=(A\times B)\cap(A\times C)$。
+  \item 若 $A\subseteq C$ 且 $B\subseteq D$，则 $A\times B\subseteq C\times D$。
+\end{enumerate}
+
+\begin{remark}
+第 6 条的逆命题一般不成立，因为空集会使笛卡儿积变成空集。例如 $A=\varnothing,B=\{1\},C=\{2\},D=\{3\}$，则 $A\times B=\varnothing\subseteq C\times D$，但 $B\nsubseteq D$。
+\end{remark}
+
+\begin{example}[分配律证明]
+证明 $A\times(B\cup C)=(A\times B)\cup(A\times C)$。
+\[
+\begin{aligned}
+\langle x,y\rangle\in A\times(B\cup C)
+&\Longleftrightarrow x\in A\land y\in B\cup C\\
+&\Longleftrightarrow x\in A\land(y\in B\lor y\in C)\\
+&\Longleftrightarrow (x\in A\land y\in B)\lor(x\in A\land y\in C)\\
+&\Longleftrightarrow \langle x,y\rangle\in A\times B
+\ \text{或}\ \langle x,y\rangle\in A\times C\\
+&\Longleftrightarrow \langle x,y\rangle\in(A\times B)\cup(A\times C).
+\end{aligned}
+\]
+\end{example}
+
+\begin{exercise}[笛卡儿积与集合运算]
+证明
+\[
+  (A\times C)\cap(B\times D)=(A\cap B)\times(C\cap D).
+\]
+任取序偶 $\langle x,y\rangle$，
+\[
+\begin{aligned}
+\langle x,y\rangle\in(A\times C)\cap(B\times D)
+&\Longleftrightarrow (x\in A\land y\in C)\land(x\in B\land y\in D)\\
+&\Longleftrightarrow x\in A\cap B\land y\in C\cap D\\
+&\Longleftrightarrow \langle x,y\rangle\in(A\cap B)\times(C\cap D).
+\end{aligned}
+\]
+\end{exercise}
+
+\begin{exercise}[只成立包含的式子]
+证明
+\[
+  (A\times C)\cup(B\times D)\subseteq(A\cup B)\times(C\cup D).
+\]
+若 $\langle x,y\rangle\in(A\times C)\cup(B\times D)$，则 $x\in A,y\in C$，或 $x\in B,y\in D$。两种情况下都有 $x\in A\cup B$ 且 $y\in C\cup D$，故结论成立。
+
+一般不能写等号。例如 $A=\{1\},B=\{2\},C=\{3\},D=\{4\}$，则 $\langle1,4\rangle\in(A\cup B)\times(C\cup D)$，但不属于左边。
+\end{exercise}
+
+\section{关系}
+
+\subsection{关系的定义、定义域和值域}
+
+\begin{definition}[二元关系]
+设 $A,B$ 是非空集合。$A\times B$ 的任一子集 $R$ 称为从 $A$ 到 $B$ 的二元关系，即
+\[
+  R\subseteq A\times B.
+\]
+若 $A=B$，则称 $R$ 是 $A$ 上的二元关系。
+\end{definition}
+
+若 $|A|=m,|B|=n$，则从 $A$ 到 $B$ 的二元关系共有
+\[
+  2^{mn}
+\]
+个。若 $A$ 有 $n$ 个元素，则 $A$ 上的二元关系共有 $2^{n^2}$ 个。
+
+\begin{definition}[定义域、值域、域]
+对关系 $R$：
+\[
+\begin{aligned}
+\dom R&=\{x\mid \exists y,\langle x,y\rangle\in R\},\\
+\ran R&=\{y\mid \exists x,\langle x,y\rangle\in R\},\\
+\fld R&=\dom R\cup\ran R.
+\end{aligned}
+\]
+\end{definition}
+
+\begin{definition}[$n$ 元关系]
+若
+\[
+  R\subseteq A_1\times A_2\times\cdots\times A_n,
+\]
+则称 $R$ 是 $A_1,A_2,\ldots,A_n$ 上的 $n$ 元关系。若 $A_1=\cdots=A_n=A$，则称为 $A$ 上的 $n$ 元关系。
+\end{definition}
+
+\subsection{特殊关系与表示法}
+
+常见特殊关系：
+\[
+\varnothing,\quad E_{A\times B}=A\times B,\quad
+I_A=\{\langle x,x\rangle\mid x\in A\}.
+\]
+其中 $\varnothing$ 称为空关系，$A\times B$ 称为全关系，$I_A$ 称为恒等关系。
+
+有限关系的三种表示方式：
+\begin{itemize}
+  \item 集合法：直接列出所有序偶。
+  \item 矩阵法：行按 $A$ 排列，列按 $B$ 排列；若 $\langle a_i,b_j\rangle\in R$，矩阵第 $i$ 行第 $j$ 列为 $1$，否则为 $0$。
+  \item 关系图：把元素画成点，有序对 $\langle x,y\rangle$ 画作从 $x$ 到 $y$ 的有向边。
+\end{itemize}
+
+\begin{example}[关系矩阵]
+设 $A=\{1,2,3\}$，$B=\{a,b,c,d\}$，
+\[
+  R=\{\langle1,a\rangle,\langle1,b\rangle,\langle2,d\rangle,\langle3,c\rangle\}.
+\]
+按行 $1,2,3$，列 $a,b,c,d$ 排列，
+\[
+  M_R=
+  \begin{bmatrix}
+  1&1&0&0\\
+  0&0&0&1\\
+  0&0&1&0
+  \end{bmatrix}.
+\]
+若 $S$ 是 $A$ 上的 $\le$ 关系，则
+\[
+S=\{\langle1,1\rangle,\langle1,2\rangle,\langle1,3\rangle,
+\langle2,2\rangle,\langle2,3\rangle,\langle3,3\rangle\},
+\quad
+M_S=\begin{bmatrix}
+1&1&1\\
+0&1&1\\
+0&0&1
+\end{bmatrix}.
+\]
+\end{example}
+
+\subsection{关系运算：逆与复合}
+
+关系本质上是集合，所以可以做并、交、差、补、对称差等集合运算。
+
+\begin{definition}[复合关系]
+若 $R\subseteq A\times B$，$S\subseteq B\times C$，则
+\[
+  R\circ S=\{\langle x,z\rangle\mid x\in A,z\in C,\exists y\in B
+  (\langle x,y\rangle\in R\land\langle y,z\rangle\in S)\}.
+\]
+本课程采用右复合记号：先经过 $R$，再经过 $S$，记作 $R\circ S$。
+\end{definition}
+
+\begin{definition}[逆关系]
+\[
+  R^{-1}=\{\langle y,x\rangle\mid \langle x,y\rangle\in R\}.
+\]
+\end{definition}
+
+矩阵公式：
+\[
+  M_{R\circ S}=M_R\odot M_S,\qquad
+  M_{R^{-1}}=M_R^{\mathsf T},
+\]
+其中 $\odot$ 是布尔矩阵乘法。
+
+\begin{example}[复合与逆]
+设
+\[
+\begin{aligned}
+A&=\{a,b,c\},\quad B=\{1,2,3,4\},\quad C=\{x,y,z\},\\
+R&=\{\langle a,1\rangle,\langle a,2\rangle,\langle b,4\rangle,\langle c,3\rangle\},\\
+S&=\{\langle1,y\rangle,\langle3,x\rangle,\langle4,z\rangle\}.
+\end{aligned}
+\]
+则
+\[
+  R\circ S=\{\langle a,y\rangle,\langle b,z\rangle,\langle c,x\rangle\},
+\]
+\[
+  R^{-1}=\{\langle1,a\rangle,\langle2,a\rangle,\langle3,c\rangle,\langle4,b\rangle\}.
+\]
+\end{example}
+
+\begin{theorem}[逆与复合的基本性质]
+设相关关系的复合有意义，则：
+\begin{enumerate}
+  \item $\dom R^{-1}=\ran R$，$\ran R^{-1}=\dom R$；
+  \item $(R^{-1})^{-1}=R$；
+  \item $(R\cup S)^{-1}=R^{-1}\cup S^{-1}$，$(R\cap S)^{-1}=R^{-1}\cap S^{-1}$，$(R-S)^{-1}=R^{-1}-S^{-1}$；
+  \item $(R\circ S)^{-1}=S^{-1}\circ R^{-1}$；
+  \item $(R\circ S)\circ W=R\circ(S\circ W)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明 $(R\circ S)^{-1}=S^{-1}\circ R^{-1}$]
+任取 $\langle z,x\rangle$，
+\[
+\begin{aligned}
+\langle z,x\rangle\in(R\circ S)^{-1}
+&\Longleftrightarrow \langle x,z\rangle\in R\circ S\\
+&\Longleftrightarrow \exists y(\langle x,y\rangle\in R\land \langle y,z\rangle\in S)\\
+&\Longleftrightarrow \exists y(\langle z,y\rangle\in S^{-1}\land \langle y,x\rangle\in R^{-1})\\
+&\Longleftrightarrow \langle z,x\rangle\in S^{-1}\circ R^{-1}.
+\end{aligned}
+\]
+\end{proof}
+
+\subsection{关系的幂}
+
+\begin{definition}[关系的幂]
+设 $R$ 是 $A$ 上的关系：
+\[
+  R^0=I_A,\qquad R^1=R,\qquad R^{n+1}=R^n\circ R.
+\]
+\end{definition}
+
+幂的性质：
+\[
+  R^m\circ R^n=R^{m+n},\qquad (R^m)^n=R^{mn},\qquad
+  (R^m)^{-1}=(R^{-1})^m.
+\]
+若 $A$ 有限，则 $A$ 上关系的可能个数有限，故 $R^0,R^1,R^2,\ldots$ 中必有重复。
+
+\begin{proposition}[单调性]
+若 $R_1\subseteq R_2$，则
+\[
+  R_1^{-1}\subseteq R_2^{-1},\qquad R_1^n\subseteq R_2^n.
+\]
+\end{proposition}
+
+\begin{exercise}[包含关系的矩阵]
+设 $A=\{1,2\}$，在 $\Pow(A)$ 上定义 $XRY\Longleftrightarrow X\subseteq Y$。按
+\[
+  \varnothing,\{1\},\{2\},A
+\]
+排列，关系矩阵为
+\[
+  M_R=
+  \begin{bmatrix}
+  1&1&1&1\\
+  0&1&0&1\\
+  0&0&1&1\\
+  0&0&0&1
+  \end{bmatrix}.
+\]
+这是典型的包含偏序矩阵。
+\end{exercise}
+
+\begin{exercise}[布尔矩阵乘法]
+设
+\[
+\begin{aligned}
+R=&\{\langle a_1,b_1\rangle,\langle a_1,b_4\rangle,\langle a_2,b_3\rangle,
+\langle a_3,b_2\rangle,\langle a_3,b_4\rangle,\langle a_4,b_2\rangle,\langle a_4,b_3\rangle\},\\
+S=&\{\langle b_1,c_2\rangle,\langle b_1,c_3\rangle,\langle b_2,c_2\rangle,
+\langle b_3,c_1\rangle,\langle b_3,c_3\rangle\}.
+\end{aligned}
+\]
+则
+\[
+M_R=\begin{bmatrix}
+1&0&0&1\\
+0&0&1&0\\
+0&1&0&1\\
+0&1&1&0
+\end{bmatrix},\quad
+M_S=\begin{bmatrix}
+0&1&1\\
+0&1&0\\
+1&0&1\\
+0&0&0
+\end{bmatrix}.
+\]
+布尔乘积给出
+\[
+M_{R\circ S}=
+\begin{bmatrix}
+0&1&1\\
+1&0&1\\
+0&1&0\\
+1&1&1
+\end{bmatrix}.
+\]
+由 $(R\circ S)^{-1}=S^{-1}\circ R^{-1}$，
+\[
+M_{S^{-1}\circ R^{-1}}=M_{R\circ S}^{\mathsf T}=
+\begin{bmatrix}
+0&1&0&1\\
+1&0&1&1\\
+1&1&0&1
+\end{bmatrix}.
+\]
+\end{exercise}
+
+\begin{exercise}[四循环关系]
+设 $A=\{1,2,3,4\}$，
+\[
+  R=\{\langle1,2\rangle,\langle2,3\rangle,\langle3,4\rangle,\langle4,1\rangle\}.
+\]
+则
+\[
+M_R=
+\begin{bmatrix}
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0
+\end{bmatrix},\quad
+M_{R^2}=
+\begin{bmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{bmatrix}.
+\]
+并且
+\[
+M_{R^{-1}}=
+\begin{bmatrix}
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0
+\end{bmatrix}.
+\]
+常用结果：
+\[
+R\cup I_A=r(R),\qquad R\cup R^{-1}=s(R),
+\]
+且由于四循环可以沿边走到任意点，
+\[
+  R\cup R^2\cup R^3\cup R^4=A\times A.
+\]
+\end{exercise}
+
+\begin{exercise}[关系计数]
+若 $|A|=n$，则 $A$ 上关系的计数如下：
+\[
+\begin{array}{c|c}
+\text{条件} & \text{个数}\\
+\hline
+\text{任意关系} & 2^{n^2}\\
+\text{自反关系} & 2^{n^2-n}\\
+\text{反自反关系} & 2^{n^2-n}\\
+\text{对称关系} & 2^{n(n+1)/2}\\
+\text{反对称关系} & 2^n3^{n(n-1)/2}\\
+\text{既非自反又非反自反} & (2^n-2)2^{n^2-n}\\
+\text{既对称又反对称} & 2^n
+\end{array}
+\]
+依据：自反和反自反固定主对角线；对称关系由主对角线和无序异点对决定；反对称关系中每对异点 $\{x,y\}$ 只能选“无边、$x\to y$、$y\to x$”三种，主对角线自由。
+\end{exercise}
+
+\section{关系的性质}
+
+\subsection{五种基本性质}
+
+以下均设 $R$ 是非空集合 $A$ 上的关系。
+
+\begin{definition}[自反与反自反]
+\[
+R\text{ 自反}\Longleftrightarrow \forall x\in A,\langle x,x\rangle\in R.
+\]
+\[
+R\text{ 反自反}\Longleftrightarrow \forall x\in A,\langle x,x\rangle\notin R.
+\]
+\end{definition}
+
+\begin{definition}[对称与反对称]
+\[
+R\text{ 对称}\Longleftrightarrow
+\forall x,y\in A(\langle x,y\rangle\in R\rightarrow \langle y,x\rangle\in R).
+\]
+\[
+R\text{ 反对称}\Longleftrightarrow
+\forall x,y\in A(\langle x,y\rangle\in R\land\langle y,x\rangle\in R\rightarrow x=y).
+\]
+等价地，若 $x\neq y$ 且 $\langle x,y\rangle\in R$，则 $\langle y,x\rangle\notin R$。
+\end{definition}
+
+\begin{definition}[传递]
+\[
+R\text{ 传递}\Longleftrightarrow
+\forall x,y,z\in A
+(\langle x,y\rangle\in R\land\langle y,z\rangle\in R\rightarrow\langle x,z\rangle\in R).
+\]
+\end{definition}
+
+\begin{remark}
+对称与反对称不是互为否定。有的关系既对称又反对称，例如 $I_A$；也可能既不对称又不反对称。空关系在非空 $A$ 上反自反、对称、反对称、传递，但不自反。
+\end{remark}
+
+\subsection{矩阵、图和集合判别法}
+
+\begin{longtable}{>{\bfseries}p{2.4cm}p{5.8cm}p{6.1cm}}
+\toprule
+性质 & 矩阵判别 & 集合判别\\
+\midrule
+\endhead
+自反 & 主对角线全为 $1$ & $I_A\subseteq R$\\
+反自反 & 主对角线全为 $0$ & $I_A\cap R=\varnothing$\\
+对称 & $M_R=M_R^{\mathsf T}$ & $R=R^{-1}$\\
+反对称 & $i\neq j$ 时不能同时有 $r_{ij}=r_{ji}=1$ & $R\cap R^{-1}\subseteq I_A$\\
+传递 & $M_R^2$ 中为 $1$ 的位置在 $M_R$ 中也为 $1$ & $R\circ R\subseteq R$\\
+\bottomrule
+\end{longtable}
+
+图形判别：
+\begin{itemize}
+  \item 自反：每个点都有环。
+  \item 反自反：没有任何环。
+  \item 对称：每条边都有反向边。
+  \item 反对称：不同点之间不能有成对反向边。
+  \item 传递：若有 $x\to y$ 和 $y\to z$，则必须有 $x\to z$。
+\end{itemize}
+
+\begin{theorem}
+关系 $R$ 传递当且仅当
+\[
+  R\circ R\subseteq R.
+\]
+\end{theorem}
+
+\begin{proof}
+必要性：若 $R$ 传递，任取 $\langle x,z\rangle\in R\circ R$，则存在 $y$ 使 $\langle x,y\rangle\in R$ 且 $\langle y,z\rangle\in R$。由传递性得 $\langle x,z\rangle\in R$，所以 $R\circ R\subseteq R$。
+
+充分性：若 $R\circ R\subseteq R$，且 $\langle x,y\rangle\in R,\langle y,z\rangle\in R$，则由复合定义 $\langle x,z\rangle\in R\circ R$，再由包含关系得 $\langle x,z\rangle\in R$。故 $R$ 传递。
+\end{proof}
+
+\subsection{性质在运算下的保持}
+
+设 $R_1,R_2$ 是 $A$ 上关系。常考结论如下：
+\begin{itemize}
+  \item 若 $R_1,R_2$ 自反，则 $R_1^{-1}$、$R_1\cup R_2$、$R_1\cap R_2$、$R_1\circ R_2$ 自反；差不一定自反。
+  \item 若 $R_1,R_2$ 反自反，则 $R_1^{-1}$、$R_1\cup R_2$、$R_1\cap R_2$、$R_1-R_2$ 反自反；复合不一定反自反。
+  \item 若 $R_1,R_2$ 对称，则 $R_1^{-1}$、$R_1\cup R_2$、$R_1\cap R_2$、$R_1-R_2$ 对称；复合不一定对称。
+  \item 若 $R_1,R_2$ 反对称，则 $R_1^{-1}$、$R_1\cap R_2$、$R_1-R_2$ 反对称；并和复合不一定反对称。
+  \item 若 $R_1,R_2$ 传递，则 $R_1^{-1}$、$R_1\cap R_2$ 传递；并、差、复合不一定传递。
+\end{itemize}
+
+\begin{exercise}[自反传递关系的复合]
+若 $R$ 自反且传递，证明
+\[
+  R\circ R=R.
+\]
+
+由传递性和上面的定理，$R\circ R\subseteq R$。
+
+反向包含：任取 $\langle x,y\rangle\in R$。因为 $R$ 自反，所以 $\langle x,x\rangle\in R$。于是由复合定义，取中间元 $x$，有
+\[
+  \langle x,y\rangle\in R\circ R.
+\]
+故 $R\subseteq R\circ R$。两边包含，结论成立。
+\end{exercise}
+
+\begin{exercise}[反自反传递推出反对称]
+若 $R$ 反自反且传递，证明 $R$ 反对称。
+
+反证。若存在 $x,y$ 使 $\langle x,y\rangle\in R$ 且 $\langle y,x\rangle\in R$，由传递性得 $\langle x,x\rangle\in R$，这与反自反性矛盾。因此不存在两个方向同时出现的异点边，故 $R$ 反对称。
+\end{exercise}
+
+\begin{exercise}[矩阵法判传递]
+若关系矩阵满足
+\[
+  M_R^2=M_R
+\]
+或更一般地 $M_R^2\boolle M_R$，则 $R$ 传递。书写时要说明：$M_R^2$ 是布尔平方；$M_R^2$ 中每个 $1$ 都落在 $M_R$ 的 $1$ 位置上，所以 $R\circ R\subseteq R$。
+\end{exercise}
+
+\section{关系的闭包}
+
+\subsection{闭包定义}
+
+\begin{definition}[闭包]
+设 $R$ 是 $A$ 上关系。若 $R_1$ 满足：
+\begin{enumerate}
+  \item $R_1$ 具有指定性质 $P$；
+  \item $R\subseteq R_1$；
+  \item 对任意具有性质 $P$ 且包含 $R$ 的关系 $R_2$，都有 $R_1\subseteq R_2$，
+\end{enumerate}
+则称 $R_1$ 是 $R$ 关于性质 $P$ 的闭包。
+\end{definition}
+
+三种基本闭包记号：
+\[
+  r(R):\text{自反闭包},\qquad s(R):\text{对称闭包},\qquad t(R):\text{传递闭包}.
+\]
+
+\begin{theorem}
+\[
+R\text{ 自反}\Longleftrightarrow r(R)=R,\quad
+R\text{ 对称}\Longleftrightarrow s(R)=R,\quad
+R\text{ 传递}\Longleftrightarrow t(R)=R.
+\]
+\end{theorem}
+
+\subsection{闭包的构造}
+
+\[
+\boxed{r(R)=R\cup I_A}
+\]
+\[
+\boxed{s(R)=R\cup R^{-1}}
+\]
+\[
+\boxed{t(R)=R\cup R^2\cup R^3\cup\cdots}
+\]
+若 $|A|=n$，则
+\[
+  t(R)=R\cup R^2\cup\cdots\cup R^n.
+\]
+矩阵形式：
+\[
+  M_{r(R)}=M_R\lor I,\qquad
+  M_{s(R)}=M_R\lor M_R^{\mathsf T},
+\]
+\[
+  M_{t(R)}=M_R\lor M_R^2\lor\cdots\lor M_R^n.
+\]
+
+\begin{remark}
+求 $t(R)$ 时，$R^k$ 表示长度为 $k$ 的有向通路能到达的点对。因此传递闭包就是“存在长度至少为 $1$ 的通路”的所有点对。
+\end{remark}
+
+\begin{example}
+设 $A=\{1,2,3\}$，
+\[
+  R=\{\langle1,2\rangle,\langle2,3\rangle,\langle3,1\rangle\}.
+\]
+则
+\[
+  r(R)=R\cup\{\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle\},
+\]
+\[
+  s(R)=R\cup\{\langle2,1\rangle,\langle3,2\rangle,\langle1,3\rangle\}.
+\]
+因为 $R$ 是三循环，从任一点沿边走可以到达任一点，所以
+\[
+  t(R)=A\times A.
+\]
+\end{example}
+
+\begin{theorem}[闭包的单调性]
+若 $R_1\subseteq R_2$，则
+\[
+  r(R_1)\subseteq r(R_2),\quad
+  s(R_1)\subseteq s(R_2),\quad
+  t(R_1)\subseteq t(R_2).
+\]
+\end{theorem}
+
+\begin{theorem}[闭包保持性质]
+\begin{enumerate}
+  \item 若 $R$ 自反，则 $s(R)$ 和 $t(R)$ 自反。
+  \item 若 $R$ 对称，则 $r(R)$ 和 $t(R)$ 对称。
+  \item 若 $R$ 传递，则 $r(R)$ 传递。
+\end{enumerate}
+\end{theorem}
+
+\begin{exercise}[闭包计算]
+设 $A=\{a,b,c,d\}$，
+\[
+R=\{\langle a,a\rangle,\langle a,b\rangle,\langle d,c\rangle\}.
+\]
+按 $a,b,c,d$ 排列，
+\[
+M_R=\begin{bmatrix}
+1&1&0&0\\
+0&0&0&0\\
+0&0&0&0\\
+0&0&1&0
+\end{bmatrix}.
+\]
+自反闭包：
+\[
+r(R)=R\cup\{\langle b,b\rangle,\langle c,c\rangle,\langle d,d\rangle\},
+\]
+\[
+M_{r(R)}=\begin{bmatrix}
+1&1&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&1&1
+\end{bmatrix}.
+\]
+再取对称闭包：
+\[
+s(r(R))=r(R)\cup\{\langle b,a\rangle,\langle c,d\rangle\},
+\]
+\[
+M_{s(r(R))}=\begin{bmatrix}
+1&1&0&0\\
+1&1&0&0\\
+0&0&1&1\\
+0&0&1&1
+\end{bmatrix}.
+\]
+此时关系已经把 $A$ 分成 $\{a,b\}$ 与 $\{c,d\}$ 两个等价块，在每个块内全连通，所以传递：
+\[
+  t(s(r(R)))=s(r(R)).
+\]
+\end{exercise}
+
+\section{等价关系}
+
+\subsection{等价关系、等价类和商集}
+
+\begin{definition}[等价关系]
+集合 $A$ 上的关系 $R$ 若同时具有自反性、对称性和传递性，则称 $R$ 是 $A$ 上的等价关系。
+\end{definition}
+
+典型例子：
+\[
+  I_A,\quad A\times A,\quad t(s(r(R))),\quad
+  x\equiv y\pmod n.
+\]
+
+\begin{definition}[等价类]
+若 $R$ 是 $A$ 上等价关系，对 $x\in A$，
+\[
+  [x]_R=\{y\in A\mid \langle x,y\rangle\in R\}
+\]
+称为 $x$ 关于 $R$ 的等价类。
+\end{definition}
+
+\begin{definition}[商集]
+所有等价类构成的集合称为 $A$ 关于 $R$ 的商集：
+\[
+  A/R=\{[x]_R\mid x\in A\}.
+\]
+\end{definition}
+
+\begin{example}[模 $3$ 等价]
+设 $A=\{1,2,\ldots,8\}$，定义
+\[
+  xRy\Longleftrightarrow x\equiv y\pmod 3.
+\]
+证明等价关系：
+\begin{itemize}
+  \item 自反：$x-x=0$ 能被 $3$ 整除，故 $x\equiv x\pmod 3$。
+  \item 对称：若 $3\mid(x-y)$，则 $3\mid(y-x)$。
+  \item 传递：若 $3\mid(x-y)$ 且 $3\mid(y-z)$，则 $3\mid[(x-y)+(y-z)]=x-z$。
+\end{itemize}
+等价类为
+\[
+[1]=[4]=[7]=\{1,4,7\},
+\]
+\[
+[2]=[5]=[8]=\{2,5,8\},
+\]
+\[
+[3]=[6]=\{3,6\}.
+\]
+商集：
+\[
+  A/R=\{\{1,4,7\},\{2,5,8\},\{3,6\}\}.
+\]
+\end{example}
+
+\subsection{等价类定理}
+
+\begin{theorem}[等价类性质]
+设 $R$ 是 $A$ 上等价关系，则：
+\begin{enumerate}
+  \item $[x]_R$ 是 $A$ 的非空子集；
+  \item 若 $\langle x,y\rangle\in R$，则 $[x]_R=[y]_R$；
+  \item 若 $\langle x,y\rangle\notin R$，则 $[x]_R\cap[y]_R=\varnothing$；
+  \item 所有等价类的并为 $A$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1. 由自反性 $\langle x,x\rangle\in R$，所以 $x\in[x]_R$，故 $[x]_R$ 非空且显然是 $A$ 的子集。
+
+2. 若 $xRy$。任取 $z\in[x]_R$，则 $xRz$。由对称性得 $yRx$，再由传递性得 $yRz$，即 $z\in[y]_R$，故 $[x]_R\subseteq[y]_R$。反向包含同理，故相等。
+
+3. 若存在 $z\in[x]_R\cap[y]_R$，则 $xRz$ 且 $yRz$。由对称性得 $zRy$，由传递性得 $xRy$，与题设 $x\not R y$ 矛盾。所以交为空。
+
+4. 对任意 $z\in A$，由自反性 $z\in[z]_R$，故 $A\subseteq\bigcup_{x\in A}[x]_R$；反向包含显然成立。
+\end{proof}
+
+\subsection{划分与等价关系}
+
+\begin{definition}[划分]
+集合 $A$ 的一个划分 $\Pi=\{A_i\mid i\in I\}$ 满足：
+\begin{enumerate}
+  \item 每个 $A_i$ 非空；
+  \item 不同块两两不交；
+  \item $\bigcup_{i\in I}A_i=A$。
+\end{enumerate}
+\end{definition}
+
+等价关系与划分一一对应。若 $\Pi=\{A_1,A_2,\ldots,A_n\}$ 是 $A$ 的划分，则
+\[
+  R=(A_1\times A_1)\cup(A_2\times A_2)\cup\cdots\cup(A_n\times A_n)
+\]
+是 $A$ 上的等价关系，且它的等价类恰为这些划分块。
+
+\begin{example}[三元集合上的全部等价关系]
+设 $A=\{1,2,3\}$。$A$ 的划分共有五个，因此等价关系共有五个：
+\[
+\{\{1\},\{2\},\{3\}\}\leftrightarrow I_A,
+\]
+\[
+\{\{1,2\},\{3\}\},\quad
+\{\{1,3\},\{2\}\},\quad
+\{\{2,3\},\{1\}\},
+\]
+\[
+\{\{1,2,3\}\}\leftrightarrow A\times A.
+\]
+中间三个划分对应的关系都是“同一块内全连通，不同块之间无关系”。
+\end{example}
+
+\begin{exercise}[用题设性质证明等价关系]
+设 $R$ 是 $A$ 上自反关系，且对任意 $a,b,c\in A$，
+\[
+  \langle a,b\rangle\in R\land\langle a,c\rangle\in R
+  \Longrightarrow \langle b,c\rangle\in R.
+\]
+证明 $R$ 是等价关系。
+
+自反性已知。
+
+对称性：任取 $\langle a,b\rangle\in R$。由自反性 $\langle a,a\rangle\in R$。将题设中的 $c$ 取为 $a$，由
+\[
+  \langle a,b\rangle\in R,\quad \langle a,a\rangle\in R
+\]
+得 $\langle b,a\rangle\in R$，故 $R$ 对称。
+
+传递性：任取 $\langle a,b\rangle\in R$ 且 $\langle b,c\rangle\in R$。由已证对称性得 $\langle b,a\rangle\in R$。以 $b$ 为题设中的第一个元素，由
+\[
+  \langle b,a\rangle\in R,\quad \langle b,c\rangle\in R
+\]
+得 $\langle a,c\rangle\in R$，故 $R$ 传递。
+
+综上，$R$ 自反、对称、传递，所以 $R$ 是等价关系。
+\end{exercise}
+
+\begin{exercise}[模同余等价类]
+设
+\[
+  A=\{2,4,6,8,10,12,14,16\},
+\]
+定义 $xRy\Longleftrightarrow x\equiv y\pmod 3$。则
+\[
+[6]=[12]=\{6,12\},
+\]
+\[
+[4]=[10]=[16]=\{4,10,16\},
+\]
+\[
+[2]=[8]=[14]=\{2,8,14\}.
+\]
+商集为
+\[
+  A/R=\{\{6,12\},\{4,10,16\},\{2,8,14\}\}.
+\]
+\end{exercise}
+
+\begin{exercise}[由等价关系写划分]
+设 $A=\{1,2,3,4,5\}$。
+\[
+E_{A\times A}\longleftrightarrow \{\{1,2,3,4,5\}\},
+\]
+\[
+I_A\longleftrightarrow \{\{1\},\{2\},\{3\},\{4\},\{5\}\},
+\]
+若 $xRy\Longleftrightarrow x\equiv y\pmod 2$，则
+\[
+R\longleftrightarrow \{\{1,3,5\},\{2,4\}\}.
+\]
+\end{exercise}
+
+\begin{remark}[同余关系补充]
+整数上 $a\equiv b\pmod n$ 当且仅当 $n\mid(a-b)$，也等价于 $a,b$ 除以 $n$ 的余数相同。同余关系是等价关系，并且与加、减、乘、乘方相容：
+\[
+a\equiv b,\ c\equiv d\pmod n
+\Longrightarrow
+a+c\equiv b+d,\ ac\equiv bd\pmod n.
+\]
+消去律需额外条件，不能随便把同余式两边同除。
+\end{remark}
+
+\section{偏序关系}
+
+\subsection{偏序、可比和盖住}
+
+\begin{definition}[偏序关系]
+集合 $A$ 上的关系 $R$ 若同时具有自反性、反对称性和传递性，则称 $R$ 是 $A$ 上的偏序关系。二元组 $\langle A,R\rangle$ 称为偏序集。
+\end{definition}
+
+常见偏序：
+\[
+(\mathbb R,\le),\qquad (\mathbb Z^+,\mid),\qquad (\Pow(S),\subseteq).
+\]
+
+在偏序集 $\langle A,\preceq\rangle$ 中：
+\[
+  x\prec y \Longleftrightarrow x\preceq y\ \text{且}\ x\neq y.
+\]
+若 $x\preceq y$ 或 $y\preceq x$，称 $x,y$ 可比；否则称不可比。
+
+\begin{definition}[盖住]
+若 $x\prec y$，且不存在 $z\in A$ 使
+\[
+  x\prec z\prec y,
+\]
+则称 $y$ 盖住 $x$。盖住关系记为 $\cov_A$。
+\end{definition}
+
+\subsection{Hasse 图}
+
+画 Hasse 图的规则：
+\begin{enumerate}
+  \item 删除所有自反环。
+  \item 大元素画在小元素上方。
+  \item 删除由传递性推出的边，只保留盖住关系。
+  \item 边默认向上，不再画箭头。
+\end{enumerate}
+
+\begin{example}[整除偏序]
+设 $A=\{2,3,4,6,8\}$，关系为整除。则
+\[
+\begin{aligned}
+R=\{&\langle2,2\rangle,\langle2,4\rangle,\langle2,6\rangle,\langle2,8\rangle,
+\langle3,3\rangle,\langle3,6\rangle,\\
+&\langle4,4\rangle,\langle4,8\rangle,
+\langle6,6\rangle,\langle8,8\rangle\}.
+\end{aligned}
+\]
+盖住关系为
+\[
+  \cov_A=\{\langle2,4\rangle,\langle2,6\rangle,\langle3,6\rangle,\langle4,8\rangle\}.
+\]
+Hasse 图如下：
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=.82,every node/.style={circle,draw,inner sep=1.5pt}]
+\node (2) at (-1,0) {$2$};
+\node (3) at (1,0) {$3$};
+\node (4) at (-1,1.25) {$4$};
+\node (6) at (1,1.25) {$6$};
+\node (8) at (-1,2.5) {$8$};
+\draw (2)--(4)--(8);
+\draw (2)--(6);
+\draw (3)--(6);
+\end{tikzpicture}
+\]
+\end{example}
+
+\begin{example}[布尔格]
+$\Pow(\{a,b,c\})$ 关于 $\subseteq$ 的 Hasse 图与 $30$ 的正因数集
+\[
+  \{1,2,3,5,6,10,15,30\}
+\]
+关于整除的 Hasse 图同构。三元素集合的三个单点集对应质因数 $2,3,5$，整个结构都是三维立方体。
+\end{example}
+
+\subsection{极值、最值、上下界}
+
+设 $\langle A,\preceq\rangle$ 是偏序集，$B\subseteq A$。
+
+\begin{definition}[极小、极大、最小、最大]
+对 $y\in B$：
+\[
+y\text{ 是 }B\text{ 的极小元}
+\Longleftrightarrow
+\forall x\in B(x\preceq y\rightarrow x=y).
+\]
+\[
+y\text{ 是 }B\text{ 的极大元}
+\Longleftrightarrow
+\forall x\in B(y\preceq x\rightarrow x=y).
+\]
+\[
+y\text{ 是 }B\text{ 的最小元}
+\Longleftrightarrow
+\forall x\in B(y\preceq x).
+\]
+\[
+y\text{ 是 }B\text{ 的最大元}
+\Longleftrightarrow
+\forall x\in B(x\preceq y).
+\]
+\end{definition}
+
+\begin{definition}[上下界、上确界、下确界]
+对 $y\in A$：
+\[
+y\text{ 是 }B\text{ 的上界}
+\Longleftrightarrow
+\forall x\in B(x\preceq y).
+\]
+\[
+y\text{ 是 }B\text{ 的下界}
+\Longleftrightarrow
+\forall x\in B(y\preceq x).
+\]
+上界集合中的最小元称为 $B$ 的最小上界或上确界；下界集合中的最大元称为 $B$ 的最大下界或下确界。
+\end{definition}
+
+\begin{remark}[极值题最易错点]
+\begin{itemize}
+  \item 极小元、极大元必须属于 $B$，可以有多个。
+  \item 最小元、最大元若存在则唯一。
+  \item 上界、下界属于底集 $A$，不要求属于 $B$。
+  \item 上确界、下确界若存在则唯一。
+\end{itemize}
+\end{remark}
+
+\subsection{全序、良序、链与反链}
+
+\begin{definition}[全序]
+偏序集 $\langle A,\preceq\rangle$ 中若任意两个元素都可比，则称其为全序集或线序集。
+\end{definition}
+
+\begin{definition}[良序]
+若 $\langle A,\preceq\rangle$ 是全序集，且 $A$ 的每个非空子集都有最小元，则称其为良序集。
+\end{definition}
+
+例：$(\mathbb N,\le)$ 是良序集；$(\mathbb Z,\le)$ 不是良序集，因为负整数集合没有最小元。
+
+\begin{definition}[链与反链]
+偏序集中，任意两元素都可比的子集称为链；任意两不同元素都不可比的子集称为反链。
+\end{definition}
+
+\begin{remark}[Dilworth 定理，了解]
+有限偏序集中的最大反链大小等于把该偏序集划分为链所需的最少链数。这是讲义中的补充结果，考试若出现通常只要求理解链、反链和简单划分。
+\end{remark}
+
+\begin{exercise}[整除偏序中的上下界]
+设
+\[
+A=\{x\mid x\text{ 是 }36\text{ 的正因数}\}
+=\{1,2,3,4,6,9,12,18,36\},
+\]
+偏序为整除，$B=\{4,6,9\}$。Hasse 图可画为
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=.72,every node/.style={circle,draw,inner sep=1.5pt}]
+\node (1) at (0,0) {$1$};
+\node (2) at (-1,1) {$2$};
+\node (3) at (1,1) {$3$};
+\node (4) at (-2,2) {$4$};
+\node (6) at (0,2) {$6$};
+\node (9) at (2,2) {$9$};
+\node (12) at (-1,3) {$12$};
+\node (18) at (1,3) {$18$};
+\node (36) at (0,4) {$36$};
+\draw (1)--(2)--(4)--(12)--(36);
+\draw (1)--(3)--(9)--(18)--(36);
+\draw (2)--(6)--(12);
+\draw (3)--(6)--(18);
+\end{tikzpicture}
+\]
+在 $B$ 中，$4,6,9$ 两两不可比，所以
+\[
+\text{极小元}=\{4,6,9\},\quad \text{极大元}=\{4,6,9\}.
+\]
+$B$ 没有最小元，也没有最大元。
+
+下界是同时整除 $4,6,9$ 的 $A$ 中元素，只有 $1$，故下确界为 $1$。上界是同时被 $4,6,9$ 整除的 $A$ 中元素，只有 $36$，故上确界为 $36$。
+\[
+\text{下界}=\{1\},\quad \inf B=1,\quad
+\text{上界}=\{36\},\quad \sup B=36.
+\]
+\end{exercise}
+
+\begin{exercise}[乘积偏序]
+设 $A=\{2,3,5,6\}$，在 $A\times A$ 上定义
+\[
+\langle a,b\rangle R\langle c,d\rangle
+\Longleftrightarrow
+a\mid c\ \text{且}\ b\le d.
+\]
+这是一个偏序：第一分量用整除，第二分量用通常大小顺序，二者都满足自反、反对称、传递，故乘积关系也满足三条性质。
+
+对整个 $A\times A$：
+\[
+\text{极小元}=\{\langle2,2\rangle,\langle3,2\rangle,\langle5,2\rangle\}.
+\]
+依据：第一分量中 $2,3,5$ 是整除偏序的极小元，第二分量的最小元为 $2$。
+\[
+\text{极大元}=\{\langle5,6\rangle,\langle6,6\rangle\}.
+\]
+依据：第一分量中 $5,6$ 是整除偏序的极大元，第二分量的最大元为 $6$。
+不存在最小元，因为第一分量有多个不可比的极小元；不存在最大元，因为第一分量有两个不可比的极大元。
+\end{exercise}
+
+\newpage
+
+\section*{高频证明模板}
+\addcontentsline{toc}{section}{高频证明模板}
+
+\subsection*{1. 证明集合相等}
+\[
+\begin{aligned}
+x\in\text{左边}
+&\Longleftrightarrow \cdots\\
+&\Longleftrightarrow x\in\text{右边}.
+\end{aligned}
+\]
+因此左边等于右边。若中间某步用到 De Morgan 律、分配律、差集公式，最好写出名称。
+
+\subsection*{2. 证明关系复合等式}
+任取序偶 $\langle x,z\rangle$，展开复合定义：
+\[
+\langle x,z\rangle\in R\circ S
+\Longleftrightarrow
+\exists y(\langle x,y\rangle\in R\land\langle y,z\rangle\in S).
+\]
+再把右边变形成目标关系。
+
+\subsection*{3. 判断传递性}
+三种写法任选其一：
+\[
+\forall x,y,z,\ xRy\land yRz\Rightarrow xRz;
+\]
+\[
+R\circ R\subseteq R;
+\]
+\[
+M_R^2\boolle M_R.
+\]
+矩阵法中必须说明是布尔矩阵平方。
+
+\subsection*{4. 证明等价关系}
+分三段：
+\[
+\text{自反：任取 }x,\ xRx.
+\]
+\[
+\text{对称：任取 }xRy,\ \text{推出 }yRx.
+\]
+\[
+\text{传递：任取 }xRy,yRz,\ \text{推出 }xRz.
+\]
+模同余题中依据是整除式；划分题中依据是“同块关系”。
+
+\subsection*{5. 证明偏序关系}
+分三段：
+\[
+\text{自反：}x\preceq x.
+\]
+\[
+\text{反对称：若 }x\preceq y\text{ 且 }y\preceq x,\text{ 则 }x=y.
+\]
+\[
+\text{传递：若 }x\preceq y\text{ 且 }y\preceq z,\text{ 则 }x\preceq z.
+\]
+整除偏序中反对称依据是正整数上 $a\mid b$ 且 $b\mid a$ 推出 $a=b$；包含偏序中反对称依据是集合相等定义。
+
+\subsection*{6. 求闭包}
+\[
+r(R)=R\cup I_A,\qquad s(R)=R\cup R^{-1}.
+\]
+求 $t(R)$ 时用
+\[
+t(R)=R\cup R^2\cup\cdots\cup R^n\quad(|A|=n),
+\]
+或用“路径可达”描述。若已经得到一个等价块内全连通的矩阵，要说明它已经传递。
+
+\section*{课后题对应索引}
+\addcontentsline{toc}{section}{课后题对应索引}
+
+\begin{longtable}{>{\bfseries}p{3.2cm}p{11.5cm}}
+\toprule
+知识点 & 本讲义中整理的题型\\
+\midrule
+\endhead
+集合元素与子集 & 元素/子集真假判断；$\varnothing$ 与 $\{\varnothing\}$ 的区分；幂集计算\\
+集合运算 & 对称差、差集、补集；恒等式证明；$\Pow(A)\cap\Pow(B)$；容斥应用\\
+笛卡儿积 & 序偶相等；笛卡儿积对并交的分配；只成立包含的式子\\
+关系表示 & 关系列举、矩阵、图；包含关系矩阵；$\le$ 关系矩阵\\
+关系复合与逆 & 布尔矩阵乘法；$(R\circ S)^{-1}=S^{-1}\circ R^{-1}$；关系幂\\
+关系性质 & 自反、反自反、对称、反对称、传递的定义和矩阵判别；关系计数\\
+闭包 & $r(R),s(R),t(R)$ 的公式和矩阵计算；四循环关系；先自反再对称再传递\\
+等价关系 & 模同余等价类；划分与等价关系；由特殊条件证明等价关系\\
+偏序关系 & 整除偏序、包含偏序、Hasse 图；极小/极大/最小/最大；上下界和上下确界\\
+\bottomrule
+\end{longtable}
+
+\end{document}

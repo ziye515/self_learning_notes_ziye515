@@ -1,0 +1,1142 @@
+\documentclass[UTF8,zihao=-4]{ctexart}
+
+\usepackage[a4paper,margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue}
+\linespread{1.15}
+\setlist[enumerate]{itemsep=0.25em,topsep=0.35em}
+\setlist[itemize]{itemsep=0.2em,topsep=0.35em}
+\renewcommand{\arraystretch}{1.18}
+\setcounter{tocdepth}{2}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newtcolorbox{examnote}{
+  enhanced,breakable,
+  colback=blue!3,colframe=MidnightBlue!65!black,
+  title=\textbf{考试规范},fonttitle=\bfseries
+}
+\newtcolorbox{warningbox}{
+  enhanced,breakable,
+  colback=red!3,colframe=red!70!black,
+  title=\textbf{易错提醒},fonttitle=\bfseries
+}
+\newtcolorbox{exercisebox}{
+  enhanced,breakable,
+  colback=green!3,colframe=ForestGreen!70!black,
+  title=\textbf{相关课后习题},fonttitle=\bfseries
+}
+\newtcolorbox{methodbox}{
+  enhanced,breakable,
+  colback=gray!4,colframe=gray!70!black,
+  title=\textbf{方法模板},fonttitle=\bfseries
+}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+
+\title{\heiti 第四章 函数\\考试指导式整理}
+\author{离散数学复习笔记}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{本章答题总规范}
+\addcontentsline{toc}{section}{本章答题总规范}
+
+\begin{examnote}
+第四章的核心不是会算一个公式，而是会按定义写清楚依据。遇到函数题，先区分四件事：
+\[
+\text{函数本身：像的存在性、像的唯一性}
+\]
+\[
+\text{单射：从定义域出发}\qquad
+\text{满射：从到达域出发}
+\]
+\[
+\text{双射：单射 + 满射}\qquad
+\text{逆函数：逆关系必须仍是函数}
+\]
+证明题中不要只写“显然是一一对应”。规范写法应说明任取元素来自哪个集合，使用了哪个定义，最后落回“所以单射/满射/双射/逆函数存在”。
+\end{examnote}
+
+\begin{warningbox}
+本章最常见失分点有四个：
+\begin{enumerate}
+  \item 把“关系”误当作“函数”。关系只要求是 $A\times B$ 的子集；函数还要求 $A$ 中每个元素都有且只有一个像。
+  \item 证明满射时从定义域随便取 $x$，这是单射的出发点。满射必须任取 $y\in B$，再找 $x\in A$。
+  \item 写复合函数时顺序弄反。$g\circ f$ 表示先做 $f$，再做 $g$。
+  \item 以为任何函数都有逆函数。逆关系总存在，但逆关系不一定是函数；逆函数存在等价于原函数是双射。
+\end{enumerate}
+\end{warningbox}
+
+\section{4.1 函数的基本概念}
+
+\subsection{函数是特殊的二元关系}
+
+\textbf{定义 4.1.1} 设 $A,B$ 是任意非空集合，$f$ 是从 $A$ 到 $B$ 的二元关系，即
+\[
+f\subseteq A\times B.
+\]
+若对任意 $x\in A$，都存在唯一的 $y\in B$，使得 $\pair{x}{y}\in f$，则称 $f$ 是从 $A$ 到 $B$ 的函数，记为
+\[
+f:A\to B.
+\]
+若 $\pair{x}{y}\in f$，习惯写成
+\[
+f(x)=y.
+\]
+其中 $x$ 称为自变量、原像；$y$ 称为 $x$ 在 $f$ 下的像，或函数 $f$ 在 $x$ 处的值。
+
+\begin{examnote}
+判断一个关系 $R\subseteq A\times B$ 是否为函数时，必须同时检查两条：
+\[
+\forall x\in A,\ \exists y\in B,\ \pair{x}{y}\in R
+\quad\text{像的存在性};
+\]
+\[
+\forall x\in A,\ \forall y_1,y_2\in B,\ 
+\pair{x}{y_1}\in R\land \pair{x}{y_2}\in R\Rightarrow y_1=y_2
+\quad\text{像的唯一性}.
+\]
+少检查任何一条都不完整。
+\end{examnote}
+
+\subsection{定义域、值域与到达域}
+
+若 $f:A\to B$，则：
+\[
+D(f)=A
+\]
+称为 $f$ 的定义域；$B$ 常称为到达域或陪域；函数实际取到的值构成
+\[
+f(A)=\{\,y\mid y\in B\land \exists x\in A,\ y=f(x)\,\},
+\]
+称为 $f$ 的值域或像集。显然
+\[
+f(A)\subseteq B.
+\]
+若 $f:A\to A$，称 $f$ 为 $A$ 上的函数。
+
+\begin{warningbox}
+“值域”和“到达域”不能随便混用。满射才有 $f(A)=B$；一般函数只保证 $f(A)\subseteq B$。
+\end{warningbox}
+
+\subsection{函数与关系的区别}
+
+从 $A$ 到 $B$ 的关系 $R$ 只是 $A\times B$ 的子集，前域 $\dom R$ 可以是 $A$ 的真子集；而函数 $f:A\to B$ 要求 $A$ 中每一个元素都必须有像。
+
+用关系矩阵表示时，函数有一个非常好用的判定：
+\[
+\text{每一行有且仅有一个 }1.
+\]
+其中“至少一个 $1$”对应像的存在性，“至多一个 $1$”对应像的唯一性。
+
+\subsection{例 4.1.1 判断关系是否构成函数}
+
+\begin{enumerate}
+  \item
+  \[
+  f=\{\,\pair{x_1}{x_2}\mid x_1\in\N,\ x_2\in\N,\ x_1+x_2<10\,\}.
+  \]
+  这不是函数。例如 $x_1=1$ 时，可以有 $\pair{1}{1},\pair{1}{2}\in f$，同一个原像对应多个像，违反像的唯一性。
+
+  \item
+  \[
+  f=\{\,\pair{x_1}{x_2}\mid x_1\in\N,\ x_2\in\N,\ x_2\text{ 是小于 }x_1\text{ 的素数个数}\,\}.
+  \]
+  这是函数。因为对每个 $x_1\in\N$，小于 $x_1$ 的素数个数存在且唯一。
+
+  \item 设
+  \[
+  A=\{a,b,1,2\},\qquad B=\{3,5,7\},
+  \]
+  \[
+  f=\{\pair{a}{5},\pair{b}{5},\pair{1}{3},\pair{2}{3}\},
+  \]
+  \[
+  g=\{\pair{a}{3},\pair{a}{5},\pair{1}{3},\pair{2}{7}\}.
+  \]
+  则 $f$ 是函数，因为 $A$ 中每个元素都有且只有一个像；$g$ 不是函数，因为 $a$ 有两个像，同时 $b$ 没有像。
+\end{enumerate}
+
+\begin{exercisebox}
+\textbf{课后题 1} 设 $A=\{a,b,c\}$。判断 $A$ 上的空关系 $\varnothing$、全域关系 $E_{A\times A}=A\times A$、恒等关系 $I_A$ 是否为 $A$ 上的函数。
+
+\textbf{规范答案}
+\begin{enumerate}
+  \item $\varnothing$ 不是函数。因为对任意 $a\in A$，不存在 $b\in A$ 使得 $\pair{a}{b}\in\varnothing$，违反像的存在性。
+  \item $E_{A\times A}$ 不是函数。因为对任意 $a\in A$，它与 $A$ 中多个元素都有关系，违反像的唯一性。
+  \item $I_A=\{\pair{x}{x}\mid x\in A\}$ 是函数。对任意 $x\in A$，唯一对应 $x$ 本身，即 $I_A(x)=x$。
+\end{enumerate}
+
+答题时要写清楚：$A$ 上的关系是 $R\subseteq A\times A$，$A$ 上的一元函数是 $f:A\to A$。
+\end{exercisebox}
+
+\subsection{函数相等}
+
+\textbf{定义 4.1.2} 设 $f:A\to B$，$g:C\to D$ 是函数。若
+\[
+A=C
+\]
+且对任意 $x\in A$ 都有
+\[
+f(x)=g(x),
+\]
+则称 $f$ 与 $g$ 相等，记为 $f=g$。
+
+从序偶集合角度看，两个函数相等就是它们作为序偶集合相等；在考试中若函数的到达域也被明确写出，通常还应说明相应的定义域、到达域和对应法则一致。
+
+\begin{warningbox}
+函数表达式相同，不代表函数相同。例如
+\[
+f_1:\R\to\R,\quad f_1(x)=x+1,
+\]
+\[
+f_2:\N\to\N,\quad f_2(x)=x+1.
+\]
+虽然公式都是 $x+1$，但定义域和到达域不同，所以不是同一个函数。
+\end{warningbox}
+
+\subsection{函数的计数与函数集}
+
+设 $\card A=m,\ \card B=n$。
+
+从 $A$ 到 $B$ 的所有二元关系个数为
+\[
+\card{\Pow(A\times B)}=2^{mn}.
+\]
+从 $A$ 到 $B$ 的所有函数个数为
+\[
+n^m=\card B^{\card A}.
+\]
+原因是：对 $A$ 中每个元素，函数值可以在 $B$ 中有 $n$ 种选择，并且每个元素必须恰好选择一个像。
+
+从 $A$ 到 $B$ 的全体函数组成的集合记为
+\[
+B^A=\{\,f\mid f:A\to B\,\},
+\]
+读作“$B$ 上 $A$”。
+
+\subsection{\texorpdfstring{$n$}{n} 元函数}
+
+\textbf{定义 4.1.3} 设 $A_1,A_2,\ldots,A_n,B$ 都是非空集合。若
+\[
+f:A_1\times A_2\times\cdots\times A_n\to B
+\]
+是函数，则称 $f$ 为 $n$ 元函数。函数在 $\langle x_1,x_2,\ldots,x_n\rangle$ 处的值常写成
+\[
+f(x_1,x_2,\ldots,x_n).
+\]
+普通的 $f:A\to B$ 是 $1$ 元函数。
+
+\section{4.2 函数的性质}
+
+\subsection{单射}
+
+\textbf{定义 4.2.1} 设 $f:A\to B$。若对任意 $a,b\in A$，只要 $a\ne b$，就有
+\[
+f(a)\ne f(b),
+\]
+则称 $f$ 为单射函数。等价地，
+\[
+f(a)=f(b)\Rightarrow a=b.
+\]
+
+谓词形式为
+\[
+\forall x\forall y\bigl(x\in A\land y\in A\land x\ne y\Rightarrow f(x)\ne f(y)\bigr),
+\]
+或
+\[
+\forall x\forall y\bigl(x\in A\land y\in A\land f(x)=f(y)\Rightarrow x=y\bigr).
+\]
+
+\begin{methodbox}
+证明 $f:A\to B$ 为单射的标准模板：
+\[
+\text{任取 }x_1,x_2\in A.
+\]
+假设
+\[
+f(x_1)=f(x_2).
+\]
+通过代数运算或定义推出
+\[
+x_1=x_2.
+\]
+因此 $f$ 是单射。
+\end{methodbox}
+
+\subsection{满射}
+
+\textbf{定义 4.2.2} 设 $f:A\to B$。若
+\[
+f(A)=B,
+\]
+即对任意 $b\in B$，存在 $a\in A$，使得
+\[
+f(a)=b,
+\]
+则称 $f$ 为满射函数。
+
+谓词形式为
+\[
+\forall y\bigl(y\in B\Rightarrow \exists x(x\in A\land f(x)=y)\bigr).
+\]
+
+\begin{methodbox}
+证明 $f:A\to B$ 为满射的标准模板：
+\[
+\text{任取 }y\in B.
+\]
+设法构造 $x\in A$，使得
+\[
+f(x)=y.
+\]
+因此对任意 $y\in B$ 都有原像，所以 $f$ 是满射。
+\end{methodbox}
+
+\subsection{双射}
+
+\textbf{定义 4.2.3} 设 $f:A\to B$。若 $f$ 既是单射又是满射，则称 $f$ 为双射函数。
+
+双射的直观含义是：$B$ 中任意一个元素，都是且仅是 $A$ 中某一个元素的像。
+
+\[
+\text{存在单射 }A\to B\Rightarrow \card A\le \card B;
+\]
+\[
+\text{存在满射 }A\to B\Rightarrow \card A\ge \card B;
+\]
+\[
+\text{存在双射 }A\to B\Rightarrow \card A=\card B.
+\]
+
+\subsection{例 4.2.1 分析函数性质}
+
+\begin{enumerate}
+  \item
+  \[
+  f:\{a,b\}\to\{2,4,6\},\qquad f(a)=2,\ f(b)=6.
+  \]
+  这是单射，但不是满射，因为 $4$ 没有原像。
+
+  \item
+  \[
+  g:\{a,b,c,d\}\to\{1,2,3\},
+  \]
+  \[
+  g(a)=1,\quad g(b)=1,\quad g(c)=3,\quad g(d)=2.
+  \]
+  这是满射，但不是单射，因为 $g(a)=g(b)$ 且 $a\ne b$。
+
+  \item
+  \[
+  h:\{a,b\}\to\{1,2\},\qquad h(a)=1,\ h(b)=2.
+  \]
+  这是双射。
+\end{enumerate}
+
+\subsection{例 证明 \texorpdfstring{$\R\times\R$}{R x R} 上的函数为双射}
+
+设
+\[
+f:\R\times\R\to\R\times\R,\qquad f(\pair{x}{y})=\pair{x+y}{x-y}.
+\]
+证明 $f$ 是双射。
+
+\textbf{证明单射。} 任取 $\pair{x}{y},\pair{u}{v}\in\R\times\R$。若
+\[
+f(\pair{x}{y})=f(\pair{u}{v}),
+\]
+则
+\[
+\pair{x+y}{x-y}=\pair{u+v}{u-v}.
+\]
+由序偶相等的定义，
+\[
+x+y=u+v,\qquad x-y=u-v.
+\]
+两式相加得 $2x=2u$，故 $x=u$；两式相减得 $2y=2v$，故 $y=v$。于是
+\[
+\pair{x}{y}=\pair{u}{v},
+\]
+所以 $f$ 是单射。
+
+\textbf{证明满射。} 任取 $\pair{s}{t}\in\R\times\R$。令
+\[
+x=\frac{s+t}{2},\qquad y=\frac{s-t}{2}.
+\]
+则 $\pair{x}{y}\in\R\times\R$，且
+\[
+f(\pair{x}{y})
+=\pair{x+y}{x-y}
+=\pair{s}{t}.
+\]
+故 $f$ 是满射。
+
+综上，$f$ 是双射。
+
+\begin{exercisebox}
+\textbf{课后题 2} 判断下列函数是否为单射、满射、双射。
+
+\begin{enumerate}
+  \item $f:\N\to\N,\ f(x)=2x$。
+
+  单射。若 $2x_1=2x_2$，则 $x_1=x_2$。不是满射，例如 $1\in\N$ 没有原像。因此不是双射。
+
+  \item $f:\R\to\R,\ f(x)=2x$。
+
+  单射。若 $2x_1=2x_2$，则 $x_1=x_2$。满射。任取 $y\in\R$，取 $x=y/2\in\R$，有 $f(x)=y$。因此是双射。
+
+  \item $A=\{-2,-1,0,1,2\}$，$B=\{x\mid x<5,\ x\in\N\}$，$f:A\to B,\ f(x)=x^2$。
+
+  不是单射，因为 $f(-1)=f(1)=1$ 且 $-1\ne1$。不是满射，例如 $3\in B$，但不存在 $x\in A$ 使 $x^2=3$。因此不是双射。
+\end{enumerate}
+
+若课堂约定 $\N$ 是否含 $0$ 与答案不同，涉及具体元素时以课堂约定为准；证明方法不变。
+\end{exercisebox}
+
+\begin{exercisebox}
+\textbf{课后题 3} 设
+\[
+f:\R\times\R\to\R\times\R,\qquad
+f(\pair{x}{y})=\pair{2x-y}{2x+y}.
+\]
+证明 $f$ 是双射。
+
+\textbf{证明单射。} 任取 $\pair{x_1}{y_1},\pair{x_2}{y_2}\in\R\times\R$。若
+\[
+f(\pair{x_1}{y_1})=f(\pair{x_2}{y_2}),
+\]
+则
+\[
+\pair{2x_1-y_1}{2x_1+y_1}
+=
+\pair{2x_2-y_2}{2x_2+y_2}.
+\]
+由序偶相等得
+\[
+2x_1-y_1=2x_2-y_2,\qquad
+2x_1+y_1=2x_2+y_2.
+\]
+两式相加得 $4x_1=4x_2$，故 $x_1=x_2$；再代回得 $y_1=y_2$。所以 $f$ 是单射。
+
+\textbf{证明满射。} 任取 $\pair{u}{v}\in\R\times\R$。要求
+\[
+2x-y=u,\qquad 2x+y=v.
+\]
+解得
+\[
+x=\frac{u+v}{4},\qquad y=\frac{v-u}{2}.
+\]
+取 $\pair{x}{y}\in\R\times\R$，则
+\[
+f(\pair{x}{y})=\pair{u}{v}.
+\]
+故 $f$ 是满射。
+
+综上，$f$ 是双射。
+\end{exercisebox}
+
+\subsection{常数函数与恒等函数}
+
+\textbf{常数函数} 设 $f:A\to B$。若存在 $b\in B$，使得对任意 $a\in A$ 都有
+\[
+f(a)=b,
+\]
+即
+\[
+f(A)=\{b\},
+\]
+则称 $f$ 为常数函数。
+
+\textbf{恒等函数} 设 $f:A\to A$。若对任意 $a\in A$ 都有
+\[
+f(a)=a,
+\]
+即
+\[
+f=\{\pair{a}{a}\mid a\in A\},
+\]
+则称 $f$ 为 $A$ 上的恒等函数，记为
+\[
+I_A.
+\]
+$A$ 上的恒等关系就是 $A$ 上的恒等函数。
+
+\section{4.3 函数的运算}
+
+\subsection{复合函数}
+
+\textbf{定义 4.3.1} 设
+\[
+f:A\to B,\qquad g:B\to C
+\]
+是函数。通过复合运算得到从 $A$ 到 $C$ 的函数
+\[
+g\circ f:A\to C,
+\]
+称为 $g$ 与 $f$ 的复合函数，定义为
+\[
+(g\circ f)(x)=g(f(x)).
+\]
+集合表示为
+\[
+g\circ f=
+\{\,\pair{x}{z}\mid x\in A,\ z\in C,\ \exists y\in B
+(f(x)=y\land g(y)=z)\,\}.
+\]
+
+\begin{warningbox}
+$g\circ f$ 的顺序是“先 $f$ 后 $g$”。也就是说：
+\[
+x\xmapsto{f} f(x)\xmapsto{g} g(f(x)).
+\]
+函数复合采用左复合记法；本课程前面讲关系复合时可能采用右复合表达。考试中写函数复合时，请直接写明
+\[
+(g\circ f)(x)=g(f(x)).
+\]
+\end{warningbox}
+
+若更一般地有
+\[
+f:A\to B,\qquad g:C\to D,
+\]
+只要
+\[
+f(A)\subseteq C,
+\]
+则 $g\circ f$ 仍然有意义。若题目已经给出 $f:A\to B,\ g:B\to C$，则复合一定存在。
+
+\subsection{函数的幂}
+
+\textbf{定义 4.3.2} 设 $f:A\to A$ 是 $A$ 上的函数。定义 $f$ 的幂为：
+\[
+f^0=I_A,
+\]
+\[
+f^1=f,
+\]
+\[
+f^{n+1}=f^n\circ f,\qquad n\in\N.
+\]
+也就是连续复合 $n$ 次。
+
+\subsection{定理 4.3.1 复合函数存在性}
+
+若
+\[
+f:A\to B,\qquad g:B\to C
+\]
+是函数，则
+\[
+g\circ f:A\to C
+\]
+存在。
+
+\textbf{证明。} 任取 $x\in A$。因为 $f$ 是函数，所以存在唯一 $y\in B$，使得
+\[
+f(x)=y.
+\]
+又因为 $g$ 是函数，所以对该 $y\in B$，存在唯一 $z\in C$，使得
+\[
+g(y)=z.
+\]
+于是对任意 $x\in A$，存在唯一 $z\in C$，使得
+\[
+(g\circ f)(x)=g(f(x))=z.
+\]
+这正是像的存在性与像的唯一性，所以 $g\circ f:A\to C$ 是函数。
+
+\subsection{逆函数}
+
+\textbf{定义 4.3.3} 设 $f:A\to B$ 是函数。如果 $f$ 的逆关系也是函数，则称 $f$ 的逆函数存在，记为
+\[
+f^{-1}:B\to A.
+\]
+其集合表示为
+\[
+f^{-1}=\{\,\pair{y}{x}\mid y\in B,\ x\in A,\ y=f(x)\,\}.
+\]
+若
+\[
+y=f(x),
+\]
+则
+\[
+x=f^{-1}(y).
+\]
+
+\begin{warningbox}
+逆关系总能写出来，但逆函数不一定存在。
+\begin{itemize}
+  \item 若原函数不是满射，则逆关系作为 $B\to A$ 的函数会违反像的存在性。
+  \item 若原函数不是单射，则逆关系会违反像的唯一性。
+\end{itemize}
+因此判断“是否有逆函数”，本质上就是判断原函数是否为双射。
+\end{warningbox}
+
+\subsection{定理 4.3.2 逆函数存在性定理}
+
+若
+\[
+f:A\to B
+\]
+是双射，则
+\[
+f^{-1}:B\to A
+\]
+存在，并且 $f^{-1}$ 也是双射。
+
+\textbf{证明。} 需要分四步完成。
+
+\textbf{第一步，证明 $f^{-1}$ 满足像的存在性。} 任取 $y\in B$。因为 $f$ 是满射，所以存在 $x\in A$，使得
+\[
+f(x)=y.
+\]
+于是
+\[
+\pair{y}{x}\in f^{-1}.
+\]
+所以对任意 $y\in B$，$f^{-1}$ 都有像。
+
+\textbf{第二步，证明 $f^{-1}$ 满足像的唯一性。} 若
+\[
+\pair{y}{x_1}\in f^{-1},\qquad \pair{y}{x_2}\in f^{-1},
+\]
+则
+\[
+f(x_1)=y,\qquad f(x_2)=y.
+\]
+因为 $f$ 是单射，所以
+\[
+x_1=x_2.
+\]
+故 $f^{-1}$ 是函数。
+
+\textbf{第三步，证明 $f^{-1}$ 是单射。} 任取 $y_1,y_2\in B$。若
+\[
+f^{-1}(y_1)=f^{-1}(y_2)=x,
+\]
+则
+\[
+\pair{x}{y_1}\in f,\qquad \pair{x}{y_2}\in f.
+\]
+因为 $f$ 是函数，满足像的唯一性，所以
+\[
+y_1=y_2.
+\]
+故 $f^{-1}$ 是单射。
+
+\textbf{第四步，证明 $f^{-1}$ 是满射。} 任取 $x\in A$。因为 $f$ 是函数，满足像的存在性，所以存在 $y\in B$，使得
+\[
+f(x)=y.
+\]
+于是
+\[
+f^{-1}(y)=x.
+\]
+故对任意 $x\in A$，都能找到 $y\in B$ 使 $f^{-1}(y)=x$，所以 $f^{-1}$ 是满射。
+
+综上，$f^{-1}:B\to A$ 存在且为双射。
+
+\begin{methodbox}
+本定理的证明看起来繁琐，但它正好训练本章四种证明思路：
+\begin{enumerate}
+  \item 证明函数的像存在性：任取定义域元素，找像。
+  \item 证明函数的像唯一性：同一个原像若对应两个像，证明两个像相等。
+  \item 证明单射：任取两个定义域元素，假设像相等，证明原像相等。
+  \item 证明满射：任取到达域元素，构造原像。
+\end{enumerate}
+\end{methodbox}
+
+\subsection{复合函数的性质}
+
+\textbf{定理 4.3.3} 设 $f:A\to B$，$g:B\to C$ 是函数。
+\begin{enumerate}
+  \item 若 $f,g$ 都是单射，则 $g\circ f$ 是单射。
+  \item 若 $f,g$ 都是满射，则 $g\circ f$ 是满射。
+  \item 若 $f,g$ 都是双射，则 $g\circ f$ 是双射。
+\end{enumerate}
+
+\textbf{证明思路。}
+
+若证明单射，任取 $x_1,x_2\in A$，设
+\[
+(g\circ f)(x_1)=(g\circ f)(x_2).
+\]
+即
+\[
+g(f(x_1))=g(f(x_2)).
+\]
+因为 $g$ 单射，所以 $f(x_1)=f(x_2)$；因为 $f$ 单射，所以 $x_1=x_2$。
+
+若证明满射，任取 $z\in C$。因为 $g$ 满射，存在 $y\in B$ 使
+\[
+g(y)=z.
+\]
+因为 $f$ 满射，存在 $x\in A$ 使
+\[
+f(x)=y.
+\]
+于是
+\[
+(g\circ f)(x)=g(f(x))=g(y)=z.
+\]
+
+\textbf{定理 4.3.4} 设 $f:A\to B$，$g:B\to C$ 是函数。
+\begin{enumerate}
+  \item 若 $g\circ f$ 是单射，则 $f$ 是单射。
+  \item 若 $g\circ f$ 是满射，则 $g$ 是满射。
+  \item 若 $g\circ f$ 是双射，则 $f$ 是单射且 $g$ 是满射。
+\end{enumerate}
+
+\textbf{证明 1。} 若 $f(x_1)=f(x_2)$，则
+\[
+g(f(x_1))=g(f(x_2)),
+\]
+即
+\[
+(g\circ f)(x_1)=(g\circ f)(x_2).
+\]
+因为 $g\circ f$ 单射，所以 $x_1=x_2$。故 $f$ 单射。
+
+\textbf{证明 2。} 任取 $z\in C$。因为 $g\circ f$ 满射，存在 $x\in A$，使
+\[
+(g\circ f)(x)=z.
+\]
+令 $y=f(x)\in B$，则
+\[
+g(y)=z.
+\]
+故任意 $z\in C$ 都有原像，所以 $g$ 满射。
+
+\begin{warningbox}
+定理 4.3.4 只能推出
+\[
+g\circ f\text{ 单射}\Rightarrow f\text{ 单射},
+\]
+\[
+g\circ f\text{ 满射}\Rightarrow g\text{ 满射}.
+\]
+不能反过来乱推。特别是
+\[
+g\circ f\text{ 双射}
+\]
+只必然推出 $f$ 单射、$g$ 满射，不必然推出 $f$ 满射或 $g$ 单射。
+\end{warningbox}
+
+\subsection{复合的结合律与恒等函数}
+
+\textbf{定理 4.3.5} 函数复合满足结合律。若各复合有意义，则
+\[
+(h\circ g)\circ f=h\circ(g\circ f).
+\]
+证明只需对任意 $x$ 比较函数值：
+\[
+((h\circ g)\circ f)(x)
+=(h\circ g)(f(x))
+=h(g(f(x))),
+\]
+\[
+(h\circ(g\circ f))(x)
+=h((g\circ f)(x))
+=h(g(f(x))).
+\]
+两边对每个 $x$ 的值相同，所以函数相等。
+
+\textbf{定理 4.3.6} 若 $f:A\to B$，则
+\[
+f=f\circ I_A=I_B\circ f.
+\]
+若 $f:A\to A$，则
+\[
+f=f\circ I_A=I_A\circ f.
+\]
+
+\subsection{逆函数的性质}
+
+\textbf{定理 4.3.7} 若 $f:A\to B$ 是双射，则
+\[
+(f^{-1})^{-1}=f.
+\]
+
+\textbf{定理 4.3.8} 若 $f:A\to B$，$g:B\to C$ 都是双射，则
+\[
+(g\circ f)^{-1}:C\to A
+\]
+是双射，并且
+\[
+(g\circ f)^{-1}=f^{-1}\circ g^{-1}.
+\]
+
+\textbf{证明思路。} 任取 $z\in C$。令
+\[
+y=g^{-1}(z),\qquad x=f^{-1}(y).
+\]
+则
+\[
+g(y)=z,\qquad f(x)=y,
+\]
+所以
+\[
+(g\circ f)(x)=g(f(x))=g(y)=z.
+\]
+于是 $(g\circ f)^{-1}$ 把 $z$ 送到 $x$，而
+\[
+(f^{-1}\circ g^{-1})(z)=f^{-1}(g^{-1}(z))=f^{-1}(y)=x.
+\]
+故
+\[
+(g\circ f)^{-1}=f^{-1}\circ g^{-1}.
+\]
+
+\begin{exercisebox}
+\textbf{课后题 6} 设
+\[
+f:\R\to\R,\quad f(x)=x^2+2,\qquad
+g:\R\to\R,\quad g(x)=\sin x+2.
+\]
+\begin{enumerate}
+  \item 求 $g\circ f$ 与 $f\circ g$。
+  \[
+  g\circ f:\R\to\R,\qquad
+  (g\circ f)(x)=g(f(x))=\sin(x^2+2)+2.
+  \]
+  \[
+  f\circ g:\R\to\R,\qquad
+  (f\circ g)(x)=f(g(x))=(\sin x+2)^2+2.
+  \]
+
+  \item 判断 $f,g$ 的逆函数是否存在。
+
+  $f$ 不存在逆函数，因为 $f(x)=x^2+2$ 在 $\R$ 上不是单射，也不是满射到 $\R$。
+
+  $g$ 不存在逆函数，因为 $g(x)=\sin x+2$ 在 $\R$ 上不是单射，也不是满射到 $\R$。
+\end{enumerate}
+
+规范书写时必须写出复合函数的类型，例如 $g\circ f:\R\to\R$，并说明逆函数不存在的依据是“不双射”。
+\end{exercisebox}
+
+\begin{exercisebox}
+\textbf{回顾练习 4(1)} 设 $f:A\to B$，$g:B\to C$。若 $g\circ f:A\to C$ 是双射，证明 $f$ 是单射，$g$ 是满射。
+
+这正是定理 4.3.4 的第 3 条。证明时分两部分：
+\begin{enumerate}
+  \item 因 $g\circ f$ 双射，所以它单射，由定理 4.3.4(1) 得 $f$ 单射。
+  \item 因 $g\circ f$ 双射，所以它满射，由定理 4.3.4(2) 得 $g$ 满射。
+\end{enumerate}
+若需要展开证明，就按本节定理 4.3.4 的两段证明写。
+
+\textbf{回顾练习 4(2)} 设 $f:A\to B$，$g:B\to C$ 都是双射。证明
+\[
+(g\circ f)^{-1}=f^{-1}\circ g^{-1}.
+\]
+证明按定理 4.3.8 的思路：任取 $z\in C$，令 $y=g^{-1}(z)$，$x=f^{-1}(y)$，比较两个函数在 $z$ 处的值即可。
+\end{exercisebox}
+
+\section{函数计数专题}
+
+\subsection{关系数与函数数}
+
+设 $\card A=m,\ \card B=n$。
+
+\[
+\text{从 }A\text{ 到 }B\text{ 的关系数}=2^{mn}.
+\]
+理由：$A\times B$ 有 $mn$ 个元素，任意一个子集都是一个关系。
+
+\[
+\text{从 }A\text{ 到 }B\text{ 的函数数}=n^m.
+\]
+理由：$A$ 中每个元素都必须且只能选择 $B$ 中一个元素作为像。
+
+\begin{exercisebox}
+\textbf{课后题 8} 设 $\card A=m,\ \card B=n$。求：
+\begin{enumerate}
+  \item 从 $A$ 到 $B$ 的所有二元关系个数；
+  \item 从 $A$ 到 $B$ 的所有函数个数。
+\end{enumerate}
+
+\textbf{答案}
+\[
+2^{mn},\qquad n^m.
+\]
+\end{exercisebox}
+
+\subsection{单射、满射、双射的计数}
+
+设 $\card A=m,\ \card B=n$。
+
+\textbf{单射个数。} 若 $m\le n$，从 $A$ 到 $B$ 的单射个数为
+\[
+n(n-1)\cdots(n-m+1)=\frac{n!}{(n-m)!}.
+\]
+理由：$A$ 中第一个元素有 $n$ 种像的选择，第二个元素为了不同像只有 $n-1$ 种，依次类推。
+
+\textbf{满射个数。} 若 $m\ge n$，从 $A$ 到 $B$ 的满射个数可写为
+\[
+n!\,S(m,n),
+\]
+其中 $S(m,n)$ 是第二类 Stirling 数，表示把 $m$ 个元素划分成 $n$ 个非空块的方式数。也可由容斥原理得到
+\[
+\sum_{i=0}^{n}(-1)^i\binom{n}{i}(n-i)^m.
+\]
+解释：总函数数是 $n^m$，扣掉至少一个 $B$ 中元素没有原像的函数，再按容斥加回。
+
+\textbf{双射个数。} 若 $m=n$，从 $A$ 到 $B$ 的双射个数为
+\[
+n!=m!.
+\]
+
+\begin{exercisebox}
+\textbf{课后题 9} 设 $\card A=m,\ \card B=n$。
+\begin{enumerate}
+  \item 若 $m\le n$，从 $A$ 到 $B$ 的单射个数为
+  \[
+  \frac{n!}{(n-m)!}.
+  \]
+  \item 若 $m\ge n$，从 $A$ 到 $B$ 的满射个数为
+  \[
+  n!\,S(m,n)=\sum_{i=0}^{n}(-1)^i\binom{n}{i}(n-i)^m.
+  \]
+  其中第 2 小问可作为补充掌握。
+  \item 若 $m=n$，从 $A$ 到 $B$ 的双射个数为
+  \[
+  n!.
+  \]
+\end{enumerate}
+\end{exercisebox}
+
+\begin{warningbox}
+函数计数题先看限制条件：
+\[
+\text{无额外限制}\Rightarrow n^m;
+\quad
+\text{单射}\Rightarrow \frac{n!}{(n-m)!};
+\quad
+\text{满射}\Rightarrow \text{容斥或 }n!S(m,n);
+\quad
+\text{双射}\Rightarrow n!.
+\]
+不要把“函数数”与“关系数”混在一起。
+\end{warningbox}
+
+\section{基数与可数性补充}
+
+讲义中用函数与双射讨论集合大小，考试时常转化为“构造一个双射并证明”的题型。
+
+\subsection{等势与基数比较}
+
+若存在双射
+\[
+f:A\to B,
+\]
+则称 $A$ 与 $B$ 等势，记为
+\[
+A\sim B
+\]
+或
+\[
+\card A=\card B.
+\]
+有限集合的基数就是元素个数；无限集合也可以通过双射比较大小。
+
+\begin{examnote}
+证明两个集合等势的规范路线是：
+\begin{enumerate}
+  \item 明确写出函数 $f:A\to B$；
+  \item 证明 $f$ 是单射；
+  \item 证明 $f$ 是满射；
+  \item 因此 $f$ 是双射，故 $A\sim B$。
+\end{enumerate}
+若函数构造非常清楚，也可以说明它与某个已知双射复合得到。
+\end{examnote}
+
+\subsection{\texorpdfstring{$(0,1)$}{(0,1)} 与 \texorpdfstring{$\R$}{R} 等势}
+
+定义
+\[
+f:(0,1)\to\R,\qquad
+f(x)=\tan\left(\left(x-\frac12\right)\pi\right).
+\]
+当 $x$ 从 $0$ 增加到 $1$ 时，
+\[
+\left(x-\frac12\right)\pi
+\]
+遍历区间 $(-\pi/2,\pi/2)$，而正切函数在该区间上是从 $(-\pi/2,\pi/2)$ 到 $\R$ 的双射。因此
+\[
+(0,1)\sim\R.
+\]
+
+\subsection{\texorpdfstring{$\N$}{N} 与 \texorpdfstring{$\Z$}{Z} 等势}
+
+可定义
+\[
+f:\Z\to\N,\qquad
+f(x)=
+\begin{cases}
+2x, & x\ge 0,\\
+-2x-1, & x<0.
+\end{cases}
+\]
+对应关系为
+\[
+0\mapsto 0,\quad -1\mapsto 1,\quad 1\mapsto 2,\quad -2\mapsto 3,\quad 2\mapsto 4,\ldots
+\]
+该函数把所有整数交错排列到自然数中，是双射。因此
+\[
+\Z\sim\N.
+\]
+
+\subsection{\texorpdfstring{$\N\times\N$}{N x N} 是可数的}
+
+按对角线枚举：
+\[
+\pair{0}{0}\mapsto 0,
+\quad
+\pair{0}{1}\mapsto 1,
+\quad
+\pair{1}{0}\mapsto 2,
+\]
+\[
+\pair{0}{2}\mapsto 3,
+\quad
+\pair{1}{1}\mapsto 4,
+\quad
+\pair{2}{0}\mapsto 5,\ldots
+\]
+一般地，对 $\pair{m}{n}\in\N\times\N$，令
+\[
+f(\pair{m}{n})
+=\frac{(m+n+1)(m+n)}{2}+m.
+\]
+这是从 $\N\times\N$ 到 $\N$ 的双射之一，因此
+\[
+\N\times\N\sim\N.
+\]
+
+\begin{warningbox}
+对角线枚举的核心是先按 $m+n$ 分层，再在同一层内依次排列。写公式时要能解释：
+\[
+1+2+\cdots+(m+n)=\frac{(m+n+1)(m+n)}{2}
+\]
+表示在到达第 $m+n$ 层之前已经枚举了多少个序偶。
+\end{warningbox}
+
+\subsection{\texorpdfstring{$\Q$}{Q} 是可数的}
+
+证明思路如下。
+
+先考虑正有理数。任意正有理数都可唯一写成
+\[
+\frac{p}{q},\qquad p,q\in\N^+,\quad \gcd(p,q)=1.
+\]
+因此正有理数可与集合
+\[
+S=\{\,\pair{p}{q}\mid p,q\in\N^+,\ \gcd(p,q)=1\,\}
+\]
+建立一一对应。又因为
+\[
+S\subseteq \N^+\times\N^+,
+\]
+而 $\N\times\N$ 可数，所以 $S$ 可数，进而正有理数集 $\Q^+$ 可数。
+
+由于
+\[
+\Q=\Q^-\cup\{0\}\cup\Q^+,
+\]
+负有理数集与正有理数集等势，有限并入一个元素不改变可数性，所以
+\[
+\Q
+\]
+是可数集。
+
+\begin{examnote}
+如果考试要求“证明 $\Q$ 可数”，不建议只画表格。更规范的写法是：
+\[
+\frac{p}{q}\leftrightarrow \pair{p}{q},\quad \gcd(p,q)=1,
+\]
+再引用或证明 $\N\times\N$ 可数。
+\end{examnote}
+
+\section{本章高频题模板}
+
+\begin{longtable}{L{0.28\textwidth}L{0.64\textwidth}}
+\toprule
+题型 & 标准起手式 \\
+\midrule
+判断关系是否为函数 &
+先写 $R\subseteq A\times B$，再分别检查像的存在性与像的唯一性。缺哪个就指出违反哪一条。\\
+\addlinespace
+证明单射 &
+任取 $x_1,x_2\in A$，假设 $f(x_1)=f(x_2)$，推出 $x_1=x_2$。\\
+\addlinespace
+证明满射 &
+任取 $y\in B$，构造 $x\in A$，使 $f(x)=y$。\\
+\addlinespace
+证明双射 &
+分别证明单射与满射；结尾写“故 $f$ 是双射”。\\
+\addlinespace
+求复合函数 &
+先写函数类型，再写 $(g\circ f)(x)=g(f(x))$，注意顺序。\\
+\addlinespace
+判断逆函数是否存在 &
+判断原函数是否双射；若不是，说明不是单射或不是满射的具体理由。\\
+\addlinespace
+证明逆函数性质 &
+先说明逆函数存在需要双射，再对任意元素比较两边函数值。\\
+\addlinespace
+函数计数 &
+关系数 $2^{mn}$，函数数 $n^m$，单射排列数，满射容斥，双射阶乘。\\
+\bottomrule
+\end{longtable}
+
+\section{课后题索引}
+
+\begin{longtable}{L{0.16\textwidth}L{0.36\textwidth}L{0.40\textwidth}}
+\toprule
+题号 & 对应知识点 & 应写依据 \\
+\midrule
+1 & 关系是否构成函数 & 像的存在性、像的唯一性；恒等关系是恒等函数。\\
+\addlinespace
+2 & 单射、满射、双射判定 & 单射用 $f(x_1)=f(x_2)\Rightarrow x_1=x_2$；满射要任取到达域元素找原像。\\
+\addlinespace
+3 & $\R\times\R$ 上函数双射证明 & 单射解方程组；满射对任意 $\pair{u}{v}$ 反解 $\pair{x}{y}$。\\
+\addlinespace
+6 & 复合函数与逆函数存在性 & $g\circ f$ 先 $f$ 后 $g$；逆函数存在当且仅当双射。\\
+\addlinespace
+8 & 关系数与函数数 & 关系是 $\Pow(A\times B)$；函数为每个定义域元素选唯一像。\\
+\addlinespace
+9(1,3) & 单射与双射计数 & 单射用排列数；双射用阶乘。满射公式可作为补充。\\
+\bottomrule
+\end{longtable}
+
+\begin{examnote}
+第四章复习时建议把所有证明都放回四个关键词中检查：
+\[
+\text{存在性、唯一性、单射、满射}.
+\]
+只要起点写对，第四章的证明基本都会自然展开。
+\end{examnote}
+
+\end{document}

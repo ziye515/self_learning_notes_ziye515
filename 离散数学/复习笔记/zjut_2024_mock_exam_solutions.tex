@@ -1,0 +1,671 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+
+\usepackage[margin=1.72cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array,booktabs,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[itemize]{leftmargin=2em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=1pt,topsep=2pt}
+\allowdisplaybreaks
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+\pagestyle{plain}
+
+\newcommand{\T}{\mathrm T}
+\newcommand{\F}{\mathrm F}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\comp}{\circ}
+\newcommand{\mi}[1]{m_{#1}}
+\newcommand{\ma}[1]{M_{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE 浙江工业大学 2024/2025 学年第 1 学期}\\[1mm]
+  {\LARGE 期末考试模拟试卷参考答案}\\[2mm]
+  {\large 规范版：每步写依据、矩阵按顺序、证明题列规则}\\[1mm]
+  \small 本答案按题面顺序整理，关系复合采用课件中的右复合记号：先经过左边关系，再经过右边关系。
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section*{一、简答题}
+\addcontentsline{toc}{section}{一、简答题}
+
+\begin{enumerate}
+  \item $n$ 个命题变元共有 $2^n$ 个真值指派，每个命题公式对应一个真值函数，因此不等价的命题公式个数为
+  \[
+    2^{2^n}.
+  \]
+
+  \item 正确。因为 $S$ 是有限偏序集。对任意 $x\in S$，集合
+  \[
+    \{y\in S\mid y\preceq x\}
+  \]
+  非空且有限，故有极小元 $m$。该 $m$ 也是 $S$ 的极小元，由唯一性得 $m=e$，从而 $e\preceq x$。任取 $x$ 都成立，所以 $e$ 是最小元。
+
+  \item 从 $A$ 到 $B$ 的函数中，$A$ 的每个元素均有 $m$ 种像的选择，且 $|A|=n$，故共有
+  \[
+    m^n
+  \]
+  个函数。
+
+  \item $15$ 阶循环群的子群与 $15$ 的正因子一一对应。$15$ 的正因子为 $1,3,5,15$，所以非平凡子群有
+  \[
+    3
+  \]
+  个，阶分别为 $3,5,15$。若题目另要求“非平凡真子群”，则为 $2$ 个，阶分别为 $3,5$。
+
+  \item $4$ 阶连通简单无向图最少为树，有 $4-1=3$ 条边；最多为完全图 $K_4$，有
+  \[
+    \binom{4}{2}=6
+  \]
+  条边。故最少 $3$ 条，最多 $6$ 条。
+\end{enumerate}
+
+\newpage
+
+\section*{二、解答题}
+\addcontentsline{toc}{section}{二、解答题}
+
+\subsection*{二.1 主合取范式、主析取范式与成真指派}
+\addcontentsline{toc}{subsection}{二.1 主合取范式、主析取范式与成真指派}
+
+求
+\[
+  \neg(P\lor Q)\to(\neg P\land Q)
+\]
+的主合取范式和主析取范式。
+
+\[
+\begin{aligned}
+\neg(P\lor Q)\to(\neg P\land Q)
+&\Leftrightarrow \neg\neg(P\lor Q)\lor(\neg P\land Q) &&\text{条件转化律}\\
+&\Leftrightarrow (P\lor Q)\lor(\neg P\land Q) &&\text{双重否定律}\\
+&\Leftrightarrow P\lor Q. &&\text{吸收律}
+\end{aligned}
+\]
+
+按命题变元顺序 $P,Q$，真值表为
+\[
+\begin{array}{c|c|c}
+P&Q&P\lor Q\\
+\hline
+\T&\T&\T\\
+\T&\F&\T\\
+\F&\T&\T\\
+\F&\F&\F
+\end{array}
+\]
+
+成真指派为
+\[
+  (P,Q)=(\T,\T),(\T,\F),(\F,\T).
+\]
+对应小项编号为 $3,2,1$，故主析取范式为
+\[
+  \Sigma(1,2,3)
+  =(\neg P\land Q)\lor(P\land\neg Q)\lor(P\land Q).
+\]
+唯一成假指派为 $(P,Q)=(\F,\F)$，对应大项 $\ma{00}=\ma0$，故主合取范式为
+\[
+  \Pi(0)=P\lor Q.
+\]
+
+\subsection*{二.2 关系性质、复合、闭包与商集}
+\addcontentsline{toc}{subsection}{二.2 关系性质、复合、闭包与商集}
+
+设
+\[
+A=\{1,2,3,4\},
+\]
+\[
+R=\{\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle,
+\langle1,4\rangle,\langle2,4\rangle,\langle4,1\rangle\}.
+\]
+
+\textbf{1) 关系性质判断。}
+\begin{itemize}
+  \item 不自反：因为 $\langle4,4\rangle\notin R$。
+  \item 不反自反：因为 $\langle1,1\rangle,\langle2,2\rangle,\langle3,3\rangle\in R$。
+  \item 不对称：因为 $\langle2,4\rangle\in R$，但 $\langle4,2\rangle\notin R$。
+  \item 不反对称：因为 $\langle1,4\rangle,\langle4,1\rangle\in R$ 且 $1\ne4$。
+  \item 不传递：因为 $\langle4,1\rangle,\langle1,4\rangle\in R$，但 $\langle4,4\rangle\notin R$。
+\end{itemize}
+
+\textbf{2) 求 $R\comp R^{-1}$ 的关系矩阵。}
+
+按元素顺序 $1,2,3,4$，
+\[
+M_R=
+\begin{bmatrix}
+1&0&0&1\\
+0&1&0&1\\
+0&0&1&0\\
+1&0&0&0
+\end{bmatrix},
+\qquad
+M_{R^{-1}}=M_R^{\mathsf T}.
+\]
+本课程采用右复合记号，故
+\[
+  M_{R\comp R^{-1}}=M_R\odot M_R^{\mathsf T},
+\]
+其中 $\odot$ 为布尔矩阵乘法。计算得
+\[
+M_{R\comp R^{-1}}=
+\begin{bmatrix}
+1&1&0&1\\
+1&1&0&0\\
+0&0&1&0\\
+1&0&0&1
+\end{bmatrix}.
+\]
+
+\textbf{3) 求 $X=\operatorname{tsr}(R)$ 并画关系图。}
+
+$X$ 是包含 $R$ 的最小等价关系。先补自反，再补对称，最后补传递；由于无向连通分支为
+\[
+  \{1,2,4\},\qquad \{3\},
+\]
+所以
+\[
+\begin{aligned}
+X={}&\{\langle1,1\rangle,\langle1,2\rangle,\langle1,4\rangle,
+\langle2,1\rangle,\langle2,2\rangle,\langle2,4\rangle,\\
+&\quad \langle4,1\rangle,\langle4,2\rangle,\langle4,4\rangle,
+\langle3,3\rangle\}.
+\end{aligned}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.0,every node/.style={circle,draw,inner sep=1.8pt}]
+  \node (n1) at (0,1.2) {$1$};
+  \node (n2) at (1.8,1.2) {$2$};
+  \node (n4) at (0.9,0) {$4$};
+  \node (n3) at (3.5,0.6) {$3$};
+  \foreach \x in {n1,n2,n3,n4}{
+    \draw[->] (\x) edge[loop above] (\x);
+  }
+  \draw[<->] (n1) -- (n2);
+  \draw[<->] (n1) -- (n4);
+  \draw[<->] (n2) -- (n4);
+\end{tikzpicture}
+\end{center}
+
+\textbf{4) 商集。}
+\[
+  A/X=\bigl\{\{1,2,4\},\{3\}\bigr\}.
+\]
+
+\subsection*{二.3 整除偏序中的极值、界与确界}
+\addcontentsline{toc}{subsection}{二.3 整除偏序中的极值、界与确界}
+
+在
+\[
+A=\{1,3,5,9,15,18,27,36,45,54\}
+\]
+上令 $xRy$ 表示 $x\mid y$。
+
+\textbf{集合 $B=\{1,5,9\}$。}
+
+在整除关系下，$1\mid 5$ 且 $1\mid 9$，而 $5$ 与 $9$ 互不可比。因此
+\[
+  \text{极小元为 }\{1\},\qquad
+  \text{极大元为 }\{5,9\}.
+\]
+$1$ 可整除 $B$ 中所有元素，所以最小元为 $1$。不存在一个 $B$ 中元素同时被 $1,5,9$ 都整除，因此最大元不存在。
+
+\textbf{集合 $C=\{3,9,18\}$。}
+
+上界是 $A$ 中能被 $3,9,18$ 全部整除的元素，即 $18$ 的倍数：
+\[
+  U(C)=\{18,36,54\}.
+\]
+其中 $18\mid36$ 且 $18\mid54$，故上确界为
+\[
+  \sup C=18.
+\]
+
+下界是 $A$ 中同时整除 $3,9,18$ 的元素：
+\[
+  L(C)=\{1,3\}.
+\]
+其中 $1\mid3$，故下确界为
+\[
+  \inf C=3.
+\]
+
+\subsection*{二.4 函数的单射、满射、复合与逆}
+\addcontentsline{toc}{subsection}{二.4 函数的单射、满射、复合与逆}
+
+设实数集上的函数
+\[
+  f(x)=2x+1,\qquad g(x)=x^2-2.
+\]
+
+\textbf{1) 判断单射与满射。}
+\begin{itemize}
+  \item $f$ 是单射。若 $f(x_1)=f(x_2)$，则 $2x_1+1=2x_2+1$，所以 $x_1=x_2$。
+  \item $f$ 是满射。任取 $y\in\mathbb R$，令 $x=(y-1)/2$，则 $f(x)=y$。
+  \item $g$ 不是单射。例如 $g(1)=g(-1)=-1$，但 $1\ne -1$。
+  \item $g$ 不是满射。因为 $g(x)=x^2-2\ge -2$，例如 $-3$ 没有原像。
+\end{itemize}
+
+\textbf{2) 复合函数。}
+\[
+  (g\comp f)(x)=g(f(x))=(2x+1)^2-2=4x^2+4x-1.
+\]
+
+\textbf{3) 逆函数。}
+
+$f$ 是双射，故有逆函数：
+\[
+  f^{-1}(x)=\frac{x-1}{2}.
+\]
+$g$ 不是双射，故在 $\mathbb R\to\mathbb R$ 的意义下没有逆函数。
+
+\subsection*{二.5 子群、拉格朗日定理与右陪集}
+\addcontentsline{toc}{subsection}{二.5 子群、拉格朗日定理与右陪集}
+
+由运算表可知 $e$ 是幺元。
+
+\textbf{1) 由 $a$ 生成的子群。}
+\[
+  a^1=a,\qquad a^2=a*a=b,\qquad a^3=b*a=e.
+\]
+所以
+\[
+  \langle a\rangle=\{e,a,b\}.
+\]
+
+\textbf{2) 所有含有 $2$ 个元素的子群。}
+
+二阶子群必由二阶元素生成。由运算表：
+\[
+  c*c=e,\qquad d*d=e,\qquad f*f=e.
+\]
+因此所有二阶子群为
+\[
+  \{e,c\},\qquad \{e,d\},\qquad \{e,f\}.
+\]
+
+\textbf{3) 设 $S=\langle d\rangle$，求 $|G|$ 是 $|S|$ 的多少倍。}
+\[
+  d^1=d,\qquad d^2=e,
+\]
+故
+\[
+  S=\{e,d\},\qquad |S|=2.
+\]
+又 $|G|=6$，所以
+\[
+  \frac{|G|}{|S|}=\frac62=3.
+\]
+依据：$S$ 是有限群 $G$ 的子群，由拉格朗日定理，$|S|$ 整除 $|G|$。
+
+\textbf{4) 求 $S$ 的所有右陪集。}
+
+右陪集定义为
+\[
+  Sx=\{s*x\mid s\in S\}.
+\]
+逐个计算：
+\[
+\begin{aligned}
+Se&=\{e,d\},\\
+Sa&=\{e*a,d*a\}=\{a,c\},\\
+Sb&=\{e*b,d*b\}=\{b,f\},\\
+Sc&=\{e*c,d*c\}=\{c,a\}=\{a,c\},\\
+Sd&=\{e*d,d*d\}=\{d,e\}=\{e,d\},\\
+Sf&=\{e*f,d*f\}=\{f,b\}=\{b,f\}.
+\end{aligned}
+\]
+所以不同的右陪集为
+\[
+  \{e,d\},\qquad \{a,c\},\qquad \{b,f\}.
+\]
+
+\newpage
+
+\section*{三、推理证明题}
+\addcontentsline{toc}{section}{三、推理证明题}
+
+\subsection*{三.1 命题逻辑推理证明}
+\addcontentsline{toc}{subsection}{三.1 命题逻辑推理证明}
+
+定义原子命题：
+\[
+\begin{array}{ll}
+P:&\text{你发给我电子邮件},\\
+Q:&\text{我将写程序},\\
+R:&\text{我将早早地睡觉休息},\\
+S:&\text{我醒来后感觉精力充沛}.
+\end{array}
+\]
+前提和结论符号化为
+\[
+  P\to Q,\qquad \neg P\to R,\qquad R\to S\Rightarrow \neg Q\to S.
+\]
+
+用 CP 规则证明：
+\[
+\begin{array}{c|l|l}
+1&\neg Q&\text{P 附加前提}\\
+2&P\to Q&\text{P 前提}\\
+3&\neg P&1,2\ \text{I 拒取式}\\
+4&\neg P\to R&\text{P 前提}\\
+5&R&3,4\ \text{I 假言推理}\\
+6&R\to S&\text{P 前提}\\
+7&S&5,6\ \text{I 假言推理}\\
+8&\neg Q\to S&1,7\ \text{CP 规则}
+\end{array}
+\]
+故推理正确。
+
+\subsection*{三.2 谓词逻辑推理证明}
+\addcontentsline{toc}{subsection}{三.2 谓词逻辑推理证明}
+
+定义谓词：
+\[
+  C(x):x\text{ 是牛},\qquad A(x):x\text{ 是动物},\qquad H(x):x\text{ 有角}.
+\]
+前提和结论为
+\[
+  \forall x(C(x)\to H(x)),\qquad \exists x(A(x)\land C(x))
+  \Rightarrow \exists x(A(x)\land H(x)).
+\]
+
+证明：
+\[
+\begin{array}{c|l|l}
+1&\exists x(A(x)\land C(x))&\text{P 前提}\\
+2&A(a)\land C(a)&1\ \text{ES，$a$ 为新个体常元}\\
+3&A(a)&2\ \text{I 化简律}\\
+4&C(a)&2\ \text{I 化简律}\\
+5&\forall x(C(x)\to H(x))&\text{P 前提}\\
+6&C(a)\to H(a)&5\ \text{US}\\
+7&H(a)&4,6\ \text{I 假言推理}\\
+8&A(a)\land H(a)&3,7\ \text{I 合取式}\\
+9&\exists x(A(x)\land H(x))&8\ \text{EG}
+\end{array}
+\]
+因此“有些动物有角”成立。
+
+\subsection*{三.3 集合等式证明}
+\addcontentsline{toc}{subsection}{三.3 集合等式证明}
+
+证明
+\[
+  (A\cap B)\times(C\cap D)=(A\times C)\cap(B\times D).
+\]
+
+任取有序对 $\langle x,y\rangle$，则
+\[
+\begin{aligned}
+\langle x,y\rangle\in (A\cap B)\times(C\cap D)
+&\Leftrightarrow x\in A\cap B\land y\in C\cap D &&\text{笛卡尔积定义}\\
+&\Leftrightarrow (x\in A\land x\in B)\land(y\in C\land y\in D) &&\text{交集定义}\\
+&\Leftrightarrow (x\in A\land y\in C)\land(x\in B\land y\in D) &&\text{交换律、结合律}\\
+&\Leftrightarrow \langle x,y\rangle\in A\times C\land \langle x,y\rangle\in B\times D &&\text{笛卡尔积定义}\\
+&\Leftrightarrow \langle x,y\rangle\in (A\times C)\cap(B\times D). &&\text{交集定义}
+\end{aligned}
+\]
+由外延公理，等式成立。
+
+\subsection*{三.4 证明 $\langle\Z,*\rangle$ 是群}
+\addcontentsline{toc}{subsection}{三.4 证明整数集上的运算构成群}
+
+在整数集 $\Z$ 上定义
+\[
+  a*b=a+b-2,\qquad \forall a,b\in\Z.
+\]
+
+\textbf{封闭性：} 若 $a,b\in\Z$，则 $a+b-2\in\Z$，故 $a*b\in\Z$。
+
+\textbf{结合律：}
+\[
+\begin{aligned}
+(a*b)*c&=(a+b-2)*c=a+b-2+c-2=a+b+c-4,\\
+a*(b*c)&=a*(b+c-2)=a+b+c-2-2=a+b+c-4.
+\end{aligned}
+\]
+所以 $(a*b)*c=a*(b*c)$。
+
+\textbf{幺元：} 取 $e=2$，则
+\[
+  a*2=a+2-2=a,\qquad 2*a=2+a-2=a.
+\]
+故幺元为 $2$。
+
+\textbf{逆元：} 对任意 $a\in\Z$，取
+\[
+  a^{-1}=4-a.
+\]
+则
+\[
+  a*(4-a)=a+4-a-2=2,\qquad (4-a)*a=4-a+a-2=2.
+\]
+且 $4-a\in\Z$，故每个元素都有逆元。
+
+综上，$\langle\Z,*\rangle$ 满足封闭性、结合律、存在幺元且每个元素有逆元，所以是群。
+
+\newpage
+
+\section*{四、应用题}
+\addcontentsline{toc}{section}{四、应用题}
+
+\subsection*{四.1 最大收益连通网络}
+\addcontentsline{toc}{subsection}{四.1 最大收益连通网络}
+
+题意是在保证所有节点连通的前提下使收益最大，即求最大生成树。使用 Kruskal 算法，按边权从大到小选边，若成环则跳过。
+
+边权从大到小考虑：
+\[
+\begin{array}{c|c|c}
+\text{边}&\text{权重}&\text{处理}\\
+\hline
+df&14&\text{选}\\
+bh&11&\text{选}\\
+ef&10&\text{选}\\
+de&9&\text{跳过，因 }d,e,f\text{ 已连通}\\
+ah&8&\text{选}\\
+bc&8&\text{选}\\
+cd&7&\text{选}\\
+hi&7&\text{选}\\
+gi&6&\text{选}
+\end{array}
+\]
+此时已经选出 $9$ 个顶点的 $8$ 条边，得到最大生成树：
+\[
+  \{df,bh,ef,ah,bc,cd,hi,gi\}.
+\]
+总收益为
+\[
+  14+11+10+8+8+7+7+6=71.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,every node/.style={circle,draw,inner sep=1.5pt}]
+  \node (a) at (0,1) {$a$};
+  \node (b) at (1,2) {$b$};
+  \node (h) at (1,0) {$h$};
+  \node (i) at (2.3,1) {$i$};
+  \node (c) at (3.4,2) {$c$};
+  \node (g) at (3.4,0) {$g$};
+  \node (d) at (5,2) {$d$};
+  \node (f) at (5,0) {$f$};
+  \node (e) at (6.1,1) {$e$};
+  \foreach \u/\v in {a/b,a/h,b/h,b/c,h/i,h/g,i/c,i/g,c/d,c/f,d/f,d/e,f/e,g/f}{
+    \draw[gray!45] (\u)--(\v);
+  }
+  \foreach \u/\v/\w in {d/f/14,b/h/11,e/f/10,a/h/8,b/c/8,c/d/7,h/i/7,g/i/6}{
+    \draw[line width=1.4pt] (\u)-- node[fill=white,inner sep=1pt,draw=none] {\scriptsize \w} (\v);
+  }
+\end{tikzpicture}
+\end{center}
+
+\subsection*{四.2 外交人员交流图与圆桌安排}
+\addcontentsline{toc}{subsection}{四.2 外交人员交流图与圆桌安排}
+
+语言集合为
+\[
+\begin{array}{c|l}
+A&\{\text{汉语},\text{英语},\text{西班牙语}\}\\
+B&\{\text{俄语},\text{法语},\text{汉语}\}\\
+C&\{\text{法语},\text{西班牙语}\}\\
+D&\{\text{法语},\text{英语}\}\\
+E&\{\text{英语},\text{俄语}\}
+\end{array}
+\]
+两人有共同语言即连边。所有边为
+\[
+  AB,AC,AD,AE,BC,BD,BE,CD,DE.
+\]
+按顶点顺序 $A,B,C,D,E$，邻接矩阵为
+\[
+\begin{bmatrix}
+0&1&1&1&1\\
+1&0&1&1&1\\
+1&1&0&1&0\\
+1&1&1&0&1\\
+1&1&0&1&0
+\end{bmatrix}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,every node/.style={circle,draw,inner sep=1.8pt}]
+  \node (A) at (90:1.5) {$A$};
+  \node (B) at (18:1.5) {$B$};
+  \node (C) at (-54:1.5) {$C$};
+  \node (D) at (-126:1.5) {$D$};
+  \node (E) at (162:1.5) {$E$};
+  \foreach \u/\v in {A/B,A/C,A/D,A/E,B/C,B/D,B/E,C/D,D/E}{
+    \draw (\u)--(\v);
+  }
+\end{tikzpicture}
+\end{center}
+
+可以实现圆桌安排。例如按
+\[
+  C-A-E-D-B-C
+\]
+围成一圈。因为
+\[
+  CA,AE,ED,DB,BC
+\]
+均为图中的边，故每个人都能与左右相邻的人交流。
+
+\subsection*{四.3 Huffman 最优前缀码}
+\addcontentsline{toc}{subsection}{四.3 Huffman 最优前缀码}
+
+字符频率为
+\[
+A:32,\ B:24,\ C:16,\ D:12,\ E:8,\ F:5,\ G:2,\ H:1.
+\]
+
+Huffman 合并过程：
+\[
+\begin{array}{c|c}
+\text{步骤}&\text{合并}\\
+\hline
+1&H(1)+G(2)=3\\
+2&3+F(5)=8\\
+3&8+E(8)=16\\
+4&D(12)+C(16)=28\\
+5&16+B(24)=40\\
+6&28+A(32)=60\\
+7&40+60=100
+\end{array}
+\]
+
+一种最优二叉树如下，约定左边标 $0$，右边标 $1$：
+
+\begin{center}
+\begin{tikzpicture}[
+  level distance=10mm,
+  every node/.style={draw,rounded corners=2pt,inner sep=2pt,font=\small},
+  level 1/.style={sibling distance=58mm},
+  level 2/.style={sibling distance=34mm},
+  level 3/.style={sibling distance=22mm},
+  level 4/.style={sibling distance=14mm},
+  level 5/.style={sibling distance=10mm}
+]
+\node {100}
+  child {node {40}
+    child {node {$B:24$}}
+    child {node {16}
+      child {node {$E:8$}}
+      child {node {8}
+        child {node {$F:5$}}
+        child {node {3}
+          child {node {$G:2$}}
+          child {node {$H:1$}}
+        }
+      }
+    }
+  }
+  child {node {60}
+    child {node {$A:32$}}
+    child {node {28}
+      child {node {$C:16$}}
+      child {node {$D:12$}}
+    }
+  };
+\end{tikzpicture}
+\end{center}
+
+由此得到一组最优前缀码：
+\[
+\begin{array}{c|c|c}
+\text{字符}&\text{频率}&\text{编码}\\
+\hline
+A&32&10\\
+B&24&00\\
+C&16&110\\
+D&12&111\\
+E&8&010\\
+F&5&0110\\
+G&2&01110\\
+H&1&01111
+\end{array}
+\]
+这些编码互不为前缀，故是前缀码。
+
+加权路径长度为
+\[
+\begin{aligned}
+WPL={}&32\cdot2+24\cdot2+16\cdot3+12\cdot3+8\cdot3\\
+&+5\cdot4+2\cdot5+1\cdot5\\
+=&255.
+\end{aligned}
+\]
+频率总和为 $100$，平均码长为 $255/100=2.55$ bit。传输 $10000$ 个字符约需
+\[
+  10000\times2.55=25500
+\]
+bit。若使用等长二进制码，$8$ 个字符需要 $3$ bit/字符，共需
+\[
+  10000\times3=30000
+\]
+bit。因此节省
+\[
+  30000-25500=4500
+\]
+bit。
+
+\end{document}

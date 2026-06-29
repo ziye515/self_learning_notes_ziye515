@@ -1,0 +1,1185 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+
+\usepackage[margin=1.72cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[itemize]{leftmargin=2em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=1pt,topsep=2pt}
+\allowdisplaybreaks
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\newtheoremstyle{examstyle}
+  {4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{examstyle}
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}{命题}[section]
+\newtheorem{example}{例题}[section]
+\newtheorem{exercise}{课后题}[section]
+\newtheorem*{remark}{注意}
+\newtheorem*{method}{答题模板}
+
+\newcommand{\T}{\mathrm T}
+\newcommand{\F}{\mathrm F}
+\newcommand{\xor}{\oplus}
+\newcommand{\xnor}{\odot}
+\newcommand{\nand}{\uparrow}
+\newcommand{\nor}{\downarrow}
+\newcommand{\dual}{^{*}}
+\newcommand{\mi}[1]{m_{#1}}
+\newcommand{\ma}[1]{M_{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE 第一章：命题逻辑}\\[2mm]
+  {\large 考试指导式整理：符号化、真值表、等值演算、主范式与推理证明}\\[1mm]
+  \small 目标：命题逻辑题不只会算，还要会按规范写依据、编号、成真成假指派和推理规则。
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section*{本章总规范}
+\addcontentsline{toc}{section}{本章总规范}
+
+\begin{itemize}
+  \item 命题符号化题必须先定义原子命题，再写公式。遇到“或、除非、仅当、不但而且”等自然语言连接词，要说明采用的含义。
+  \item 逻辑“或”默认是可兼或。若题意表示“不可同时发生”，必须写成
+  \[
+    (P\land \neg Q)\lor(\neg P\land Q).
+  \]
+  \item 判断永真式时，不能只写“显然”。可用真值表、等值演算、基本蕴含式；若不是永真式，要给出成假指派。
+  \item 等值演算每一步都要标注依据，如“条件转化律、德摩根律、分配律、吸收律、否定律、零律、同一律”。
+  \item 求主析取范式、主合取范式时，命题变元按字母顺序排列；小项和大项的二进制编码、十进制编号、完整公式都要写清。
+  \item 推理证明表格中，每一行应写：序号、公式、推理规则和依据。前提记为 P，等值式记为 E，蕴含式记为 I。
+  \item 间接证明中，反证法第一行写附加前提，最后一行要推出矛盾；CP 规则第一行写附加前提，最后一行写条件式结论。
+\end{itemize}
+
+\newpage
+
+\section{命题与联结词}
+
+\subsection{命题、真值与命题标识符}
+
+\begin{definition}[命题]
+命题是具有唯一真值的陈述句。命题的真值只有两种：真，记为 $\T$；假，记为 $\F$。
+\end{definition}
+
+\begin{itemize}
+  \item “北京是中国首都”是命题，真值为 $\T$。
+  \item “宁波市是浙江省省会”是命题，真值为 $\F$。
+  \item “两个十进制数 8 和 9 之和等于 17”是命题，真值为 $\T$。
+  \item “$26+12=30$”是命题，真值为 $\F$。
+  \item 疑问句、祈使句、感叹句通常不是命题，如“请关门”“你来了吗”。
+  \item 含未指定变元的开语句不是命题，如 $x+y>15$、$x+1=y$。
+  \item “我正在说谎”这类悖论句不能给出唯一真值，不作为命题。
+  \item “地外星球有生物”目前不一定知道真假，但它有唯一真值，因此是命题。
+\end{itemize}
+
+\begin{definition}[命题标识符]
+用 $P,Q,R,\ldots$ 表示命题，称为命题标识符。若它表示确定命题，称为命题常元；若它的真值可以随指派改变，称为命题变元。
+\end{definition}
+
+\begin{definition}[原子命题与复合命题]
+不能再分解为更简单命题的命题称为原子命题。由原子命题和逻辑联结词构成的命题称为复合命题。
+\end{definition}
+
+\begin{remark}
+自然语言里出现“和”不一定就是合取。例如“小张和小李是同学”整体表达一个关系，是原子命题；“小张是同学并且小李是同学”才是合取形式。
+\end{remark}
+
+\subsection{五个基本联结词}
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c|c}
+\toprule
+$P$ & $Q$ & $\neg P$ & $P\land Q$ & $P\lor Q$ & $P\to Q$ & $P\leftrightarrow Q$\\
+\midrule
+$\T$ & $\T$ & $\F$ & $\T$ & $\T$ & $\T$ & $\T$\\
+$\T$ & $\F$ & $\F$ & $\F$ & $\T$ & $\F$ & $\F$\\
+$\F$ & $\T$ & $\T$ & $\F$ & $\T$ & $\T$ & $\F$\\
+$\F$ & $\F$ & $\T$ & $\F$ & $\F$ & $\T$ & $\T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}[否定]
+$\neg P$ 读作“非 $P$”，当且仅当 $P$ 为假时为真。
+\end{definition}
+
+\begin{example}[否定的规范翻译]
+若 $P$ 表示“这台电脑至少有 128G 存储”，则 $\neg P$ 应表示“这台电脑没有至少 128G 存储”，更精确地说是“小于 128G”。不要写成“没有 128G”，因为“没有 128G”可能被理解为不是刚好 128G。
+\end{example}
+
+\begin{definition}[合取]
+$P\land Q$ 读作“$P$ 并且 $Q$”，当且仅当 $P,Q$ 都为真时为真。
+\end{definition}
+
+\begin{remark}
+逻辑合取不要求两个命题之间有实际因果或语义联系。例如“4 是偶数并且 3 是素数”是真命题；两个无关命题也可以构成合取命题。
+\end{remark}
+
+\begin{definition}[析取]
+$P\lor Q$ 读作“$P$ 或 $Q$”，本课程默认指可兼或：只要 $P,Q$ 至少一个为真，$P\lor Q$ 就为真。
+\end{definition}
+
+\begin{remark}
+自然语言“或”有时是可兼或，有时是不可兼或。若“晚上七点小明在教室或在宿舍”表示不可能同时在两处，则应写成
+\[
+  (P\land \neg Q)\lor(\neg P\land Q).
+\]
+若“选修人工智能课程需要学过离散数学或程序设计”允许两门都学过，则写 $P\lor Q$。
+\end{remark}
+
+\begin{definition}[条件]
+$P\to Q$ 读作“如果 $P$，则 $Q$”。只有当前件 $P$ 为真、后件 $Q$ 为假时，$P\to Q$ 为假，其余情况均为真。
+\end{definition}
+
+\begin{itemize}
+  \item $P$ 称为前件，$Q$ 称为后件。
+  \item $P\to Q$ 中 $P$ 是 $Q$ 的充分条件，$Q$ 是 $P$ 的必要条件。
+  \item 常见表达：如果 $P$ 则 $Q$；只要 $P$ 就 $Q$；$P$ 仅当 $Q$；只有 $Q$ 才 $P$；$Q$ 除非 $\neg P$。
+\end{itemize}
+
+\begin{remark}
+条件式不要求前件和后件有现实因果关系。考试只按真值表判断，尤其要记住“前件为假时条件式为真”。
+\end{remark}
+
+\begin{definition}[双条件]
+$P\leftrightarrow Q$ 读作“$P$ 当且仅当 $Q$”，当且仅当 $P,Q$ 真值相同时为真。
+\end{definition}
+
+\section{命题公式与符号化}
+
+\subsection{命题公式}
+
+\begin{definition}[命题公式]
+命题公式，也称合式公式，按如下规则递归定义：
+\begin{enumerate}
+  \item 单个命题变元是命题公式。
+  \item 若 $A$ 是命题公式，则 $\neg A$ 是命题公式。
+  \item 若 $A,B$ 是命题公式，则 $(A\land B),(A\lor B),(A\to B),(A\leftrightarrow B)$ 是命题公式。
+  \item 只有有限次使用以上规则得到的符号串才是命题公式。
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+命题公式本身通常不是命题。给其中的命题变元指派真值后，公式才有确定真值。
+\end{remark}
+
+\begin{definition}[联结词优先级]
+省略括号时，优先级从高到低为
+\[
+  \neg,\quad \land,\quad \lor,\quad \to,\quad \leftrightarrow.
+\]
+同级联结词通常从左到右结合；最外层括号可省略。
+\end{definition}
+
+\begin{example}[命题公式判断]
+$\neg P$、$(P\land Q)\to R$、$P\lor(Q\land \neg R)$ 是命题公式；$(\land P)$、$P\lor\to Q$ 不是命题公式。
+\end{example}
+
+\subsection{自然语言符号化}
+
+\begin{method}
+符号化题按三步写：
+\begin{enumerate}
+  \item 定义原子命题。
+  \item 判断自然语言连接词的逻辑含义，特别是“或、除非、仅当、只有才”。
+  \item 按括号和优先级组合公式。
+\end{enumerate}
+\end{method}
+
+\begin{example}[课件例题：仅当]
+“你可以携带电脑进学校，仅当你是计算机科学与技术专业学生或你不是大一新生。”
+
+令 $P$：你可以携带电脑进学校；$Q$：你是计算机科学与技术专业学生；$R$：你是大一新生。\\
+“$P$ 仅当 $Q\lor \neg R$”表示 $Q\lor \neg R$ 是 $P$ 的必要条件，因此
+\[
+  P\to(Q\lor\neg R).
+\]
+\end{example}
+
+\begin{example}[课件例题：如果且]
+“如果今天不下雨且不刮风，我就去书店。”
+
+令 $P$：今天下雨；$Q$：今天刮风；$R$：我去书店。则
+\[
+  (\neg P\land \neg Q)\to R.
+\]
+\end{example}
+
+\begin{example}[课件例题：除非]
+“除非 8 能被 2 整除，否则 8 不能被 4 整除。”
+
+令 $P$：8 能被 2 整除；$Q$：8 能被 4 整除。\\
+“除非 $P$，否则 $\neg Q$”可理解为“若不 $P$，则不 $Q$”，即
+\[
+  \neg P\to\neg Q.
+\]
+等价地，也可写为 $Q\to P$。
+\end{example}
+
+\begin{example}[课件例题：嵌套除非]
+“如果今天不下雨，我们去打篮球，除非班上有会。”
+
+令 $P$：今天下雨；$Q$：我们去打篮球；$R$：班上有会。\\
+可写为
+\[
+  \neg R\to(\neg P\to Q),
+\]
+也可写为
+\[
+  (\neg P\land \neg R)\to Q.
+\]
+\end{example}
+
+\begin{exercise}[作业 2：命题符号化]
+写作时先定义原子命题，再写公式。
+\begin{enumerate}
+  \item 小王不但热爱打羽毛球而且热爱学习。\\
+  $P$：小王热爱打羽毛球；$Q$：小王热爱学习。
+  \[
+    P\land Q.
+  \]
+  \item 如果 $a$ 是偶数，则 $a+2$ 是偶数。\\
+  $P$：$a$ 是偶数；$Q$：$a+2$ 是偶数。
+  \[
+    P\to Q.
+  \]
+  \item 如果你一边走路一边看书，那么你就会近视。\\
+  $P$：你走路；$Q$：你看书；$R$：你近视。
+  \[
+    (P\land Q)\to R.
+  \]
+  \item 今天下午两点，小明在图书馆看书或在篮球场打球。\\
+  $P$：今天下午两点小明在图书馆看书；$Q$：今天下午两点小明在篮球场打球。\\
+  此处两件事不可同时发生，故
+  \[
+    (P\land \neg Q)\lor(\neg P\land Q).
+  \]
+  \item 因为天气很冷，所以我没出门。\\
+  $P$：天气很冷；$Q$：我出门。
+  \[
+    P\to\neg Q.
+  \]
+  \item 小张和小李是同学。\\
+  这是一个原子命题。令 $P$：小张和小李是同学，则公式为 $P$。
+  \item 除非明天下大雨，否则他不会在家休息。\\
+  $P$：明天下大雨；$Q$：他在家休息。\\
+  “除非 $P$，否则不 $Q$”等价于 $Q\to P$，故
+  \[
+    Q\to P.
+  \]
+  \item 80 能被 10 整除或能被 40 整除。\\
+  $P$：80 能被 10 整除；$Q$：80 能被 40 整除。\\
+  这里是可兼或，故
+  \[
+    P\lor Q.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\section{真值表、永真式与等值公式}
+
+\subsection{真值表}
+
+\begin{definition}[真值表]
+列出公式中所有命题变元的全部真值指派，并逐步计算公式真值的表，称为真值表。
+\end{definition}
+
+\begin{method}
+构造真值表的规范：
+\begin{enumerate}
+  \item 命题变元按字母顺序排列，如 $P,Q,R$。
+  \item 含 $n$ 个命题变元的公式共有 $2^n$ 行。
+  \item 三个变元的行序通常写成 $\T\T\T,\T\T\F,\T\F\T,\T\F\F,\F\T\T,\F\T\F,\F\F\T,\F\F\F$。
+  \item 每一列只做一个逻辑运算，先算简单子公式，再算复杂公式。
+\end{enumerate}
+\end{method}
+
+\begin{example}[课件例题：$\neg P\lor Q$]
+\[
+\begin{array}{c|c|c|c}
+P&Q&\neg P&\neg P\lor Q\\
+\hline
+\T&\T&\F&\T\\
+\T&\F&\F&\F\\
+\F&\T&\T&\T\\
+\F&\F&\T&\T
+\end{array}
+\]
+\end{example}
+
+\begin{exercise}[作业 3(2)：真值表]
+求
+\[
+  (P\lor\neg R)\lor(P\to Q)
+\]
+的真值表。
+\[
+\begin{array}{c|c|c|c|c|c|c}
+P&Q&R&\neg R&P\lor\neg R&P\to Q&(P\lor\neg R)\lor(P\to Q)\\
+\hline
+\T&\T&\T&\F&\T&\T&\T\\
+\T&\T&\F&\T&\T&\T&\T\\
+\T&\F&\T&\F&\T&\F&\T\\
+\T&\F&\F&\T&\T&\F&\T\\
+\F&\T&\T&\F&\F&\T&\T\\
+\F&\T&\F&\T&\T&\T&\T\\
+\F&\F&\T&\F&\F&\T&\T\\
+\F&\F&\F&\T&\T&\T&\T
+\end{array}
+\]
+所以该公式为永真式。等值演算也可写为
+\[
+\begin{aligned}
+(P\lor\neg R)\lor(P\to Q)
+&\Leftrightarrow (P\lor\neg R)\lor(\neg P\lor Q) &&\text{条件转化律}\\
+&\Leftrightarrow P\lor\neg P\lor\neg R\lor Q &&\text{交换律}\\
+&\Leftrightarrow \T\lor\neg R\lor Q &&\text{否定律}\\
+&\Leftrightarrow \T. &&\text{零律}
+\end{aligned}
+\]
+\end{exercise}
+
+\subsection{成真指派、成假指派与公式分类}
+
+\begin{definition}[成真指派与成假指派]
+使命题公式为真的真值指派称为成真指派；使命题公式为假的真值指派称为成假指派。
+\end{definition}
+
+\begin{definition}[永真式、永假式、可满足式]
+若公式在所有指派下均为真，称为永真式或重言式。若公式在所有指派下均为假，称为永假式或矛盾式。若公式至少有一个成真指派，称为可满足式。
+\end{definition}
+
+\begin{example}
+$P\lor\neg P$ 是永真式；$P\land\neg P$ 是永假式；$P\land Q$ 是可满足式但不是永真式。
+\end{example}
+
+\begin{exercise}[作业 4：判断是否为永真式]
+判断题要说明理由。若不是永真式，给出一个成假指派即可。
+\begin{enumerate}
+  \item $(P\to Q)\to(Q\to\neg P)$ 不是永真式。\\
+  取 $P=\T,Q=\T$，则 $P\to Q=\T$，$Q\to\neg P=\F$，整体为 $\F$。等值演算可写为
+  \[
+  \begin{aligned}
+  (P\to Q)\to(Q\to\neg P)
+  &\Leftrightarrow \neg(\neg P\lor Q)\lor(\neg Q\lor\neg P)\\
+  &\Leftrightarrow (P\land\neg Q)\lor\neg Q\lor\neg P\\
+  &\Leftrightarrow \neg Q\lor\neg P.
+  \end{aligned}
+  \]
+  因为存在成假指派 $P=\T,Q=\T$，故不是永真式。
+  \item $P\to(P\lor Q\lor R)$ 是永真式。\\
+  根据附加律，$P\Rightarrow P\lor Q\lor R$，故该条件式永真。
+  \item $((P\lor S)\land R)\lor\neg((P\lor S)\land R)$ 是永真式。\\
+  令 $A=(P\lor S)\land R$，原式为 $A\lor\neg A$，由否定律知为 $\T$。
+  \item $((P\to Q)\land(Q\to R))\to(P\to R)$ 是永真式。\\
+  这是命题逻辑中的假言三段论，即
+  \[
+    (P\to Q)\land(Q\to R)\Rightarrow P\to R.
+  \]
+  注意：这不是说 $(P\to Q)\land(Q\to R)\Leftrightarrow(P\to R)$，后者不成立。
+\end{enumerate}
+\end{exercise}
+
+\subsection{等值公式与等值演算}
+
+\begin{definition}[等值]
+若公式 $A,B$ 在任意真值指派下真值相同，则称 $A$ 与 $B$ 等值，记作
+\[
+  A\Leftrightarrow B.
+\]
+等价地，$A\Leftrightarrow B$ 当且仅当 $A\leftrightarrow B$ 是永真式。
+\end{definition}
+
+\begin{theorem}[等值替换定理]
+若 $B$ 是公式 $A$ 的子公式，且 $B\Leftrightarrow C$，则把 $A$ 中出现的 $B$ 替换为 $C$ 后，所得公式与 $A$ 等值。
+\end{theorem}
+
+\begin{center}
+\begin{longtable}{p{4.2cm}p{10.5cm}}
+\toprule
+名称 & 等值式\\
+\midrule
+\endhead
+双重否定律 & $P\Leftrightarrow \neg\neg P$\\
+幂等律 & $P\lor P\Leftrightarrow P,\quad P\land P\Leftrightarrow P$\\
+交换律 & $P\lor Q\Leftrightarrow Q\lor P,\quad P\land Q\Leftrightarrow Q\land P$\\
+结合律 & $(P\lor Q)\lor R\Leftrightarrow P\lor(Q\lor R)$；合取同理\\
+分配律 & $P\lor(Q\land R)\Leftrightarrow(P\lor Q)\land(P\lor R)$\\
+分配律 & $P\land(Q\lor R)\Leftrightarrow(P\land Q)\lor(P\land R)$\\
+德摩根律 & $\neg(P\lor Q)\Leftrightarrow\neg P\land\neg Q$\\
+德摩根律 & $\neg(P\land Q)\Leftrightarrow\neg P\lor\neg Q$\\
+吸收律 & $P\lor(P\land Q)\Leftrightarrow P,\quad P\land(P\lor Q)\Leftrightarrow P$\\
+零律 & $P\lor\T\Leftrightarrow\T,\quad P\land\F\Leftrightarrow\F$\\
+同一律 & $P\lor\F\Leftrightarrow P,\quad P\land\T\Leftrightarrow P$\\
+否定律 & $P\lor\neg P\Leftrightarrow\T,\quad P\land\neg P\Leftrightarrow\F$\\
+条件转化律 & $P\to Q\Leftrightarrow\neg P\lor Q$\\
+逆否律 & $P\to Q\Leftrightarrow\neg Q\to\neg P$\\
+双条件律 & $P\leftrightarrow Q\Leftrightarrow(P\to Q)\land(Q\to P)$\\
+双条件律 & $P\leftrightarrow Q\Leftrightarrow\neg P\leftrightarrow\neg Q$\\
+输出律 & $P\to(Q\to R)\Leftrightarrow(P\land Q)\to R$\\
+归谬论 & $(P\to Q)\land(P\to\neg Q)\Leftrightarrow\neg P$\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{example}[课件例题：等值演算]
+证明
+\[
+  (P\to Q)\to R\Leftrightarrow(\neg Q\land P)\lor R.
+\]
+规范过程为
+\[
+\begin{aligned}
+(P\to Q)\to R
+&\Leftrightarrow(\neg P\lor Q)\to R &&\text{条件转化律}\\
+&\Leftrightarrow\neg(\neg P\lor Q)\lor R &&\text{条件转化律}\\
+&\Leftrightarrow(P\land\neg Q)\lor R &&\text{德摩根律、双重否定律}\\
+&\Leftrightarrow(\neg Q\land P)\lor R. &&\text{交换律}
+\end{aligned}
+\]
+\end{example}
+
+\begin{example}[课件例题：分配到条件式]
+证明
+\[
+  (P\lor Q)\to R\Leftrightarrow(P\to R)\land(Q\to R).
+\]
+\[
+\begin{aligned}
+(P\lor Q)\to R
+&\Leftrightarrow\neg(P\lor Q)\lor R &&\text{条件转化律}\\
+&\Leftrightarrow(\neg P\land\neg Q)\lor R &&\text{德摩根律}\\
+&\Leftrightarrow(\neg P\lor R)\land(\neg Q\lor R) &&\text{分配律}\\
+&\Leftrightarrow(P\to R)\land(Q\to R). &&\text{条件转化律}
+\end{aligned}
+\]
+\end{example}
+
+\begin{example}[课件例题：拒取式是永真式]
+证明
+\[
+  ((P\to Q)\land\neg Q)\to\neg P
+\]
+为永真式。
+\[
+\begin{aligned}
+((P\to Q)\land\neg Q)\to\neg P
+&\Leftrightarrow\neg((\neg P\lor Q)\land\neg Q)\lor\neg P\\
+&\Leftrightarrow\neg(\neg P\land\neg Q)\lor\neg P &&\text{分配并化简}\\
+&\Leftrightarrow(P\lor Q)\lor\neg P &&\text{德摩根律}\\
+&\Leftrightarrow(P\lor\neg P)\lor Q &&\text{交换律、结合律}\\
+&\Leftrightarrow\T. &&\text{否定律、零律}
+\end{aligned}
+\]
+\end{example}
+
+\begin{exercise}[作业 5(3)(4)：证明公式等价]
+\begin{enumerate}
+  \item 证明
+  \[
+    (P\to Q)\to(Q\lor R)\Leftrightarrow P\lor Q\lor R.
+  \]
+  \[
+  \begin{aligned}
+  (P\to Q)\to(Q\lor R)
+  &\Leftrightarrow\neg(\neg P\lor Q)\lor(Q\lor R) &&\text{条件转化律}\\
+  &\Leftrightarrow(P\land\neg Q)\lor(Q\lor R) &&\text{德摩根律}\\
+  &\Leftrightarrow(P\lor Q\lor R)\land(\neg Q\lor Q\lor R) &&\text{分配律}\\
+  &\Leftrightarrow(P\lor Q\lor R)\land(\T\lor R) &&\text{否定律}\\
+  &\Leftrightarrow(P\lor Q\lor R)\land\T &&\text{零律}\\
+  &\Leftrightarrow P\lor Q\lor R. &&\text{同一律}
+  \end{aligned}
+  \]
+  \item 证明
+  \[
+    (P\to Q)\land(P\to R)\Leftrightarrow P\to(Q\land R).
+  \]
+  \[
+  \begin{aligned}
+  (P\to Q)\land(P\to R)
+  &\Leftrightarrow(\neg P\lor Q)\land(\neg P\lor R) &&\text{条件转化律}\\
+  &\Leftrightarrow\neg P\lor(Q\land R) &&\text{分配律}\\
+  &\Leftrightarrow P\to(Q\land R). &&\text{条件转化律}
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{exercise}
+
+\section{其他联结词}
+
+\begin{definition}[异或、同或、与非、或非]
+\[
+\begin{array}{ll}
+P\xor Q & \text{异或：当且仅当 }P,Q\text{ 真值不同为真},\\
+P\xnor Q & \text{同或：当且仅当 }P,Q\text{ 真值相同为真},\\
+P\nand Q & \text{与非：}\neg(P\land Q),\\
+P\nor Q & \text{或非：}\neg(P\lor Q).
+\end{array}
+\]
+\end{definition}
+
+\[
+\begin{array}{c|c|c|c|c|c}
+P&Q&P\xor Q&P\xnor Q&P\nand Q&P\nor Q\\
+\hline
+\T&\T&\F&\T&\F&\F\\
+\T&\F&\T&\F&\T&\F\\
+\F&\T&\T&\F&\T&\F\\
+\F&\F&\F&\T&\T&\T
+\end{array}
+\]
+
+\begin{remark}
+\[
+  P\xor Q\Leftrightarrow\neg(P\leftrightarrow Q),\qquad
+  P\xnor Q\Leftrightarrow P\leftrightarrow Q.
+\]
+与非和或非常用于全功能联结词集：
+\[
+  P\nand Q\Leftrightarrow\neg(P\land Q),\qquad
+  P\nor Q\Leftrightarrow\neg(P\lor Q).
+\]
+\end{remark}
+
+\section{对偶与范式}
+
+\subsection{对偶}
+
+\begin{definition}[对偶式]
+在只含 $\neg,\land,\lor,\T,\F$ 的公式中，把 $\land$ 与 $\lor$ 互换、$\T$ 与 $\F$ 互换，所得公式称为原公式的对偶式，记作 $A\dual$。
+\end{definition}
+
+\begin{example}
+\[
+  ((P\land Q)\lor R)\dual=(P\lor Q)\land R.
+\]
+\[
+  ((P\land Q)\lor\T)\dual=(P\lor Q)\land\F.
+\]
+与非 $P\nand Q=\neg(P\land Q)$ 的对偶为或非 $P\nor Q=\neg(P\lor Q)$。
+\end{example}
+
+\begin{theorem}[对偶原理]
+设 $A$ 是只含 $\neg,\land,\lor,\T,\F$ 的公式，则
+\[
+  \neg A(P_1,\ldots,P_n)\Leftrightarrow A\dual(\neg P_1,\ldots,\neg P_n),
+\]
+\[
+  A(\neg P_1,\ldots,\neg P_n)\Leftrightarrow\neg A\dual(P_1,\ldots,P_n).
+\]
+若 $A\Leftrightarrow B$，则 $A\dual\Leftrightarrow B\dual$。
+\end{theorem}
+
+\begin{example}[课件例题：由对偶求原式]
+若
+\[
+  A\dual(S,W,R)=\neg S\land(\neg W\lor R),
+\]
+则
+\[
+  A(S,W,R)=\neg S\lor(\neg W\land R).
+\]
+并且由对偶原理，
+\[
+  A\dual(\neg S,\neg W,\neg R)\Leftrightarrow\neg A(S,W,R).
+\]
+\end{example}
+
+\subsection{析取范式与合取范式}
+
+\begin{definition}[文字、析取范式、合取范式]
+命题变元及其否定称为文字。若公式是若干合取项的析取，则称为析取范式；若公式是若干析取项的合取，则称为合取范式。
+\end{definition}
+
+\begin{method}
+化普通范式的步骤：
+\begin{enumerate}
+  \item 消去 $\to,\leftrightarrow$。
+  \item 用德摩根律把否定号推到命题变元前。
+  \item 用分配律把公式化成析取范式或合取范式。
+\end{enumerate}
+范式不唯一；主析取范式和主合取范式才唯一。
+\end{method}
+
+\begin{example}[课件例题：$(P\to Q)\leftrightarrow R$]
+合取范式：
+\[
+\begin{aligned}
+(P\to Q)\leftrightarrow R
+&\Leftrightarrow((\neg P\lor Q)\to R)\land(R\to(\neg P\lor Q))\\
+&\Leftrightarrow(P\land\neg Q\lor R)\land(\neg R\lor\neg P\lor Q)\\
+&\Leftrightarrow(P\lor R)\land(\neg Q\lor R)\land(\neg P\lor Q\lor\neg R).
+\end{aligned}
+\]
+析取范式：
+\[
+\begin{aligned}
+(P\to Q)\leftrightarrow R
+&\Leftrightarrow((P\land\neg Q)\lor R)\land(\neg P\lor Q\lor\neg R)\\
+&\Leftrightarrow(P\land\neg Q\land\neg R)\lor(\neg P\land R)\lor(Q\land R).
+\end{aligned}
+\]
+\end{example}
+
+\section{小项、大项与主范式}
+
+\subsection{小项与主析取范式}
+
+\begin{definition}[小项]
+含 $n$ 个命题变元的合取式中，每个变元恰好出现一次，且以原变元或否定形式出现，这样的合取式称为小项。
+\end{definition}
+
+\begin{itemize}
+  \item 小项在唯一一个真值指派下为真。
+  \item 变元按字母顺序排列，原变元记为 $1$，否定变元记为 $0$。
+  \item 例如
+  \[
+    P\land\neg Q\land R=\mi{101}=\mi{5},
+  \]
+  其唯一成真指派为 $P=\T,Q=\F,R=\T$。
+\end{itemize}
+
+\begin{definition}[主析取范式]
+由小项析取构成的范式称为主析取范式。通常用 $\Sigma$ 加小项编号表示。
+\end{definition}
+
+\subsection{大项与主合取范式}
+
+\begin{definition}[大项]
+含 $n$ 个命题变元的析取式中，每个变元恰好出现一次，且以原变元或否定形式出现，这样的析取式称为大项。
+\end{definition}
+
+\begin{itemize}
+  \item 大项在唯一一个真值指派下为假。
+  \item 变元按字母顺序排列，原变元记为 $0$，否定变元记为 $1$。
+  \item 例如
+  \[
+    P\lor\neg Q\lor R=\ma{010}=\ma{2},
+  \]
+  其唯一成假指派为 $P=\F,Q=\T,R=\F$。
+\end{itemize}
+
+\begin{definition}[主合取范式]
+由大项合取构成的范式称为主合取范式。通常用 $\Pi$ 加大项编号表示。
+\end{definition}
+
+\begin{method}
+由真值表求主范式：
+\begin{itemize}
+  \item 真值为 $\T$ 的行对应小项，取这些小项的析取，得到主析取范式。
+  \item 真值为 $\F$ 的行对应大项，取这些大项的合取，得到主合取范式。
+  \item 若主析取范式为 $\Sigma(i_1,\ldots,i_k)$，则主合取范式编号是全集 $\{0,1,\ldots,2^n-1\}$ 中剩余编号。
+\end{itemize}
+\end{method}
+
+\begin{remark}
+补全小项、大项时，要把缺少的变元放回字母顺序中的正确位置。位置错了，二进制编码和十进制编号都会错。
+\end{remark}
+
+\begin{exercise}[作业 8：判断小项或大项并写编号]
+\begin{enumerate}
+  \item $Q\land\neg P\land R\Leftrightarrow\neg P\land Q\land R$，是小项。唯一成真指派为 $\F\T\T$，编号为
+  \[
+    \mi{011}=\mi{3}.
+  \]
+  \item $P\lor R\lor\neg Q\Leftrightarrow P\lor\neg Q\lor R$，是大项。唯一成假指派为 $\F\T\F$，编号为
+  \[
+    \ma{010}=\ma{2}.
+  \]
+  \item $\ma{3}$ 表示 $\ma{011}$，是大项。唯一成假指派为 $\F\T\T$，公式为
+  \[
+    P\lor\neg Q\lor\neg R.
+  \]
+  \item $\mi{2}$ 表示 $\mi{010}$，是小项。唯一成真指派为 $\F\T\F$，公式为
+  \[
+    \neg P\land Q\land\neg R.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{example}[课件例题：$(P\lor Q)\land(P\to R)$]
+\[
+\begin{aligned}
+(P\lor Q)\land(P\to R)
+&\Leftrightarrow(P\lor Q)\land(\neg P\lor R) &&\text{条件转化律}\\
+&\Leftrightarrow(P\lor Q\lor R)\land(P\lor Q\lor\neg R)\\
+&\qquad{}\land(\neg P\lor Q\lor R)\land(\neg P\lor\neg Q\lor R)\\
+&\Leftrightarrow \ma{000}\land\ma{001}\land\ma{100}\land\ma{110}\\
+&\Leftrightarrow \Pi(0,1,4,6).
+\end{aligned}
+\]
+因此主析取范式为
+\[
+  \Sigma(2,3,5,7),
+\]
+即
+\[
+  (\neg P\land Q\land\neg R)\lor(\neg P\land Q\land R)
+  \lor(P\land\neg Q\land R)\lor(P\land Q\land R).
+\]
+\end{example}
+
+\begin{example}[课件例题：$(\neg P\to Q)\land(R\lor Q)$]
+\[
+\begin{aligned}
+(\neg P\to Q)\land(R\lor Q)
+&\Leftrightarrow(P\lor Q)\land(R\lor Q)\\
+&\Leftrightarrow(P\lor Q)\land(Q\lor R).
+\end{aligned}
+\]
+由真值表或补全法可得
+\[
+  \Sigma(2,3,5,6,7),\qquad \Pi(0,1,4).
+\]
+\end{example}
+
+\begin{exercise}[作业 9(2)：主范式]
+求
+\[
+  (P\lor Q)\land(P\to R)
+\]
+的主析取范式和主合取范式。
+\[
+\begin{aligned}
+(P\lor Q)\land(P\to R)
+&\Leftrightarrow(P\lor Q)\land(\neg P\lor R) &&\text{条件转化律}\\
+&\Leftrightarrow(P\lor Q\lor R)\land(P\lor Q\lor\neg R)\\
+&\qquad{}\land(\neg P\lor Q\lor R)\land(\neg P\lor\neg Q\lor R)\\
+&\Leftrightarrow\ma{000}\land\ma{001}\land\ma{100}\land\ma{110}\\
+&\Leftrightarrow\Pi(0,1,4,6).
+\end{aligned}
+\]
+所以
+\[
+  \Sigma(2,3,5,7)
+\]
+且完整主析取范式为
+\[
+  \mi{010}\lor\mi{011}\lor\mi{101}\lor\mi{111},
+\]
+即
+\[
+(\neg P\land Q\land\neg R)\lor(\neg P\land Q\land R)
+\lor(P\land\neg Q\land R)\lor(P\land Q\land R).
+\]
+\end{exercise}
+
+\begin{exercise}[作业 9(5)：主范式]
+求
+\[
+  (\neg R\lor(Q\to P))\to(P\to(Q\lor R))
+\]
+的主析取范式和主合取范式。
+\[
+\begin{aligned}
+&(\neg R\lor(Q\to P))\to(P\to(Q\lor R))\\
+&\Leftrightarrow(\neg R\lor(\neg Q\lor P))\to(\neg P\lor Q\lor R) &&\text{条件转化律}\\
+&\Leftrightarrow\neg(P\lor\neg Q\lor\neg R)\lor(\neg P\lor Q\lor R) &&\text{条件转化律}\\
+&\Leftrightarrow(\neg P\land Q\land R)\lor(\neg P\lor Q\lor R) &&\text{德摩根律}\\
+&\Leftrightarrow\neg P\lor Q\lor R. &&\text{吸收律}
+\end{aligned}
+\]
+因此唯一成假指派为 $P=\T,Q=\F,R=\F$，对应大项 $\ma{100}=\ma{4}$，故
+\[
+  \Pi(4),\qquad \Sigma(0,1,2,3,5,6,7).
+\]
+完整主析取范式为
+\[
+\begin{aligned}
+&\mi{000}\lor\mi{001}\lor\mi{010}\lor\mi{011}\lor\mi{101}\lor\mi{110}\lor\mi{111}\\
+&\Leftrightarrow
+(\neg P\land\neg Q\land\neg R)\lor(\neg P\land\neg Q\land R)
+\lor(\neg P\land Q\land\neg R)\lor(\neg P\land Q\land R)\\
+&\quad{}\lor(P\land\neg Q\land R)\lor(P\land Q\land\neg R)\lor(P\land Q\land R).
+\end{aligned}
+\]
+\end{exercise}
+
+\section{全功能联结词集}
+
+\begin{definition}[真值函数与全功能联结词集]
+含 $n$ 个命题变元的命题公式确定一个 $n$ 元真值函数。若任意 $n$ 元真值函数都能由联结词集合 $S$ 中的联结词构造出来，则称 $S$ 为全功能联结词集。若从 $S$ 中去掉任何一个联结词后不再全功能，则称 $S$ 为最小全功能联结词集。
+\end{definition}
+
+\begin{theorem}
+$\{\neg,\lor,\land\}$ 是全功能联结词集。
+\end{theorem}
+
+\begin{proof}
+任意真值函数都可用主析取范式表示，而主析取范式只使用 $\neg,\land,\lor$。因此 $\{\neg,\lor,\land\}$ 全功能。
+\end{proof}
+
+\begin{proposition}
+$\{\neg,\lor\}$ 与 $\{\neg,\land\}$ 都是最小全功能联结词集。
+\end{proposition}
+
+\begin{proof}
+由德摩根律，
+\[
+  P\land Q\Leftrightarrow\neg(\neg P\lor\neg Q),\qquad
+  P\lor Q\Leftrightarrow\neg(\neg P\land\neg Q).
+\]
+所以有 $\neg$ 加其中一个二元联结词即可表达另一个。若去掉 $\neg$，无法表示否定；若只剩 $\neg$，无法表达二元真值函数。因此它们是最小全功能联结词集。
+\end{proof}
+
+\begin{example}[与非单独全功能]
+\[
+  \neg P\Leftrightarrow P\nand P,
+\]
+\[
+  P\land Q\Leftrightarrow(P\nand Q)\nand(P\nand Q).
+\]
+由于 $\{\neg,\land\}$ 全功能，$\{\nand\}$ 也全功能；单元素集合若全功能，显然最小。
+\end{example}
+
+\begin{example}[或非单独全功能]
+\[
+  \neg P\Leftrightarrow P\nor P,
+\]
+\[
+  P\lor Q\Leftrightarrow(P\nor Q)\nor(P\nor Q).
+\]
+由于 $\{\neg,\lor\}$ 全功能，$\{\nor\}$ 也是最小全功能联结词集。
+\end{example}
+
+\begin{remark}
+课件还指出 $\{\neg,\to\}$ 也是最小全功能联结词集，因为
+\[
+  P\lor Q\Leftrightarrow\neg P\to Q.
+\]
+\end{remark}
+
+\section{命题逻辑的推理理论}
+
+\subsection{推理形式结构}
+
+\begin{definition}[推理形式结构]
+设前提为 $H_1,H_2,\ldots,H_n$，结论为 $C$。命题公式
+\[
+  (H_1\land H_2\land\cdots\land H_n)\to C
+\]
+称为该推理的形式结构。若它是永真式，则称推理有效，记为
+\[
+  H_1,H_2,\ldots,H_n\Rightarrow C.
+\]
+\end{definition}
+
+\begin{definition}[蕴含]
+当且仅当 $P\to Q$ 是永真式时，称 $P$ 蕴含 $Q$，记作
+\[
+  P\Rightarrow Q.
+\]
+\end{definition}
+
+\begin{example}[课件例题：条件式推理]
+前提 1：如果你有学校网络账号，那么你可以登录校园网。\\
+前提 2：你有学校网络账号。\\
+结论：你可以登录校园网。
+
+令 $P$：你有学校网络账号；$Q$：你可以登录校园网。形式结构为
+\[
+  ((P\to Q)\land P)\to Q.
+\]
+这是永真式，因此推理有效。
+\end{example}
+
+\subsection{基本蕴含式}
+
+\begin{center}
+\begin{longtable}{p{5.2cm}p{9.3cm}}
+\toprule
+名称 & 蕴含式\\
+\midrule
+\endhead
+化简律 & $P\land Q\Rightarrow P,\quad P\land Q\Rightarrow Q$\\
+附加律 & $P\Rightarrow P\lor Q,\quad Q\Rightarrow P\lor Q$\\
+合取式 & $P,Q\Rightarrow P\land Q$\\
+假言推理 & $P,\ P\to Q\Rightarrow Q$\\
+拒取式 & $\neg Q,\ P\to Q\Rightarrow\neg P$\\
+析取三段论 & $\neg P,\ P\lor Q\Rightarrow Q$\\
+假言三段论 & $P\to Q,\ Q\to R\Rightarrow P\to R$\\
+等价三段论 & $P\leftrightarrow Q,\ Q\leftrightarrow R\Rightarrow P\leftrightarrow R$\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{example}[课件例题：证明拒取式]
+证明
+\[
+  \neg Q\land(P\to Q)\Rightarrow\neg P.
+\]
+等值演算为
+\[
+\begin{aligned}
+(\neg Q\land(P\to Q))\to\neg P
+&\Leftrightarrow(\neg Q\land(\neg P\lor Q))\to\neg P\\
+&\Leftrightarrow((\neg Q\land\neg P)\lor(\neg Q\land Q))\to\neg P\\
+&\Leftrightarrow(\neg Q\land\neg P)\to\neg P\\
+&\Leftrightarrow\neg(\neg Q\land\neg P)\lor\neg P\\
+&\Leftrightarrow Q\lor P\lor\neg P\\
+&\Leftrightarrow \T.
+\end{aligned}
+\]
+所以该推理有效，这就是拒取式。
+\end{example}
+
+\subsection{直接证明与间接证明}
+
+\begin{definition}[直接证明]
+从前提出发，每一步用前提、基本等值式或基本蕴含式推出新公式，最终得到结论，称为直接证明。
+\end{definition}
+
+\begin{itemize}
+  \item P 规则：前提可在推导任何位置引入。
+  \item T 规则：如果前面若干公式蕴含公式 $S$，则可引入 $S$。
+  \item E 表示等值式，I 表示蕴含式。作业答案中常写“$T(i)(j)\ I$ 假言推理”这类依据。
+\end{itemize}
+
+\begin{example}[课件例题 1.6.2]
+证明
+\[
+  P,\ R\to S,\ \neg Q\to R,\ P\to\neg Q\Rightarrow S.
+\]
+\[
+\begin{array}{c|l|l}
+1&P&\text{P 前提}\\
+2&P\to\neg Q&\text{P 前提}\\
+3&\neg Q&1,2\ \text{I 假言推理}\\
+4&\neg Q\to R&\text{P 前提}\\
+5&R&3,4\ \text{I 假言推理}\\
+6&R\to S&\text{P 前提}\\
+7&S&5,6\ \text{I 假言推理}
+\end{array}
+\]
+\end{example}
+
+\begin{example}[课件例题 1.6.3]
+证明
+\[
+  P\lor Q,\ Q\to R,\ P\to S,\ \neg S\Rightarrow R.
+\]
+\[
+\begin{array}{c|l|l}
+1&P\to S&\text{P 前提}\\
+2&\neg S&\text{P 前提}\\
+3&\neg P&1,2\ \text{I 拒取式}\\
+4&P\lor Q&\text{P 前提}\\
+5&Q&3,4\ \text{I 析取三段论}\\
+6&Q\to R&\text{P 前提}\\
+7&R&5,6\ \text{I 假言推理}
+\end{array}
+\]
+\end{example}
+
+\begin{definition}[反证法]
+要由前提 $H_1,\ldots,H_n$ 推出 $C$，可把 $\neg C$ 作为附加前提。若能推出矛盾，则 $C$ 成立。
+\end{definition}
+
+\begin{definition}[CP 规则]
+要证明 $A\to B$，可把 $A$ 作为附加前提。若在此前提下能推出 $B$，则可推出 $A\to B$。
+\end{definition}
+
+\begin{exercise}[作业 11：直接证法和反证法]
+前提：
+\[
+  P\to Q,\quad(\neg Q\lor R)\land\neg R,\quad\neg(\neg P\land S).
+\]
+结论：
+\[
+  \neg S.
+\]
+
+直接证明：
+\[
+\begin{array}{c|l|l}
+1&(\neg Q\lor R)\land\neg R&\text{P 前提}\\
+2&\neg Q&1\ \text{I 析取三段论}\\
+3&P\to Q&\text{P 前提}\\
+4&\neg P&2,3\ \text{I 拒取式}\\
+5&\neg(\neg P\land S)&\text{P 前提}\\
+6&P\lor\neg S&5\ \text{E 德摩根律}\\
+7&\neg S&4,6\ \text{I 析取三段论}
+\end{array}
+\]
+
+反证法：
+\[
+\begin{array}{c|l|l}
+1&S&\text{P 附加前提}\\
+2&\neg(\neg P\land S)&\text{P 前提}\\
+3&P\lor\neg S&2\ \text{E 德摩根律}\\
+4&P&1,3\ \text{I 析取三段论}\\
+5&P\to Q&\text{P 前提}\\
+6&Q&4,5\ \text{I 假言推理}\\
+7&(\neg Q\lor R)\land\neg R&\text{P 前提}\\
+8&\neg Q&7\ \text{I 析取三段论}\\
+9&Q\land\neg Q&6,8\ \text{I 合取式，矛盾}
+\end{array}
+\]
+由反证法，结论 $\neg S$ 成立。注意：反证法第一行必须写“附加前提”，最后一行要明确写出矛盾。
+\end{exercise}
+
+\begin{exercise}[作业 12(2)：用 CP 规则证明]
+证明
+\[
+  P\lor Q\to R\land S,\quad S\lor T\to U\Rightarrow P\to U.
+\]
+使用 CP 规则，第一行引入附加前提 $P$：
+\[
+\begin{array}{c|l|l}
+1&P&\text{P 附加前提}\\
+2&P\lor Q&1\ \text{I 附加律}\\
+3&P\lor Q\to R\land S&\text{P 前提}\\
+4&R\land S&2,3\ \text{I 假言推理}\\
+5&S&4\ \text{I 化简律}\\
+6&S\lor T&5\ \text{I 附加律}\\
+7&S\lor T\to U&\text{P 前提}\\
+8&U&6,7\ \text{I 假言推理}\\
+9&P\to U&1,8\ \text{CP 规则}
+\end{array}
+\]
+\end{exercise}
+
+\begin{exercise}[作业 13：自然语言推理的符号化与证明]
+\begin{enumerate}
+  \item 如果 $a$ 是实数，则它不是有理数就是无理数。若 $a$ 不能表示成分数，则它不是有理数。$a$ 是实数且它不能表示成分数。所以 $a$ 是无理数。
+
+  定义原子命题：
+  \[
+    P:\ a\text{ 是实数},\quad Q:\ a\text{ 是有理数},\quad R:\ a\text{ 是无理数},\quad S:\ a\text{ 能表示成分数}.
+  \]
+  前提与结论为
+  \[
+    P\to((Q\land\neg R)\lor(\neg Q\land R)),\quad
+    \neg S\to\neg Q,\quad P\land\neg S\Rightarrow R.
+  \]
+  直接证明：
+  \[
+  \begin{array}{c|l|l}
+  1&P\land\neg S&\text{P 前提}\\
+  2&\neg S&1\ \text{I 化简律}\\
+  3&\neg S\to\neg Q&\text{P 前提}\\
+  4&\neg Q&2,3\ \text{I 假言推理}\\
+  5&P&1\ \text{I 化简律}\\
+  6&P\to((Q\land\neg R)\lor(\neg Q\land R))&\text{P 前提}\\
+  7&(Q\land\neg R)\lor(\neg Q\land R)&5,6\ \text{I 假言推理}\\
+  8&(Q\lor\neg Q)\land(Q\lor R)\land(\neg R\lor\neg Q)\land(\neg R\lor R)&7\ \text{E 分配律}\\
+  9&Q\lor R&8\ \text{I 化简律}\\
+  10&R&4,9\ \text{I 析取三段论}
+  \end{array}
+  \]
+  第一条前提使用的是“不可兼或”的符号化，这是本题的关键。
+  \item 如果小张和小王去看电影，则小李也去看电影。小赵不去看电影或者小张去看电影。小王去看电影。所以，当小赵去看电影的时候，小李也去。
+
+  定义原子命题：
+  \[
+    P:\text{小张去看电影},\quad Q:\text{小王去看电影},\quad R:\text{小李去看电影},\quad S:\text{小赵去看电影}.
+  \]
+  前提与结论为
+  \[
+    (P\land Q)\to R,\quad \neg S\lor P,\quad Q\Rightarrow S\to R.
+  \]
+  用 CP 规则证明：
+  \[
+  \begin{array}{c|l|l}
+  1&S&\text{P 附加前提}\\
+  2&\neg S\lor P&\text{P 前提}\\
+  3&P&1,2\ \text{I 析取三段论}\\
+  4&Q&\text{P 前提}\\
+  5&P\land Q&3,4\ \text{I 合取式}\\
+  6&(P\land Q)\to R&\text{P 前提}\\
+  7&R&5,6\ \text{I 假言推理}\\
+  8&S\to R&1,7\ \text{CP 规则}
+  \end{array}
+  \]
+\end{enumerate}
+\end{exercise}
+
+\newpage
+
+\section*{高频答题模板}
+\addcontentsline{toc}{section}{高频答题模板}
+
+\subsection*{1. 命题符号化}
+\[
+\begin{array}{l}
+\text{令 }P:\cdots,\ Q:\cdots,\ R:\cdots.\\[1mm]
+\text{由题意，公式为 }\cdots
+\end{array}
+\]
+遇到“仅当”写成必要条件；遇到“除非”优先改写成“若不满足除非后的条件，则满足否则后的结论”；遇到不可兼或写成 $(P\land\neg Q)\lor(\neg P\land Q)$。
+
+\subsection*{2. 真值表}
+按字母顺序列变元；$n$ 个变元写 $2^n$ 行；每列只做一个运算。最后一列全为 $\T$ 才能说是永真式。
+
+\subsection*{3. 等值演算}
+\[
+\text{消去 }\to,\leftrightarrow
+\quad\Rightarrow\quad
+\text{德摩根律推否定}
+\quad\Rightarrow\quad
+\text{分配、吸收、否定、零律、同一律化简}.
+\]
+每一步右侧写依据，考试中不要省略。
+
+\subsection*{4. 主范式}
+\[
+\begin{array}{c|c|c}
+&\text{小项}&\text{大项}\\
+\hline
+\text{公式形式}&\text{合取式}&\text{析取式}\\
+\text{唯一性}&\text{唯一成真指派}&\text{唯一成假指派}\\
+\text{编码规则}&\text{原变元 }1,\ \text{否定 }0&\text{原变元 }0,\ \text{否定 }1
+\end{array}
+\]
+主析取范式看成真行，主合取范式看成假行。
+
+\subsection*{5. 推理证明}
+\[
+\begin{array}{c|l|l}
+\text{序号}&\text{公式}&\text{依据}\\
+\hline
+1&\cdots&\text{P 前提或 P 附加前提}\\
+2&\cdots&\text{T(若干行) E/I 规则名}\\
+\end{array}
+\]
+直接证明从前提出发；反证法加 $\neg C$，推出矛盾；CP 规则加前件 $A$，推出后件 $B$，最后写 $A\to B$。
+
+\section*{课后题对应索引}
+\addcontentsline{toc}{section}{课后题对应索引}
+
+\begin{longtable}{>{\bfseries}p{3.5cm}p{11.3cm}}
+\toprule
+知识点 & 本讲义整理的题型\\
+\midrule
+\endhead
+命题符号化 & 作业 2：合取、条件、不可兼或、否定、原子命题、除非、可兼或\\
+真值表 & 作业 3(2)：列中间公式并判断永真式\\
+永真式判断 & 作业 4：用反例、附加律、否定律、假言三段论判断\\
+等值演算 & 作业 5(3)(4)：逐步写条件转化律、德摩根律、分配律、吸收律等依据\\
+小项大项 & 作业 8：小项和大项的公式形式、唯一指派、二进制和十进制编号\\
+主范式 & 作业 9(2)(5)：主析取范式、主合取范式、$\Sigma$ 与 $\Pi$ 编号\\
+推理证明 & 作业 11、12(2)、13：直接证明、反证法、CP 规则、自然语言推理符号化\\
+\bottomrule
+\end{longtable}
+
+\end{document}

@@ -1,0 +1,1082 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+
+\usepackage[margin=1.72cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[itemize]{leftmargin=2em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=1pt,topsep=2pt}
+\allowdisplaybreaks
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\newtheoremstyle{examstyle}
+  {4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{examstyle}
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}{命题}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{exercise}{课后题}[section]
+\newtheorem*{remark}{注意}
+\newtheorem*{method}{答题模板}
+
+\newcommand{\T}{\mathrm T}
+\newcommand{\F}{\mathrm F}
+\newcommand{\Dom}{D}
+\newcommand{\wff}{\operatorname{wff}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE 第二章 谓词逻辑}\\[2mm]
+  {\large 考试指导式整理：符号化、等值演算、前束范式与推理证明}\\[1mm]
+  \small 目标：会规范定义个体域、谓词和量词，能说明辖域与变元，能按依据写出前束范式和谓词推理证明。
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section*{本章总规范}
+\addcontentsline{toc}{section}{本章总规范}
+
+\begin{itemize}
+  \item 命题符号化题先写“个体域、个体常项、谓词”，再写公式。只写公式通常不够规范。
+  \item 使用全总个体域时，要用特性谓词限制范围：全称量词常配条件式，存在量词常配合取式。
+  \[
+    \forall x(A(x)\to B(x)),\qquad \exists x(A(x)\land B(x)).
+  \]
+  \item 说明自由变元和约束变元时，要先指出每个量词的辖域，再判断变元在该辖域内是否被约束。
+  \item 等值演算必须逐步写依据，如“条件转化律、量词否定等值式、量词辖域扩张、换名规则”。
+  \item 求前束范式时，先消去 $\to,\leftrightarrow$，再把否定推进，必要时换名，最后把量词前移。
+  \item 推理证明表格中，每一步右侧都要写来源和规则。含存在前提时，通常先用 ES，再用 US。
+\end{itemize}
+
+\newpage
+
+\section{谓词与量词}
+
+\subsection{为什么要引入谓词逻辑}
+
+命题逻辑把命题分解到原子命题为止，不再分析原子命题内部结构。因此有些推理在命题逻辑中无法准确刻画。
+
+\begin{example}[苏格拉底三段论的动机]
+自然语言推理：
+\[
+\text{所有的人都是要死的；苏格拉底是人；所以苏格拉底是要死的。}
+\]
+如果在命题逻辑中令三个句子分别为 $P,Q,R$，推理形式变成
+\[
+  P,\ Q\Rightarrow R,
+\]
+即 $(P\land Q)\to R$。这不是永真式，因此命题逻辑无法表达其中“人”和“要死”这些内部联系。
+
+谓词逻辑把句子继续分解为个体、谓词和量词，例如令
+\[
+F(x):x\text{ 是人},\qquad G(x):x\text{ 是要死的},\qquad a:\text{苏格拉底},
+\]
+则推理写作
+\[
+  \forall x(F(x)\to G(x)),\quad F(a)\Rightarrow G(a).
+\]
+\end{example}
+
+\subsection{个体词、谓词和命题函数}
+
+\begin{definition}[个体词]
+个体词表示研究对象中可以独立存在的具体或抽象客体。
+\begin{itemize}
+  \item 个体常项：表示具体确定对象，常用 $a,b,c$。
+  \item 个体变项：表示抽象或泛指对象，常用 $x,y,z$。
+  \item 个体域：个体变项的取值范围，也称论域，记作 $\Dom$。
+  \item 全总个体域：把讨论中可能出现的对象都放入一个最大的论域。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[谓词]
+谓词用来刻画个体的性质或多个个体之间的关系。含有 $n$ 个个体变项的谓词称为 $n$ 元谓词，记为
+\[
+  P(x_1,x_2,\ldots,x_n).
+\]
+当 $n=0$ 时，谓词本身已经是命题。
+\end{definition}
+
+\begin{remark}
+命题逻辑中的命题函数不是命题；谓词逻辑中的 $n$ 元谓词若含有个体变项，也不是命题。给变项赋具体值或使用量词量化以后，才能得到命题。
+\end{remark}
+
+\begin{example}[谓词真值]
+若 $P(x)$ 表示“$x>8$”，则 $P(4)$ 为假，$P(9)$ 为真。
+
+若 $Q(x,y)$ 表示“$x+y>10$”，则 $Q(1,2)$ 为假，$Q(6,7)$ 为真。
+
+若 $R(x,y,z)$ 表示“$x+y=z$”，则 $R(21,32,53)$ 为真，$R(5,6,2)$ 为假。
+\end{example}
+
+\subsection{全称量词和存在量词}
+
+\begin{definition}[全称量词]
+\[
+  \forall xP(x)
+\]
+读作“对所有 $x$，$P(x)$”。它为真当且仅当个体域中任意 $x$ 都使 $P(x)$ 为真；它为假当且仅当存在某个 $x$ 使 $P(x)$ 为假。
+\end{definition}
+
+\begin{definition}[存在量词]
+\[
+  \exists xP(x)
+\]
+读作“存在 $x$，$P(x)$”。它为真当且仅当个体域中至少有一个 $x$ 使 $P(x)$ 为真；它为假当且仅当任意 $x$ 都使 $P(x)$ 为假。
+\end{definition}
+
+有限个体域 $\Dom=\{a_1,a_2,\ldots,a_n\}$ 中：
+\[
+\forall xP(x)\Longleftrightarrow P(a_1)\land P(a_2)\land\cdots\land P(a_n),
+\]
+\[
+\exists xP(x)\Longleftrightarrow P(a_1)\lor P(a_2)\lor\cdots\lor P(a_n).
+\]
+
+\begin{remark}
+本课程默认个体域非空。若个体域为空，则任意 $\forall xP(x)$ 为真，任意 $\exists xP(x)$ 为假；考试中若题目没有特别说明，按非空论域处理。
+\end{remark}
+
+\begin{example}[个体域会影响真值]
+设 $P(x)$ 表示“$x^2\ge x$”。
+\begin{itemize}
+  \item 若个体域为 $\mathbb R$，则 $\forall xP(x)$ 为假，例如 $x=\frac12$ 时 $x^2<x$。
+  \item 若个体域为 $\mathbb Z$，则 $\forall xP(x)$ 为真。因为整数 $x$ 满足 $x^2-x=x(x-1)\ge0$。
+\end{itemize}
+\end{example}
+
+\begin{example}[有限个体域消去量词]
+设 $P(x)$ 表示“$x^2<10$”，$x$ 是小于 $5$ 的正整数。个体域为 $\{1,2,3,4\}$，
+\[
+\forall xP(x)\Longleftrightarrow P(1)\land P(2)\land P(3)\land P(4).
+\]
+因为 $P(4)$ 为假，故 $\forall xP(x)$ 为假。
+
+设 $Q(x)$ 表示“$x^2>10$”，同一论域下
+\[
+\exists xQ(x)\Longleftrightarrow Q(1)\lor Q(2)\lor Q(3)\lor Q(4).
+\]
+因为 $Q(4)$ 为真，故 $\exists xQ(x)$ 为真。
+\end{example}
+
+\begin{remark}[量词优先级]
+量词 $\forall,\exists$ 的优先级高于命题联结词。例如
+\[
+  \forall xP(x)\lor Q(x)
+\]
+表示
+\[
+  (\forall xP(x))\lor Q(x),
+\]
+不是 $\forall x(P(x)\lor Q(x))$。若要扩大辖域，必须加括号。
+\end{remark}
+
+\subsection{特性谓词}
+
+\begin{definition}[特性谓词]
+用于刻画个体域范围的谓词称为特性谓词。
+\end{definition}
+
+在全总个体域中，特性谓词的标准用法：
+\[
+\text{所有 }A\text{ 都是 }B:
+\qquad
+\forall x(A(x)\to B(x)).
+\]
+\[
+\text{有些 }A\text{ 是 }B:
+\qquad
+\exists x(A(x)\land B(x)).
+\]
+\[
+\text{没有 }A\text{ 是 }B:
+\qquad
+\neg\exists x(A(x)\land B(x))
+\Longleftrightarrow
+\forall x(A(x)\to\neg B(x)).
+\]
+\[
+\text{并非所有 }A\text{ 都是 }B:
+\qquad
+\neg\forall x(A(x)\to B(x))
+\Longleftrightarrow
+\exists x(A(x)\land\neg B(x)).
+\]
+
+\begin{example}
+“每个有理数都是实数。”令 $Q(x)$ 表示“$x$ 是有理数”，$R(x)$ 表示“$x$ 是实数”。
+\begin{itemize}
+  \item 若个体域为有理数集，则符号化为 $\forall xR(x)$。
+  \item 若个体域为全总个体域，则符号化为 $\forall x(Q(x)\to R(x))$。
+\end{itemize}
+这里 $Q(x)$ 是特性谓词。
+\end{example}
+
+\begin{example}
+“有的实数是有理数。”令 $R(x)$ 表示“$x$ 是实数”，$Q(x)$ 表示“$x$ 是有理数”。
+\begin{itemize}
+  \item 若个体域为实数集，则符号化为 $\exists xQ(x)$。
+  \item 若个体域为全总个体域，则符号化为 $\exists x(R(x)\land Q(x))$。
+\end{itemize}
+存在量词和合取联结词匹配，特性谓词作为合取项。
+\end{example}
+
+\begin{example}[全称用条件，存在用合取]
+“所有的有理数都是实数”在全总个体域中应写为
+\[
+  \forall x(Q(x)\to R(x)),
+\]
+不能写成 $\forall x(Q(x)\land R(x))$。反例：取一个不是有理数也不是实数的对象 $a$，则 $Q(a)\to R(a)$ 为真，而 $Q(a)\land R(a)$ 为假。
+
+“有些有理数不是实数”应写为
+\[
+  \exists x(Q(x)\land\neg R(x)),
+\]
+不能写成 $\exists x(Q(x)\to\neg R(x))$。若取一个不是有理数的对象，条件式可能为真，从而改变原句含义。
+\end{example}
+
+\section{谓词公式与命题符号化}
+
+\subsection{谓词合式公式}
+
+\begin{definition}[原子谓词公式]
+由 $n$ 元谓词 $A$ 和 $n$ 个个体变项 $x_1,x_2,\ldots,x_n$ 构成的命题函数
+\[
+  A(x_1,x_2,\ldots,x_n)
+\]
+称为谓词演算中的原子谓词公式，简称原子公式。
+\end{definition}
+
+合式公式的递归定义：
+\begin{enumerate}
+  \item 原子公式是合式公式。
+  \item 若 $A$ 是合式公式，则 $\neg A$ 是合式公式。
+  \item 若 $A,B$ 是合式公式，则 $(A\land B),(A\lor B),(A\to B),(A\leftrightarrow B)$ 也是合式公式。
+  \item 若 $A$ 是合式公式，则 $\forall xA,\exists xA$ 也是合式公式。
+  \item 只有有限次使用上述规则得到的公式才是合式公式。
+\end{enumerate}
+
+\subsection{命题符号化}
+
+\begin{method}[符号化三步]
+\begin{enumerate}
+  \item 写明个体域。若没有特别指定，可用全总个体域。
+  \item 定义个体常项和谓词，谓词要写清楚变量含义。
+  \item 按自然语言的语序和逻辑关系写公式，不要凭个人理解跳步改写。
+\end{enumerate}
+\end{method}
+
+\begin{example}
+“有的人用左手写字。”令 $M(x)$ 表示“$x$ 是人”，$L(x)$ 表示“$x$ 用左手写字”。
+\begin{itemize}
+  \item 个体域为人类集合：$\exists xL(x)$。
+  \item 个体域为全总个体域：$\exists x(M(x)\land L(x))$。
+\end{itemize}
+\end{example}
+
+\begin{example}
+“没有人登上过冥王星。”令 $M(x)$ 表示“$x$ 是人”，$P(x)$ 表示“$x$ 登上过冥王星”。在全总个体域中可写为
+\[
+  \neg\exists x(M(x)\land P(x)),
+\]
+也可等价写成
+\[
+  \forall x(M(x)\to\neg P(x)).
+\]
+\end{example}
+
+\begin{example}
+“所有的大鹅比所有的鸭子游得快。”令
+\[
+G(x):x\text{ 是大鹅},\quad D(y):y\text{ 是鸭子},\quad F(x,y):x\text{ 比 }y\text{ 游得快}.
+\]
+在全总个体域中：
+\[
+  \forall x\bigl(G(x)\to \forall y(D(y)\to F(x,y))\bigr).
+\]
+也可写成
+\[
+  \forall x\forall y\bigl((G(x)\land D(y))\to F(x,y)\bigr).
+\]
+\end{example}
+
+\begin{exercise}[命题符号化]
+用谓词表达下列命题。
+
+(1) “他是教练或者运动员。”令
+\[
+C(x):x\text{ 是教练},\quad A(x):x\text{ 是运动员},\quad a:\text{他}.
+\]
+符号化为
+\[
+  C(a)\lor A(a).
+\]
+
+(2) “小张是班长而小李不是。”令
+\[
+M(x):x\text{ 是班长},\quad a:\text{小张},\quad b:\text{小李}.
+\]
+符号化为
+\[
+  M(a)\land\neg M(b).
+\]
+
+(3) “每一个有理数都是实数。”在全总个体域中，令
+\[
+Q(x):x\text{ 是有理数},\quad R(x):x\text{ 是实数}.
+\]
+符号化为
+\[
+  \forall x(Q(x)\to R(x)).
+\]
+
+(4) “有些实数是有理数。”
+\[
+  \exists x(R(x)\land Q(x)).
+\]
+
+(5) “并非每一个实数都是有理数。”
+\[
+  \neg\forall x(R(x)\to Q(x)).
+\]
+等价地，
+\[
+\begin{aligned}
+\neg\forall x(R(x)\to Q(x))
+&\Longleftrightarrow \exists x\neg(R(x)\to Q(x))\\
+&\Longleftrightarrow \exists x\neg(\neg R(x)\lor Q(x))\\
+&\Longleftrightarrow \exists x(R(x)\land\neg Q(x)).
+\end{aligned}
+\]
+所以它的自然语言等价说法是“有的实数不是有理数”。
+\end{exercise}
+
+\begin{exercise}[翻译成汉语]
+令 $P(x)$ 为“$x$ 为质数”，$E(x)$ 为“$x$ 是偶数”，$D(x,y)$ 为“$x$ 除尽 $y$”。
+\[
+  \forall x(P(x)\to \exists y(E(y)\land D(x,y)))
+\]
+可翻译为：
+\[
+\text{任意质数都能除尽某个偶数。}
+\]
+也可说：对于任意 $x$，如果 $x$ 是质数，那么存在偶数 $y$ 使 $x$ 除尽 $y$。
+\end{exercise}
+
+\subsection{自由变元、约束变元和辖域}
+
+\begin{definition}[指导变元与辖域]
+在 $\forall xA$ 或 $\exists xA$ 中，紧跟量词的 $x$ 称为指导变元，也称作用变元；公式 $A$ 称为该量词的辖域。
+\end{definition}
+
+\begin{definition}[约束变元与自由变元]
+在某量词的辖域中，该量词对应变元的出现称为约束出现，这些变元称为约束变元。公式中不受相应量词约束的变元称为自由变元。
+\end{definition}
+
+\begin{example}
+公式
+\[
+  \forall x(F(x,y)\to G(x,z))
+\]
+中，$\forall x$ 的辖域为 $F(x,y)\to G(x,z)$。在该辖域中 $x$ 约束出现两次，$y,z$ 均自由出现一次。
+\end{example}
+
+\begin{example}
+公式
+\[
+  \forall x(F(x)\to G(y))\to \exists y(H(x)\land L(x,y,z))
+\]
+中：
+\begin{itemize}
+  \item 前件中 $\forall x$ 的辖域为 $F(x)\to G(y)$，其中 $x$ 约束出现，$y$ 自由出现。
+  \item 后件中 $\exists y$ 的辖域为 $H(x)\land L(x,y,z)$，其中 $y$ 约束出现，$x,z$ 自由出现。
+  \item 在整个公式中，$x$ 既有约束出现也有自由出现，$y$ 也既有自由出现也有约束出现，$z$ 自由出现。
+\end{itemize}
+\end{example}
+
+\begin{definition}[换名规则]
+对约束变元换名时，应将量词的指导变元和其辖域中所有对应的约束出现同时改成一个在该辖域中没有出现的新变元。公式其他部分不变。
+\end{definition}
+
+\begin{example}
+公式
+\[
+  \exists xP(x)\land R(x,y)
+\]
+中，$\exists x$ 的辖域仅为 $P(x)$，所以第一个 $x$ 是约束出现，$R(x,y)$ 中的 $x$ 是自由出现。对约束变元换名可得
+\[
+  \exists zP(z)\land R(x,y).
+\]
+不能把 $R(x,y)$ 中的自由 $x$ 一起改掉。
+\end{example}
+
+\begin{definition}[自由变元代入规则]
+对某自由出现的个体变元代入时，应用一个在整个原公式中没有出现过的新变元符号，并且对该自由变元处处代入，避免变量混淆或被量词捕获。
+\end{definition}
+
+\begin{example}
+公式
+\[
+  \forall x\exists y(P(x,y)\lor Q(y,z))\land \exists xR(x,y)
+\]
+中，右端 $R(x,y)$ 的 $y$ 自由出现。若把该自由 $y$ 改为 $v$，可得
+\[
+  \forall x\exists y(P(x,y)\lor Q(y,z))\land \exists xR(x,v).
+\]
+\end{example}
+
+\begin{exercise}[辖域与变元]
+指出下列公式的辖域、约束变元和自由变元。
+
+(1)
+\[
+  \exists x\bigl((P(x)\lor R(x)\land S(x))\to \forall x(P(x)\land R(x))\bigr).
+\]
+第一个 $\exists x$ 的辖域为
+\[
+  (P(x)\lor R(x)\land S(x))\to \forall x(P(x)\land R(x)),
+\]
+其中在左侧 $P(x),R(x),S(x)$ 中的 $x$ 受该存在量词约束；右侧 $\forall x$ 的辖域为 $P(x)\land R(x)$，其中 $x$ 受该全称量词约束。考试书写时要把两个量词分别说明，不能只说“$x$ 是约束变元”。
+
+(2)
+\[
+  \exists x\forall y(P(x)\lor Q(y))\to \forall xR(x).
+\]
+第一个 $\exists x$ 的辖域为 $\forall y(P(x)\lor Q(y))$，其中 $x$ 被 $\exists x$ 约束；$\forall y$ 的辖域为 $P(x)\lor Q(y)$，其中 $y$ 被 $\forall y$ 约束。右侧 $\forall x$ 的辖域为 $R(x)$，其中 $x$ 被右侧全称量词约束。
+\end{exercise}
+
+\section{谓词演算的等价式与蕴含式}
+
+\subsection{等价、永真、永假和可满足}
+
+\begin{definition}[谓词公式等价]
+给定两个谓词公式 $A,B$，若在共同个体域中，对任意解释和任意变元赋值，$A$ 与 $B$ 的真值都相同，则称 $A$ 与 $B$ 等价，记作
+\[
+  A\Longleftrightarrow B.
+\]
+等价地，$A\leftrightarrow B$ 为永真式。
+\end{definition}
+
+\begin{definition}[永真、永假、可满足]
+谓词公式 $A$ 若在所有解释和赋值下都为真，称为永真式或有效式；若都为假，称为永假式或矛盾式；若至少在一种解释和赋值下为真，称为可满足式。
+\end{definition}
+
+\begin{definition}[蕴含式]
+谓词公式 $A\Rightarrow B$ 当且仅当 $A\to B$ 为永真式。
+\end{definition}
+
+命题逻辑中的基本等价式和蕴含式可以作为代换实例推广到谓词逻辑，但必须注意量词辖域。
+
+\begin{example}[条件转化律的代换]
+\[
+  \forall xF(x)\to G(y)
+  \Longleftrightarrow
+  \neg\forall xF(x)\lor G(y).
+\]
+这里把 $\forall xF(x)$ 作为整体代换命题逻辑中的 $P$，把 $G(y)$ 代换 $Q$。
+\end{example}
+
+\subsection{量词消去和量词否定}
+
+有限个体域 $\Dom=\{a_1,a_2,\ldots,a_n\}$ 中：
+\[
+\forall xA(x)\Longleftrightarrow A(a_1)\land A(a_2)\land\cdots\land A(a_n),
+\]
+\[
+\exists xA(x)\Longleftrightarrow A(a_1)\lor A(a_2)\lor\cdots\lor A(a_n).
+\]
+
+\begin{example}
+设 $\Dom=\{a,b\}$，消去公式
+\[
+  \forall x\forall y(P(x)\to Q(y))
+\]
+中的量词：
+\[
+\begin{aligned}
+\forall x\forall y(P(x)\to Q(y))
+&\Longleftrightarrow \forall x\bigl((P(x)\to Q(a))\land(P(x)\to Q(b))\bigr)\\
+&\Longleftrightarrow (P(a)\to Q(a))\land(P(a)\to Q(b))\\
+&\quad\land(P(b)\to Q(a))\land(P(b)\to Q(b)).
+\end{aligned}
+\]
+\end{example}
+
+\begin{theorem}[量词否定等值式]
+\[
+  \neg\forall xA(x)\Longleftrightarrow \exists x\neg A(x),
+\]
+\[
+  \neg\exists xA(x)\Longleftrightarrow \forall x\neg A(x).
+\]
+\end{theorem}
+
+\begin{proof}[有限个体域中的证明]
+设 $\Dom=\{a_1,a_2,\ldots,a_n\}$，则
+\[
+\begin{aligned}
+\neg\forall xA(x)
+&\Longleftrightarrow \neg(A(a_1)\land A(a_2)\land\cdots\land A(a_n))\\
+&\Longleftrightarrow \neg A(a_1)\lor\neg A(a_2)\lor\cdots\lor\neg A(a_n)\\
+&\Longleftrightarrow \exists x\neg A(x).
+\end{aligned}
+\]
+另一个式子同理。
+\end{proof}
+
+\subsection{量词辖域收缩与扩张}
+
+以下公式中，$B$ 不含约束变元 $x$，例如 $B(y)$ 或 $\forall yB(y)$ 都可以。
+
+与 $\land,\lor$ 相关：
+\[
+\forall x(A(x)\land B)\Longleftrightarrow \forall xA(x)\land B,
+\]
+\[
+\forall x(A(x)\lor B)\Longleftrightarrow \forall xA(x)\lor B,
+\]
+\[
+\exists x(A(x)\land B)\Longleftrightarrow \exists xA(x)\land B,
+\]
+\[
+\exists x(A(x)\lor B)\Longleftrightarrow \exists xA(x)\lor B.
+\]
+
+与 $\to$ 相关：
+\[
+  \forall xA(x)\to B\Longleftrightarrow \exists x(A(x)\to B),
+\]
+\[
+  \exists xA(x)\to B\Longleftrightarrow \forall x(A(x)\to B),
+\]
+\[
+  B\to\forall xA(x)\Longleftrightarrow \forall x(B\to A(x)),
+\]
+\[
+  B\to\exists xA(x)\Longleftrightarrow \exists x(B\to A(x)).
+\]
+
+\begin{remark}
+量词公式出现在条件式前件时，前移或后移常会发生量词改变：
+\[
+\forall xA(x)\to B
+\Longleftrightarrow
+\exists x(A(x)\to B).
+\]
+这是第二章最容易写错的等值式之一。
+\end{remark}
+
+\begin{proof}[典型证明]
+证明 $\forall xA(x)\to B\Longleftrightarrow \exists x(A(x)\to B)$：
+\[
+\begin{aligned}
+\forall xA(x)\to B
+&\Longleftrightarrow \neg\forall xA(x)\lor B\\
+&\Longleftrightarrow \exists x\neg A(x)\lor B\\
+&\Longleftrightarrow \exists x(\neg A(x)\lor B)\\
+&\Longleftrightarrow \exists x(A(x)\to B).
+\end{aligned}
+\]
+\end{proof}
+
+\subsection{量词分配等价式与蕴含式}
+
+成立的等价式：
+\[
+  \forall x(A(x)\land B(x))\Longleftrightarrow \forall xA(x)\land\forall xB(x),
+\]
+\[
+  \exists x(A(x)\lor B(x))\Longleftrightarrow \exists xA(x)\lor\exists xB(x).
+\]
+
+只成立蕴含的式子：
+\[
+  \forall xA(x)\lor\forall xB(x)\Rightarrow \forall x(A(x)\lor B(x)),
+\]
+\[
+  \exists x(A(x)\land B(x))\Rightarrow \exists xA(x)\land\exists xB(x).
+\]
+
+\begin{remark}[两个常见错误]
+\[
+  \forall x(A(x)\lor B(x))\Longleftrightarrow \forall xA(x)\lor\forall xB(x)
+\]
+一般不成立。反例：令 $A(x)$ 表示“$x$ 是奇数”，$B(x)$ 表示“$x$ 是偶数”，个体域为自然数集，则左边为真，右边为假。
+
+\[
+  \exists x(A(x)\land B(x))\Longleftrightarrow \exists xA(x)\land\exists xB(x)
+\]
+一般不成立。仍取奇偶性作例子，右边为真，左边为假。
+\end{remark}
+
+\subsection{换名、代入与置换}
+
+LectNotes 中强调三条规则：
+\begin{itemize}
+  \item 换名规则：针对约束变元，连同指导变元和辖域中对应出现一起换成新符号。新符号不得已在该辖域中出现。
+  \item 代入规则：针对自由变元，用整个公式中未出现过的新符号代入，避免被量词捕获。
+  \item 置换规则：若 $A\Longleftrightarrow B$，则在公式中可用 $B$ 替换 $A$ 的相应出现。
+\end{itemize}
+
+\begin{exercise}[等价式证明]
+证明
+\[
+  \exists x(A(x)\to B(x))
+  \Longleftrightarrow
+  \forall xA(x)\to\exists xB(x).
+\]
+\[
+\begin{aligned}
+\exists x(A(x)\to B(x))
+&\Longleftrightarrow \exists x(\neg A(x)\lor B(x))\\
+&\Longleftrightarrow \exists x\neg A(x)\lor\exists xB(x)\\
+&\Longleftrightarrow \neg\forall xA(x)\lor\exists xB(x)\\
+&\Longleftrightarrow \forall xA(x)\to\exists xB(x).
+\end{aligned}
+\]
+依据依次为条件转化律、量词分配等值式、量词否定等值式、条件转化律。
+\end{exercise}
+
+\begin{exercise}[蕴含式证明]
+证明
+\[
+  \forall xA(x)\lor\forall xB(x)\Rightarrow \forall x(A(x)\lor B(x)).
+\]
+
+形式化证明：
+\[
+\begin{array}{c|l|l}
+1 & \forall xA(x)\lor\forall xB(x) & \text{前提}\\
+2 & \forall xA(x)\lor\forall yB(y) & \text{换名规则}\\
+3 & \forall x\forall y(A(x)\lor B(y)) & \text{量词辖域扩张}\\
+4 & \forall y(A(c)\lor B(y)) & \text{US，}c\text{ 任取}\\
+5 & A(c)\lor B(c) & \text{US}\\
+6 & \forall x(A(x)\lor B(x)) & \text{UG，由 }c\text{ 任意}
+\end{array}
+\]
+也可在有限个体域中用量词消去等值式证明。
+\end{exercise}
+
+\section{前束范式}
+
+\subsection{定义与存在性}
+
+\begin{definition}[前束范式]
+谓词公式若形如
+\[
+  (\square x_1)(\square x_2)\cdots(\square x_n)B,
+\]
+其中每个 $\square$ 为 $\forall$ 或 $\exists$，且 $B$ 不含量词，则称该公式为前束范式。
+\end{definition}
+
+例如
+\[
+  \forall x\forall y\exists z(P(x,y)\to Q(z))
+\]
+是前束范式，而
+\[
+  \forall x\forall yP(x,y)\to \exists zQ(z)
+\]
+不是前束范式，因为量词没有全部位于公式开头。
+
+\begin{theorem}
+任意谓词公式都与某个前束范式等价。
+\end{theorem}
+
+\subsection{求前束范式的步骤}
+
+\begin{method}
+将谓词公式化为前束范式：
+\begin{enumerate}
+  \item 用条件等值式和双条件等值式消去 $\to,\leftrightarrow$。
+  \item 用双重否定律消去 $\neg\neg$。
+  \item 用量词否定等值式把否定推进到原子公式前。
+  \item 必要时使用换名规则，避免同一变元既自由又约束，或不同量词共用同名变元造成混淆。
+  \item 使用量词辖域扩张等值式，将量词依次移到公式最前面。
+\end{enumerate}
+\end{method}
+
+\begin{example}
+把
+\[
+  \forall xP(x)\to\exists xQ(x)
+\]
+化为前束范式。
+
+先对右侧量词换名，得
+\[
+  \forall xP(x)\to\exists yQ(y).
+\]
+于是
+\[
+\begin{aligned}
+\forall xP(x)\to\exists yQ(y)
+&\Longleftrightarrow \neg\forall xP(x)\lor\exists yQ(y)\\
+&\Longleftrightarrow \exists x\neg P(x)\lor\exists yQ(y)\\
+&\Longleftrightarrow \exists x\exists y(\neg P(x)\lor Q(y)).
+\end{aligned}
+\]
+所以一个前束范式为
+\[
+  \exists x\exists y(\neg P(x)\lor Q(y)).
+\]
+由于前束范式不唯一，也可在适当等值变形后写成其他等价形式。
+\end{example}
+
+\begin{example}
+把
+\[
+  \forall xF(x)\land\neg\exists xG(x)
+\]
+化为前束范式。
+
+方法一，先换名：
+\[
+\begin{aligned}
+\forall xF(x)\land\neg\exists xG(x)
+&\Longleftrightarrow \forall xF(x)\land\neg\exists yG(y)\\
+&\Longleftrightarrow \forall xF(x)\land\forall y\neg G(y)\\
+&\Longleftrightarrow \forall x\forall y(F(x)\land\neg G(y)).
+\end{aligned}
+\]
+方法二，使用量词分配：
+\[
+\begin{aligned}
+\forall xF(x)\land\neg\exists xG(x)
+&\Longleftrightarrow \forall xF(x)\land\forall x\neg G(x)\\
+&\Longleftrightarrow \forall x(F(x)\land\neg G(x)).
+\end{aligned}
+\]
+两种结果都可作为前束范式。
+\end{example}
+
+\begin{exercise}[求前束范式]
+把
+\[
+  \forall x(P(x)\to\exists yQ(x,y))
+\]
+化为前束范式。
+
+解法一：
+\[
+\begin{aligned}
+\forall x(P(x)\to\exists yQ(x,y))
+&\Longleftrightarrow \forall x(\neg P(x)\lor\exists yQ(x,y))\\
+&\Longleftrightarrow \forall x\exists y(\neg P(x)\lor Q(x,y)).
+\end{aligned}
+\]
+解法二，直接利用 $\to$ 相关的量词辖域扩张：
+\[
+  \forall x(P(x)\to\exists yQ(x,y))
+  \Longleftrightarrow
+  \forall x\exists y(P(x)\to Q(x,y)).
+\]
+两式等价，均为前束范式。
+\end{exercise}
+
+\section{谓词演算的推理理论}
+
+\subsection{四条量词推理规则}
+
+\begin{longtable}{>{\bfseries}p{2.5cm}p{4cm}p{8cm}}
+\toprule
+规则 & 形式 & 使用条件和注意点\\
+\midrule
+\endhead
+US 全称指定 & $\forall xP(x)\Rightarrow P(c)$ & $c$ 是个体域中任意元素。若要证明某个具体对象满足性质，可用 US 指定到该对象。\\
+UG 全称推广 & $P(c)\Rightarrow \forall xP(x)$ & 只有当 $c$ 代表任意元素时才能推广。不能把 ES 得到的特殊元素随便 UG。\\
+ES 存在指定 & $\exists xP(x)\Rightarrow P(c)$ & $c$ 表示某个确定但不任意的元素，通常要选用未在证明中出现过的新常项。\\
+EG 存在推广 & $P(c)\Rightarrow \exists xP(x)$ & 从某个对象具有性质推出“存在对象具有该性质”。\\
+\bottomrule
+\end{longtable}
+
+\begin{method}[谓词推理的一般过程]
+\begin{enumerate}
+  \item 用 ES 或 US 消去前提中的量词，把谓词公式转为命题形式。
+  \item 在命题逻辑层面使用假言推理、化简、合取、析取三段论、CP、反证等规则。
+  \item 用 EG 或 UG 引入结论所需的量词。
+\end{enumerate}
+若同时有全称前提和存在前提，一般先对存在前提用 ES 得到新常项，再对全称前提用 US 指定到这个新常项。
+\end{method}
+
+\begin{example}[存在合取消去]
+证明
+\[
+  \exists x(P(x)\land Q(x))\Rightarrow \exists xP(x)\land\exists xQ(x).
+\]
+\[
+\begin{array}{c|l|l}
+1 & \exists x(P(x)\land Q(x)) & \text{前提}\\
+2 & P(c)\land Q(c) & 1,\ \text{ES}\\
+3 & P(c) & 2,\ \text{化简}\\
+4 & Q(c) & 2,\ \text{化简}\\
+5 & \exists xP(x) & 3,\ \text{EG}\\
+6 & \exists xQ(x) & 4,\ \text{EG}\\
+7 & \exists xP(x)\land\exists xQ(x) & 5,6,\ \text{合取}
+\end{array}
+\]
+\end{example}
+
+\begin{example}[苏格拉底三段论]
+前提：
+\[
+  \forall x(F(x)\to G(x)),\quad F(a).
+\]
+结论：$G(a)$。
+\[
+\begin{array}{c|l|l}
+1 & \forall x(F(x)\to G(x)) & \text{前提}\\
+2 & F(a)\to G(a) & 1,\ \text{US}\\
+3 & F(a) & \text{前提}\\
+4 & G(a) & 2,3,\ \text{假言推理}
+\end{array}
+\]
+\end{example}
+
+\begin{example}[先 ES 后 US]
+“任何自然数都是整数，存在着自然数。所以，存在着整数。”个体域为实数集。
+
+令 $F(x)$ 表示“$x$ 是自然数”，$G(x)$ 表示“$x$ 是整数”。前提：
+\[
+  \forall x(F(x)\to G(x)),\qquad \exists xF(x).
+\]
+结论：$\exists xG(x)$。
+\[
+\begin{array}{c|l|l}
+1 & \exists xF(x) & \text{前提}\\
+2 & F(c) & 1,\ \text{ES}\\
+3 & \forall x(F(x)\to G(x)) & \text{前提}\\
+4 & F(c)\to G(c) & 3,\ \text{US}\\
+5 & G(c) & 2,4,\ \text{假言推理}\\
+6 & \exists xG(x) & 5,\ \text{EG}
+\end{array}
+\]
+这里先用 ES 得到 $c$，再把全称前提指定到同一个 $c$。
+\end{example}
+
+\begin{example}[反证法]
+证明
+\[
+  \forall x(P(x)\lor Q(x))\Rightarrow \forall xP(x)\lor\exists xQ(x).
+\]
+使用反证法，附加前提为结论否定：
+\[
+\begin{array}{c|l|l}
+1 & \neg(\forall xP(x)\lor\exists xQ(x)) & \text{附加前提}\\
+2 & \neg\forall xP(x)\land\neg\exists xQ(x) & 1,\ \text{De Morgan}\\
+3 & \exists x\neg P(x) & 2,\ \text{化简，量词否定}\\
+4 & \neg P(c) & 3,\ \text{ES}\\
+5 & \forall x(P(x)\lor Q(x)) & \text{原前提}\\
+6 & P(c)\lor Q(c) & 5,\ \text{US}\\
+7 & Q(c) & 4,6,\ \text{析取三段论}\\
+8 & \exists xQ(x) & 7,\ \text{EG}\\
+9 & \neg\exists xQ(x) & 2,\ \text{化简}
+\end{array}
+\]
+第 8 步与第 9 步矛盾，故原推理有效。
+\end{example}
+
+\begin{example}[综合实例]
+“有些病人喜欢所有医生，但是没有一个病人喜欢庸医。所以，医生都不是庸医。”
+
+令
+\[
+P(x):x\text{ 是病人},\quad D(x):x\text{ 是医生},\quad Q(x):x\text{ 是庸医},
+\]
+\[
+L(x,y):x\text{ 喜欢 }y.
+\]
+前提：
+\[
+  \exists x(P(x)\land\forall y(D(y)\to L(x,y))),
+\]
+\[
+  \forall x(P(x)\to\forall y(Q(y)\to\neg L(x,y))).
+\]
+结论：
+\[
+  \forall x(D(x)\to\neg Q(x)).
+\]
+证明骨架：
+\[
+\begin{array}{c|p{7.2cm}|p{4.8cm}}
+1 & $\exists x(P(x)\land\forall y(D(y)\to L(x,y)))$ & 前提\\
+2 & $P(a)\land\forall y(D(y)\to L(a,y))$ & 1, ES\\
+3 & $\forall x(P(x)\to\forall y(Q(y)\to\neg L(x,y)))$ & 前提\\
+4 & $P(a)\to\forall y(Q(y)\to\neg L(a,y))$ & 3, US\\
+5 & $P(a)$ & 2, 化简\\
+6 & $\forall y(Q(y)\to\neg L(a,y))$ & 4,5, 假言推理\\
+7 & $Q(c)\to\neg L(a,c)$ & 6, US\\
+8 & $\forall y(D(y)\to L(a,y))$ & 2, 化简\\
+9 & $D(c)\to L(a,c)$ & 8, US\\
+10 & $L(a,c)\to\neg Q(c)$ & 7, 假言易位\\
+11 & $D(c)\to\neg Q(c)$ & 9,10, 假言三段论\\
+12 & $\forall x(D(x)\to\neg Q(x))$ & 11, UG
+\end{array}
+\]
+第 12 步使用 UG 的理由是 $c$ 表示任意医生候选对象，并非由存在前提 ES 得来的特殊医生。
+\end{example}
+
+\begin{exercise}[推理证明 1]
+证明
+\[
+  \neg(\exists xP(x)\to Q(c))\Rightarrow \exists xP(x)\to\neg Q(c).
+\]
+\[
+\begin{array}{c|l|l}
+1 & \neg(\exists xP(x)\to Q(c)) & \text{前提}\\
+2 & \neg(\neg\exists xP(x)\lor Q(c)) & 1,\ \text{条件转化律}\\
+3 & \exists xP(x)\land\neg Q(c) & 2,\ \text{De Morgan，双重否定}\\
+4 & \neg Q(c) & 3,\ \text{化简}\\
+5 & \neg\exists xP(x)\lor\neg Q(c) & 4,\ \text{附加律}\\
+6 & \exists xP(x)\to\neg Q(c) & 5,\ \text{条件转化律}
+\end{array}
+\]
+这里没有必要对 $\exists xP(x)$ 使用 ES；若用 CP 法，也要注意不能破坏常项 $c$ 的含义。
+\end{exercise}
+
+\begin{exercise}[一阶逻辑推理 1]
+“有理数都是实数，有的有理数是整数。因此，有的实数是整数。”
+
+定义
+\[
+Q(x):x\text{ 是有理数},\quad R(x):x\text{ 是实数},\quad Z(x):x\text{ 是整数}.
+\]
+前提：
+\[
+  \forall x(Q(x)\to R(x)),\qquad \exists x(Q(x)\land Z(x)).
+\]
+结论：
+\[
+  \exists x(R(x)\land Z(x)).
+\]
+证明：
+\[
+\begin{array}{c|l|l}
+1 & \exists x(Q(x)\land Z(x)) & \text{前提}\\
+2 & Q(a)\land Z(a) & 1,\ \text{ES}\\
+3 & \forall x(Q(x)\to R(x)) & \text{前提}\\
+4 & Q(a)\to R(a) & 3,\ \text{US}\\
+5 & Q(a) & 2,\ \text{化简}\\
+6 & R(a) & 4,5,\ \text{假言推理}\\
+7 & Z(a) & 2,\ \text{化简}\\
+8 & R(a)\land Z(a) & 6,7,\ \text{合取}\\
+9 & \exists x(R(x)\land Z(x)) & 8,\ \text{EG}
+\end{array}
+\]
+\end{exercise}
+
+\begin{exercise}[一阶逻辑推理 2]
+“每个大学生，不是文科生，就是理工科学生。有的大学生是保送生。小张不是理工科学生，但是他是保送生。因此如果小张是大学生，他就是文科生。”
+
+定义
+\[
+a:\text{小张},\quad P(x):x\text{ 是大学生},\quad Q(x):x\text{ 是文科生},
+\]
+\[
+R(x):x\text{ 是理工科学生},\quad S(x):x\text{ 是保送生}.
+\]
+前提：
+\[
+  \forall x(P(x)\to(Q(x)\lor R(x))),\quad \exists x(P(x)\land S(x)),\quad \neg R(a)\land S(a).
+\]
+结论：
+\[
+  P(a)\to Q(a).
+\]
+直接证明：
+\[
+\begin{array}{c|l|l}
+1 & \forall x(P(x)\to(Q(x)\lor R(x))) & \text{前提}\\
+2 & P(a)\to(Q(a)\lor R(a)) & 1,\ \text{US}\\
+3 & \neg R(a)\land S(a) & \text{前提}\\
+4 & \neg R(a) & 3,\ \text{化简}\\
+5 & P(a) & \text{附加前提}\\
+6 & Q(a)\lor R(a) & 2,5,\ \text{假言推理}\\
+7 & Q(a) & 4,6,\ \text{析取三段论}\\
+8 & P(a)\to Q(a) & 5,7,\ \text{CP规则}
+\end{array}
+\]
+第二个前提 $\exists x(P(x)\land S(x))$ 在这个证明中没有使用。不能由它用 ES 得到 $P(a)\land S(a)$，因为“有的大学生”不一定就是小张。
+\end{exercise}
+
+\newpage
+
+\section*{高频证明模板}
+\addcontentsline{toc}{section}{高频证明模板}
+
+\subsection*{1. 命题符号化}
+标准格式：
+\[
+\text{个体域：}\Dom=\cdots
+\]
+\[
+\text{谓词：}P(x):\cdots,\quad Q(x,y):\cdots
+\]
+\[
+\text{符号化：}\quad \cdots
+\]
+全总个体域中，“所有 $A$ 是 $B$”写 $\forall x(A(x)\to B(x))$；“有些 $A$ 是 $B$”写 $\exists x(A(x)\land B(x))$。
+
+\subsection*{2. 否定过量词}
+\[
+\neg\forall xA(x)\Longleftrightarrow \exists x\neg A(x),\qquad
+\neg\exists xA(x)\Longleftrightarrow \forall x\neg A(x).
+\]
+自然语言中，“并非所有”要翻成“存在反例”。
+
+\subsection*{3. 前束范式}
+\[
+\text{消去 }\to,\leftrightarrow
+\quad\Rightarrow\quad
+\text{否定推进}
+\quad\Rightarrow\quad
+\text{换名}
+\quad\Rightarrow\quad
+\text{量词前移}.
+\]
+若两个量词使用同名变元，先换名再前移，步骤更稳。
+
+\subsection*{4. 谓词推理}
+\[
+\text{ES/US 去量词}
+\quad\Rightarrow\quad
+\text{命题逻辑推理}
+\quad\Rightarrow\quad
+\text{EG/UG 引量词}.
+\]
+存在前提得到的常项是“某个特殊对象”，不能随便 UG；也不能把它当成题目中已有的某个具体常项。
+
+\section*{课后题对应索引}
+\addcontentsline{toc}{section}{课后题对应索引}
+
+\begin{longtable}{>{\bfseries}p{3.2cm}p{11.5cm}}
+\toprule
+知识点 & 本讲义中整理的题型\\
+\midrule
+\endhead
+命题符号化 & 作业 1、2(2)：定义个体域、谓词和个体常项；全称用条件，存在用合取\\
+量词辖域与变元 & 作业 3：逐个量词说明辖域，再判断自由变元和约束变元\\
+等价与蕴含 & 作业 5：量词否定、量词分配、辖域扩张；区分等价式和蕴含式\\
+前束范式 & 作业 6：消去条件式、换名、量词前移，结果不唯一\\
+推理演算 & 作业 7(2)、8：证明表格中写前提、附加前提、ES、US、EG、UG、CP 等依据\\
+\bottomrule
+\end{longtable}
+
+\end{document}
